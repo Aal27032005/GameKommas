@@ -1201,12 +1201,24 @@
 
     function getCurrentSpeed() {
       const cfg = DIFFICULTIES[state.difficulty];
-      return cfg.baseSpeed + (state.level - 1) * cfg.speedStep;
+      const rawSpeed = cfg.baseSpeed + (state.level - 1) * cfg.speedStep;
+      const arenaHeight = dom.wordsLayer ? dom.wordsLayer.clientHeight : 520;
+
+      // Pada mobile / layar pendek (terpotong keyboard), skalakan kecepatan agar waktu reaksi tetap seimbang
+      if (isMobileContext()) {
+        const heightScale = Math.max(0.35, Math.min(0.75, arenaHeight / 520));
+        return rawSpeed * heightScale;
+      }
+
+      // Jika jendela desktop sangat pendek, tetap jaga proporsinya
+      const desktopScale = Math.max(0.65, Math.min(1, arenaHeight / 520));
+      return rawSpeed * desktopScale;
     }
 
     function getCurrentSpawnInterval() {
       const cfg = DIFFICULTIES[state.difficulty];
-      return Math.max(cfg.minSpawn, cfg.baseSpawn - (state.level - 1) * 0.16);
+      const baseInterval = Math.max(cfg.minSpawn, cfg.baseSpawn - (state.level - 1) * 0.16);
+      return isMobileContext() ? baseInterval * 1.25 : baseInterval;
     }
 
     function updateHUD() {
