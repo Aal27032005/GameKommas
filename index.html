@@ -162,6 +162,91 @@ html,body{height:var(--vvh,100dvh);width:100%;overflow:hidden;background:var(--b
 @media(max-width:768px){.app-shell{padding:8px 10px;gap:8px;}.hud-bar{flex-wrap:wrap;padding:8px 10px;gap:8px;}.brand{width:100%;justify-content:space-between;}.telemetry-group{width:100%;flex-wrap:wrap;justify-content:space-between;gap:8px;}.metric{min-width:0;align-items:flex-start;}.metric-label{font-size:.6rem;}.metric-value{font-size:.92rem;}.lives-container{padding-left:8px;gap:3px;}.heart-icon{width:15px;height:15px;}.hud-controls{padding-left:8px;gap:6px;margin-left:auto;}.icon-btn{height:28px;padding:0 8px;font-size:.72rem;}.word-token{padding:4px 8px;}.word-letters{font-size:.95rem;}.hint-panel{padding:8px 10px;min-height:44px;gap:8px;}.hint-left{flex-wrap:wrap;gap:6px;}.hint-text{white-space:normal;font-size:.78rem;line-height:1.35;}.overlay-backdrop{padding:12px;}.modal-card{padding:18px 16px;}.modal-title{font-size:1.35rem;}.hint-shortcut{display:none;}.mobile-kbd-btn{display:inline-flex;}.stats-grid-detail{grid-template-columns:repeat(2,1fr);}.stats-grid-detail .stat-cell:nth-child(2n){border-right:none;}.stats-grid-detail .stat-cell:nth-child(n+3){border-bottom:none;}.stats-grid-detail .stat-cell:nth-child(1),.stats-grid-detail .stat-cell:nth-child(2){border-bottom:1px solid var(--border-hairline);}}
 @media(hover:none) and (pointer:coarse){.mobile-kbd-btn{display:inline-flex;}}
 @media(max-width:520px){.brand-tag{display:none;}#mute-label,#pause-label{display:none;}.difficulty-grid{grid-template-columns:1fr;}.diff-option{flex-direction:row;justify-content:space-between;align-items:center;padding:9px 12px;}.missed-item{grid-template-columns:1fr;gap:2px;}.mode-grid{grid-template-columns:repeat(2,1fr);}.pb-strip{grid-template-columns:repeat(2,1fr);}.pb-cell:nth-child(2n){border-right:none;}.pb-cell:nth-child(1),.pb-cell:nth-child(2){border-bottom:1px solid var(--border-hairline);}.dict-controls,.ach-grid{grid-template-columns:1fr;}}
+
+/* =====================================================
+   BOSS BATTLE CSS
+   ===================================================== */
+.boss-arena{display:flex;flex-direction:column;gap:12px;}
+.boss-header{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px;background:var(--bg-paper);border:1px solid var(--border-hairline);}
+.boss-avatar{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;border:1px solid var(--border-hairline);background:var(--bg-surface);flex-shrink:0;}
+.boss-info{min-width:0;}
+.boss-name{font-size:1.1rem;font-weight:700;color:var(--ink-primary);margin-bottom:2px;}
+.boss-stage{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.boss-hp-bar-wrap{position:relative;height:14px;background:var(--bg-subtle);border:1px solid var(--border-hairline);}
+.boss-hp-bar{height:100%;background:var(--signal-green);transition:width .4s ease,background .3s;}
+.boss-hp-bar.critical{background:var(--signal-red);}
+.boss-hp-label{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:.65rem;font-weight:700;color:var(--ink-primary);}
+.boss-stats-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border-hairline);background:var(--bg-paper);}
+.boss-stat{padding:8px 10px;border-right:1px solid var(--border-hairline);}
+.boss-stat:last-child{border-right:none;}
+.boss-stat-label{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);}
+.boss-stat-val{font-family:var(--font-mono);font-size:1rem;font-weight:700;color:var(--ink-primary);}
+.boss-word-area{padding:16px;background:var(--bg-surface);border:1px solid var(--border-strong);text-align:center;}
+.boss-word-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);margin-bottom:6px;}
+.boss-word-text{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;letter-spacing:.08em;}
+.boss-word-text .char-typed{color:var(--signal-green);}
+.boss-word-text .char-current{color:var(--ink-primary);text-decoration:underline;text-decoration-color:var(--accent-cobalt);text-underline-offset:4px;}
+.boss-word-text .char-pending{color:var(--ink-secondary);}
+.boss-word-text .char-wrong{color:var(--signal-red);text-decoration:underline;text-decoration-color:var(--signal-red);}
+.boss-lives{display:flex;gap:6px;justify-content:center;margin-top:6px;}
+.boss-life-dot{width:14px;height:14px;border-radius:50%;background:var(--signal-red);transition:background .2s;}
+.boss-life-dot.lost{background:var(--border-hairline);}
+@keyframes boss-hit{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
+@keyframes boss-defeat{0%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.2);}100%{opacity:0;transform:scale(0);}}
+@keyframes dmg-pop{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-36px) scale(1.4);}}
+.boss-avatar.hit{animation:boss-hit .3s ease-out;}
+.boss-avatar.defeated{animation:boss-defeat .6s ease-out forwards;}
+.dmg-float{position:absolute;font-family:var(--font-mono);font-size:.9rem;font-weight:700;color:var(--signal-red);pointer-events:none;animation:dmg-pop .6s ease-out forwards;z-index:10;}
+.boss-stage-list{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;}
+.boss-stage-pip{width:24px;height:6px;background:var(--border-hairline);}
+.boss-stage-pip.done{background:var(--signal-green);}
+.boss-stage-pip.current{background:var(--accent-cobalt);}
+
+/* =====================================================
+   CODE TYPING CSS
+   ===================================================== */
+.code-panel{background:#1e1e1e;border:1px solid var(--border-strong);padding:16px;font-family:var(--font-mono);font-size:.95rem;line-height:1.6;min-height:80px;position:relative;overflow-wrap:break-word;word-break:break-all;}
+[data-theme="dark"] .code-panel{background:#0d0d0f;border-color:var(--border-hairline);}
+.code-panel .c-typed{color:#4ec9b0;}
+.code-panel .c-current{color:#fff;background:rgba(255,255,255,.18);border-radius:2px;}
+.code-panel .c-wrong{color:#f44;background:rgba(255,0,0,.2);border-radius:2px;}
+.code-panel .c-pending{color:#888;}
+.code-lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;}
+.code-lang-btn{padding:8px 6px;background:var(--bg-paper);border:1px solid var(--border-hairline);cursor:pointer;text-align:center;font-size:.78rem;font-weight:600;color:var(--ink-secondary);}
+.code-lang-btn.selected{background:var(--accent-cobalt-soft);border:1.5px solid var(--accent-cobalt);color:var(--accent-cobalt);}
+.code-lang-btn:hover{border-color:var(--ink-secondary);}
+.code-progress-bar-wrap{height:6px;background:var(--bg-subtle);border:1px solid var(--border-hairline);margin-bottom:10px;}
+.code-progress-bar{height:100%;background:var(--accent-cobalt);transition:width .2s;}
+@media(max-width:520px){.code-lang-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* =====================================================
+   PROGRESSION ANALYTICS CSS
+   ===================================================== */
+.analytics-section{margin-bottom:16px;}
+.analytics-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);margin-bottom:8px;}
+.analytics-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;}
+.an-card{padding:10px;background:var(--bg-paper);border:1px solid var(--border-hairline);}
+.an-card-label{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:3px;}
+.an-card-val{font-family:var(--font-mono);font-size:1.05rem;font-weight:700;color:var(--ink-primary);}
+.an-card-val.up{color:var(--signal-green);}
+.an-card-val.down{color:var(--signal-red);}
+.chart-wrap{background:var(--bg-paper);border:1px solid var(--border-hairline);padding:12px;margin-bottom:10px;overflow:hidden;}
+.chart-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:8px;}
+canvas.an-chart{width:100%;height:140px;display:block;}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.filter-pill{padding:4px 10px;background:var(--bg-paper);border:1px solid var(--border-hairline);font-family:var(--font-mono);font-size:.72rem;font-weight:600;cursor:pointer;color:var(--ink-secondary);}
+.filter-pill.active{background:var(--ink-primary);border-color:var(--ink-primary);color:var(--bg-surface);}
+.compare-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.compare-col{padding:10px;background:var(--bg-paper);border:1px solid var(--border-hairline);}
+.compare-col-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px;}
+.compare-row{display:flex;justify-content:space-between;font-size:.8rem;padding:3px 0;border-bottom:1px solid var(--border-hairline);}
+.compare-row:last-child{border-bottom:none;}
+.compare-delta{font-family:var(--font-mono);font-size:.75rem;font-weight:700;}
+.compare-delta.pos{color:var(--signal-green);}
+.compare-delta.neg{color:var(--signal-red);}
+.insight-box{padding:10px 12px;background:var(--accent-cobalt-soft);border:1px solid var(--accent-cobalt);font-size:.82rem;line-height:1.5;color:var(--ink-primary);}
+.insight-box li{margin-left:16px;margin-bottom:3px;}
+@media(max-width:520px){.analytics-cards{grid-template-columns:repeat(2,1fr);}.compare-box{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -216,6 +301,9 @@ html,body{height:var(--vvh,100dvh);width:100%;overflow:hidden;background:var(--b
       <h1 class="modal-title">Syntax Rush</h1>
       <div class="dash-tabs" id="dash-tabs">
         <button class="dash-tab active" data-tab="play" type="button">Main</button>
+        <button class="dash-tab" data-tab="boss" type="button">⚔ Boss</button>
+        <button class="dash-tab" data-tab="code" type="button">&lt;/&gt; Kode</button>
+        <button class="dash-tab" data-tab="analytics" type="button">📊 Analitik</button>
         <button class="dash-tab" data-tab="dict" type="button">Kamus</button>
         <button class="dash-tab" data-tab="ach" type="button">Pencapaian</button>
         <button class="dash-tab" data-tab="history" type="button">Riwayat</button>
@@ -265,6 +353,11 @@ html,body{height:var(--vvh,100dvh);width:100%;overflow:hidden;background:var(--b
           <button class="diff-option selected" data-diff="medium" type="button"><span class="diff-name">Sedang</span><span class="diff-meta">Standar · 2.4s</span></button>
           <button class="diff-option" data-diff="hard" type="button"><span class="diff-name">Sulit</span><span class="diff-meta">Cepat · 1.7s</span></button>
         </div>
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn-secondary" id="btn-goto-boss" type="button">⚔ Boss Battle</button>
+          <button class="btn-secondary" id="btn-goto-code" type="button">&lt;/&gt; Code Typing</button>
+          <button class="btn-secondary" id="btn-goto-analytics" type="button">📊 Analitik</button>
+        </div>
         <div class="btn-row">
           <button class="btn-primary" id="btn-start" type="button">Mulai Main</button>
           <button class="btn-secondary" id="btn-reset-records" type="button">Reset Rekor</button>
@@ -299,6 +392,69 @@ html,body{height:var(--vvh,100dvh);width:100%;overflow:hidden;background:var(--b
         <p class="lb-notice" id="lb-status-notice">Mode Lokal — peringkat tersimpan di perangkat ini.</p>
         <div class="scroll-panel">
           <table class="data-table"><thead><tr><th>#</th><th>Nama</th><th>Mode</th><th>Skor</th><th>WPM</th><th>Akurasi</th></tr></thead><tbody id="lb-tbody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- TAB BOSS BATTLE -->
+      <div class="tab-pane" id="tab-boss">
+        <div id="boss-setup">
+          <div class="pb-strip" style="margin-bottom:12px">
+            <div class="pb-cell"><div class="pb-label">Boss Terbaik</div><div class="pb-val" id="pb-boss">-</div></div>
+            <div class="pb-cell"><div class="pb-label">Total Kemenangan</div><div class="pb-val" id="pb-boss-wins">0</div></div>
+            <div class="pb-cell"><div class="pb-label">Skor Tertinggi</div><div class="pb-val" id="pb-boss-score">0</div></div>
+            <div class="pb-cell"><div class="pb-label">Total Damage</div><div class="pb-val" id="pb-boss-dmg">0</div></div>
+          </div>
+          <span class="difficulty-label">Pilih Tingkat Kesulitan</span>
+          <div class="difficulty-grid" id="boss-diff-grid">
+            <button class="diff-option" data-bdiff="easy" type="button"><span class="diff-name">Mudah</span><span class="diff-meta">HP rendah · lambat</span></button>
+            <button class="diff-option selected" data-bdiff="medium" type="button"><span class="diff-name">Sedang</span><span class="diff-meta">HP standar</span></button>
+            <button class="diff-option" data-bdiff="hard" type="button"><span class="diff-name">Sulit</span><span class="diff-meta">HP tinggi · cepat</span></button>
+          </div>
+          <div class="btn-row"><button class="btn-primary" id="btn-boss-start" type="button">Mulai Boss Battle</button></div>
+        </div>
+      </div>
+
+      <!-- TAB CODE TYPING -->
+      <div class="tab-pane" id="tab-code">
+        <div id="code-setup">
+          <span class="difficulty-label">Pilih Bahasa Pemrograman</span>
+          <div class="code-lang-grid" id="code-lang-grid">
+            <button class="code-lang-btn selected" data-lang="javascript" type="button">JavaScript</button>
+            <button class="code-lang-btn" data-lang="python" type="button">Python</button>
+            <button class="code-lang-btn" data-lang="java" type="button">Java</button>
+            <button class="code-lang-btn" data-lang="c" type="button">C</button>
+            <button class="code-lang-btn" data-lang="cpp" type="button">C++</button>
+            <button class="code-lang-btn" data-lang="sql" type="button">SQL</button>
+            <button class="code-lang-btn" data-lang="html" type="button">HTML/CSS</button>
+          </div>
+          <span class="difficulty-label">Tingkat Kesulitan</span>
+          <div class="difficulty-grid" id="code-diff-grid">
+            <button class="diff-option" data-cdiff="easy" type="button"><span class="diff-name">Mudah</span><span class="diff-meta">Sintaks dasar</span></button>
+            <button class="diff-option selected" data-cdiff="medium" type="button"><span class="diff-name">Sedang</span><span class="diff-meta">Fungsi & loop</span></button>
+            <button class="diff-option" data-cdiff="hard" type="button"><span class="diff-name">Sulit</span><span class="diff-meta">Class & kompleks</span></button>
+          </div>
+          <div class="btn-row"><button class="btn-primary" id="btn-code-start" type="button">Mulai Code Typing</button></div>
+        </div>
+      </div>
+
+      <!-- TAB ANALYTICS -->
+      <div class="tab-pane" id="tab-analytics">
+        <div class="filter-pills" id="analytics-filter">
+          <button class="filter-pill" data-days="7" type="button">7 Hari</button>
+          <button class="filter-pill active" data-days="30" type="button">30 Hari</button>
+          <button class="filter-pill" data-days="90" type="button">90 Hari</button>
+          <button class="filter-pill" data-days="0" type="button">Semua</button>
+        </div>
+        <div class="analytics-cards" id="analytics-cards"></div>
+        <div class="chart-wrap"><div class="chart-title">WPM Progress</div><canvas class="an-chart" id="chart-wpm"></canvas></div>
+        <div class="chart-wrap"><div class="chart-title">Akurasi Progress</div><canvas class="an-chart" id="chart-acc"></canvas></div>
+        <div class="analytics-section">
+          <div class="analytics-title">Perbandingan Performa (5 Sesi Terakhir vs 5 Sebelumnya)</div>
+          <div class="compare-box" id="analytics-compare"></div>
+        </div>
+        <div class="analytics-section">
+          <div class="analytics-title">Analisis Kemampuan</div>
+          <div class="insight-box" id="analytics-insight"></div>
         </div>
       </div>
     </div>
@@ -357,6 +513,91 @@ html,body{height:var(--vvh,100dvh);width:100%;overflow:hidden;background:var(--b
 </footer>
 </div>
 <div class="toast-stack" id="toast-stack"></div>
+
+<!-- BOSS BATTLE OVERLAY -->
+<div class="overlay-backdrop hidden" id="screen-boss" style="z-index:110">
+  <div class="modal-card wide" style="max-width:640px">
+    <div class="modal-kicker" id="boss-kicker">Boss Battle</div>
+    <div class="boss-stage-list" id="boss-stage-pips"></div>
+    <div class="boss-header">
+      <div class="boss-avatar" id="boss-avatar">👾</div>
+      <div class="boss-info">
+        <div class="boss-name" id="boss-name">Boss</div>
+        <div class="boss-stage" id="boss-stage-label">Stage 1 / 5</div>
+        <div class="boss-hp-bar-wrap"><div class="boss-hp-bar" id="boss-hp-bar" style="width:100%"></div><span class="boss-hp-label" id="boss-hp-label">1000 / 1000</span></div>
+      </div>
+    </div>
+    <div class="boss-stats-row">
+      <div class="boss-stat"><div class="boss-stat-label">Skor</div><div class="boss-stat-val" id="boss-score">0</div></div>
+      <div class="boss-stat"><div class="boss-stat-label">Total Damage</div><div class="boss-stat-val" id="boss-total-dmg">0</div></div>
+      <div class="boss-stat"><div class="boss-stat-label">Combo</div><div class="boss-stat-val" id="boss-combo">0</div></div>
+      <div class="boss-stat"><div class="boss-stat-label">WPM</div><div class="boss-stat-val" id="boss-wpm">0</div></div>
+    </div>
+    <div class="boss-word-area" style="position:relative">
+      <div class="boss-word-label">Ketik kata ini untuk menyerang!</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="flex:1;height:6px;background:var(--bg-subtle);border:1px solid var(--border-hairline)"><div id="boss-word-timer-bar" style="height:100%;width:100%;background:var(--accent-cobalt);transition:width .9s linear,background .3s"></div></div>
+        <span id="boss-word-timer-label" style="font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:var(--ink-muted);min-width:24px">10s</span>
+      </div>
+      <div class="boss-word-text" id="boss-word-display"></div>
+      <div class="boss-lives" id="boss-lives-display"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px">
+      <button class="btn-secondary" id="btn-boss-quit" type="button">Mundur ke Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOSS RESULT OVERLAY -->
+<div class="overlay-backdrop hidden" id="screen-boss-result" style="z-index:110">
+  <div class="modal-card wide" style="max-width:580px">
+    <div class="modal-kicker" id="bres-kicker">Hasil Boss Battle</div>
+    <h2 class="modal-title" id="bres-title">Battle Selesai</h2>
+    <div class="stats-grid-detail" id="bres-stats"></div>
+    <div class="missed-section">
+      <div class="missed-header">Istilah yang Lolos</div>
+      <div class="missed-list" id="bres-missed"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-bres-retry" type="button">Main Lagi</button>
+      <button class="btn-secondary" id="btn-bres-menu" type="button">Ke Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- CODE TYPING OVERLAY -->
+<div class="overlay-backdrop hidden" id="screen-code" style="z-index:110">
+  <div class="modal-card wide" style="max-width:680px">
+    <div class="modal-kicker" id="code-kicker">Code Typing</div>
+    <div class="boss-stats-row" style="margin-bottom:10px">
+      <div class="boss-stat"><div class="boss-stat-label">Skor</div><div class="boss-stat-val" id="code-score">0</div></div>
+      <div class="boss-stat"><div class="boss-stat-label">WPM</div><div class="boss-stat-val" id="code-wpm">0</div></div>
+      <div class="boss-stat"><div class="boss-stat-label">Akurasi</div><div class="boss-stat-val" id="code-acc">100%</div></div>
+      <div class="boss-stat"><div class="boss-stat-label">Selesai</div><div class="boss-stat-val" id="code-done">0</div></div>
+    </div>
+    <div class="code-progress-bar-wrap"><div class="code-progress-bar" id="code-progress" style="width:0%"></div></div>
+    <div class="code-panel" id="code-display"></div>
+    <input id="code-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+      style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px">
+      <span style="font-size:.76rem;color:var(--ink-muted)">Ketik kode di atas secara tepat — spasi dan tanda baca diperiksa</span>
+      <button class="btn-secondary" id="btn-code-quit" type="button">Keluar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CODE RESULT OVERLAY -->
+<div class="overlay-backdrop hidden" id="screen-code-result" style="z-index:110">
+  <div class="modal-card wide" style="max-width:580px">
+    <div class="modal-kicker" id="cres-kicker">Hasil Code Typing</div>
+    <h2 class="modal-title" id="cres-title">Sesi Selesai</h2>
+    <div class="stats-grid-detail" id="cres-stats"></div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-cres-retry" type="button">Main Lagi</button>
+      <button class="btn-secondary" id="btn-cres-menu" type="button">Ke Dashboard</button>
+    </div>
+  </div>
+</div>
 <script>
 "use strict";
 // ============================================================
@@ -473,7 +714,11 @@ const ACHIEVEMENTS=[
   {id:"survivor",       name:"Survivor",         desc:"Bertahan hingga Level 5 atau lebih."},
   {id:"daily_champion", name:"Daily Champion",   desc:"Menuntaskan target Daily Challenge."},
   {id:"knowledge_seeker",name:"Knowledge Seeker",desc:"Bermain di semua 6 kategori materi."},
-  {id:"endless_runner", name:"Endless Runner",   desc:"Skor minimal 2.500 di Endless Mode."}
+  {id:"endless_runner", name:"Endless Runner",   desc:"Skor minimal 2.500 di Endless Mode."},
+  {id:"boss_slayer",    name:"Boss Slayer",       desc:"Mengalahkan minimal 1 Boss dalam Boss Battle."},
+  {id:"boss_champion",  name:"Boss Champion",    desc:"Mengalahkan semua 5 Boss sekaligus."},
+  {id:"code_initiate",  name:"Code Initiate",    desc:"Menyelesaikan 1 sesi Code Typing."},
+  {id:"code_master",    name:"Code Master",      desc:"Mencapai WPM 40+ di mode Code Typing."}
 ];
 
 const SUPABASE_CONFIG={url:"",anonKey:"",table:"leaderboard"};
@@ -1295,6 +1540,8 @@ function renderDashboardPanels(){
   renderAchievements();
   renderHistory();
   renderLeaderboard();
+  renderBossTab();
+  renderAnalytics();
 }
 
 // ============================================================
@@ -1340,6 +1587,8 @@ function init(){
     const t=btn.dataset.tab;
     dom.dashTabs.querySelectorAll(".dash-tab").forEach(el=>el.classList.toggle("active",el===btn));
     document.querySelectorAll(".tab-pane").forEach(p=>p.classList.toggle("active",p.id===`tab-${t}`));
+    // Redraw charts saat tab analytics dibuka (canvas perlu offsetWidth)
+    if(t==="analytics"){setTimeout(renderAnalytics,50);}
   });
 
   // Mode permainan
@@ -1442,8 +1691,771 @@ function init(){
     else if(state.status==="paused")resumeGame();
   });
 
+  // Shortcut Boss, Code, Analytics dari tab Main
+  document.getElementById("btn-goto-boss")?.addEventListener("click",()=>{
+    dom.dashTabs.querySelectorAll(".dash-tab").forEach(el=>el.classList.toggle("active",el.dataset.tab==="boss"));
+    document.querySelectorAll(".tab-pane").forEach(p=>p.classList.toggle("active",p.id==="tab-boss"));
+  });
+  document.getElementById("btn-goto-code")?.addEventListener("click",()=>{
+    dom.dashTabs.querySelectorAll(".dash-tab").forEach(el=>el.classList.toggle("active",el.dataset.tab==="code"));
+    document.querySelectorAll(".tab-pane").forEach(p=>p.classList.toggle("active",p.id==="tab-code"));
+  });
+  document.getElementById("btn-goto-analytics")?.addEventListener("click",()=>{
+    dom.dashTabs.querySelectorAll(".dash-tab").forEach(el=>el.classList.toggle("active",el.dataset.tab==="analytics"));
+    document.querySelectorAll(".tab-pane").forEach(p=>p.classList.toggle("active",p.id==="tab-analytics"));
+    setTimeout(renderAnalytics,50);
+  });
+
+  // ---- BOSS BATTLE ----
+  const bossDiffGrid=document.getElementById("boss-diff-grid");
+  if(bossDiffGrid){
+    bossDiffGrid.addEventListener("click",e=>{
+      const btn=e.target.closest("[data-bdiff]");
+      if(!btn)return;
+      bossDiffGrid.querySelectorAll("[data-bdiff]").forEach(el=>el.classList.toggle("selected",el===btn));
+    });
+  }
+  document.getElementById("btn-boss-start")?.addEventListener("click",()=>{
+    const sel=bossDiffGrid?.querySelector(".selected");
+    startBossBattle(sel?.dataset.bdiff||"medium");
+  });
+  document.getElementById("btn-boss-quit")?.addEventListener("click",()=>{
+    bossState.active=false;
+    if(bossState.rafId){clearInterval(bossState.rafId);bossState.rafId=null;}
+    document.getElementById("screen-boss").classList.add("hidden");
+    document.getElementById("screen-start").classList.remove("hidden");
+    renderDashboardPanels();
+  });
+  document.getElementById("btn-bres-retry")?.addEventListener("click",()=>{
+    document.getElementById("screen-boss-result").classList.add("hidden");
+    document.getElementById("screen-start").classList.remove("hidden");
+    renderDashboardPanels();
+  });
+  document.getElementById("btn-bres-menu")?.addEventListener("click",()=>{
+    document.getElementById("screen-boss-result").classList.add("hidden");
+    document.getElementById("screen-start").classList.remove("hidden");
+    renderDashboardPanels();
+  });
+
+  // ---- CODE TYPING ----
+  const codeLangGrid=document.getElementById("code-lang-grid");
+  if(codeLangGrid){
+    codeLangGrid.addEventListener("click",e=>{
+      const btn=e.target.closest("[data-lang]");
+      if(!btn)return;
+      codeLangGrid.querySelectorAll("[data-lang]").forEach(el=>el.classList.toggle("selected",el===btn));
+    });
+  }
+  const codeDiffGrid=document.getElementById("code-diff-grid");
+  if(codeDiffGrid){
+    codeDiffGrid.addEventListener("click",e=>{
+      const btn=e.target.closest("[data-cdiff]");
+      if(!btn)return;
+      codeDiffGrid.querySelectorAll("[data-cdiff]").forEach(el=>el.classList.toggle("selected",el===btn));
+    });
+  }
+  document.getElementById("btn-code-start")?.addEventListener("click",()=>{
+    const lang=codeLangGrid?.querySelector(".selected")?.dataset.lang||"javascript";
+    const diff=codeDiffGrid?.querySelector(".selected")?.dataset.cdiff||"medium";
+    startCodeTyping(lang,diff);
+  });
+  document.getElementById("btn-code-quit")?.addEventListener("click",()=>{
+    codeEndGame();
+  });
+  document.getElementById("btn-cres-retry")?.addEventListener("click",()=>{
+    document.getElementById("screen-code-result").classList.add("hidden");
+    document.getElementById("screen-start").classList.remove("hidden");
+    renderDashboardPanels();
+  });
+  document.getElementById("btn-cres-menu")?.addEventListener("click",()=>{
+    document.getElementById("screen-code-result").classList.add("hidden");
+    document.getElementById("screen-start").classList.remove("hidden");
+    renderDashboardPanels();
+  });
+  // Code input (mobile)
+  const ci=document.getElementById("code-input");
+  if(ci){
+    ci.addEventListener("input",()=>{const v=ci.value;if(!v)return;ci.value="";for(const ch of v)if(ch.length===1)codeHandleKey(ch);});
+    document.getElementById("screen-code")?.addEventListener("click",()=>{if(codeState.active)ci.focus();});
+  }
+
+  // ---- ANALYTICS ----
+  const afil=document.getElementById("analytics-filter");
+  if(afil){
+    afil.addEventListener("click",e=>{
+      const btn=e.target.closest("[data-days]");
+      if(!btn)return;
+      analyticsDays=Number(btn.dataset.days);
+      afil.querySelectorAll("[data-days]").forEach(el=>el.classList.toggle("active",el===btn));
+      renderAnalytics();
+    });
+  }
+
   renderDashboardPanels();
   updateHUD();
+}
+
+// ============================================================
+// BOSS BATTLE ENGINE
+// ============================================================
+const BOSSES=[
+  {id:1,name:"Beginner Guardian",avatar:"🛡️",desc:"Penjaga pemula",hpBase:400,speed:38,words:["array","fungsi","variabel","boolean","objek","pohon","hash","server","domain","paket","kueri","skema","kernel","thread","proses","memori"]},
+  {id:2,name:"Code Defender",avatar:"🤖",desc:"Pembela kode",hpBase:700,speed:52,words:["rekursi","iterasi","kondisional","polimorfisme","enkapsulasi","pewarisan","kompilasi","firewall","router","gateway","relasi","indeks","normalisasi","partisi","terminal","kompilator"]},
+  {id:3,name:"Algorithm Master",avatar:"🧠",desc:"Penguasa algoritma",hpBase:1100,speed:66,words:["algoritma","debugging","sintaks","enkripsi","bandwidth","topologi","transaksi","agregasi","deadlock","paging","semafor","caching","linkedlist","sorting","tumpukan","antrean"]},
+  {id:4,name:"System Overlord",avatar:"👁️",desc:"Penguasa sistem",hpBase:1600,speed:80,words:["polimorfisme","normalisasi","replikasi","virtualisasi","penjadwal","driver","matriks","deque","trie","rekursif","komputasi","repositori","asinkron","skalabilitas","kontainer","devops"]},
+  {id:5,name:"FINAL BOSS",avatar:"💀",desc:"Tantangan paling sulit",hpBase:2500,speed:98,words:["heksadesimal","microservice","autentikasi","metadata","opensource","binarytree","segmentasi","deadlock","polimorfisme","enkapsulasi","normalisasi","virtualisasi","replikasi","skalabilitas","kompilator","penjadwal"]}
+];
+const BOSS_DIFF={easy:{hpMult:.6,speedMult:.75,lives:5},medium:{hpMult:1,speedMult:1,lives:3},hard:{hpMult:1.5,speedMult:1.3,lives:2}};
+
+const bossState={
+  active:false,bossIdx:0,difficulty:"medium",
+  hp:0,maxHp:0,score:0,totalDmg:0,combo:0,maxCombo:0,
+  lives:3,wordsCleared:0,correctKeys:0,totalKeys:0,
+  elapsedTime:0,lastTs:0,rafId:null,wordTimerRaf:null,
+  currentWord:null,typedCount:0,wrongCount:0,
+  missedWords:[],wordTimeLeft:10,wordTimeMax:10
+};
+
+function bossWordPool(){
+  const boss=BOSSES[bossState.bossIdx];
+  return boss.words;
+}
+
+function bossPickWord(){
+  const pool=bossWordPool();
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function bossRenderWord(){
+  const el=document.getElementById("boss-word-display");
+  if(!el||!bossState.currentWord)return;
+  const w=bossState.currentWord;
+  const typed=w.slice(0,bossState.typedCount);
+  const cur=w.slice(bossState.typedCount,bossState.typedCount+1);
+  const pend=w.slice(bossState.typedCount+1);
+  el.innerHTML=`<span class="char-typed">${esc(typed)}</span><span class="char-current">${esc(cur)}</span><span class="char-pending">${esc(pend)}</span>`;
+}
+
+function bossUpdateUI(){
+  const hpPct=Math.max(0,(bossState.hp/bossState.maxHp)*100);
+  const bar=document.getElementById("boss-hp-bar");
+  if(bar){bar.style.width=hpPct+"%";bar.classList.toggle("critical",hpPct<25);}
+  const lbl=document.getElementById("boss-hp-label");
+  if(lbl)lbl.textContent=`${Math.max(0,Math.round(bossState.hp))} / ${bossState.maxHp}`;
+  document.getElementById("boss-score").textContent=bossState.score.toLocaleString("id-ID");
+  document.getElementById("boss-total-dmg").textContent=bossState.totalDmg.toLocaleString("id-ID");
+  document.getElementById("boss-combo").textContent=bossState.combo;
+  const mins=bossState.elapsedTime/60;
+  const wpm=bossState.elapsedTime>=1?Math.round((bossState.correctKeys/5)/mins):0;
+  document.getElementById("boss-wpm").textContent=wpm;
+  // Timer bar kata
+  const tb=document.getElementById("boss-word-timer-bar");
+  if(tb){
+    const pct=bossState.wordTimeMax>0?(bossState.wordTimeLeft/bossState.wordTimeMax)*100:100;
+    tb.style.width=pct+"%";
+    tb.style.background=pct<30?"var(--signal-red)":pct<60?"var(--signal-amber)":"var(--accent-cobalt)";
+  }
+  const tl=document.getElementById("boss-word-timer-label");
+  if(tl)tl.textContent=bossState.wordTimeLeft+"s";
+  // Lives
+  const lv=document.getElementById("boss-lives-display");
+  if(lv){
+    const total=BOSS_DIFF[bossState.difficulty].lives;
+    lv.innerHTML=Array.from({length:total},(_,i)=>`<div class="boss-life-dot${i>=bossState.lives?" lost":""}"></div>`).join("");
+  }
+}
+
+function bossSpawnWord(){
+  // Hitung waktu per kata berdasarkan panjang kata dan stage
+  const boss=BOSSES[bossState.bossIdx];
+  const diff=BOSS_DIFF[bossState.difficulty];
+  const word=bossPickWord();
+  bossState.currentWord=word;
+  bossState.typedCount=0;
+  bossState.wrongCount=0;
+  // Waktu = panjang kata * faktor kesulitan, min 4 detik
+  const timePerChar=Math.max(0.6,1.4-(bossState.bossIdx*0.1)-(diff.speedMult-1)*0.3);
+  bossState.wordTimeMax=Math.max(4,Math.round(word.length*timePerChar));
+  bossState.wordTimeLeft=bossState.wordTimeMax;
+  bossRenderWord();
+  bossUpdateUI();
+}
+
+function bossHandleKey(ch){
+  if(!bossState.active||!bossState.currentWord)return;
+  const w=bossState.currentWord;
+  bossState.totalKeys++;
+  if(ch===w[bossState.typedCount]){
+    bossState.correctKeys++;bossState.typedCount++;
+    SoundFX.keyCorrect();
+    if(bossState.typedCount>=w.length){bossWordComplete(w);}
+    else{bossRenderWord();}
+  }else{
+    bossState.wrongCount++;bossState.combo=0;
+    SoundFX.keyWrong();
+    const wd=document.getElementById("boss-word-display");
+    if(wd){wd.classList.remove("error-flash");void wd.offsetWidth;wd.classList.add("error-flash");setTimeout(()=>wd.classList.remove("error-flash"),180);}
+    bossUpdateUI();
+  }
+}
+
+function bossWordComplete(w){
+  bossState.wordsCleared++;bossState.combo++;
+  if(bossState.combo>bossState.maxCombo)bossState.maxCombo=bossState.combo;
+  const mult=1+Math.floor(bossState.combo/5);
+  const dmg=w.length*12*mult;
+  bossState.totalDmg+=dmg;
+  bossState.hp-=dmg;
+  bossState.score+=dmg*2;
+  SoundFX.wordDone();
+  const ava=document.getElementById("boss-avatar");
+  if(ava){ava.classList.remove("hit");void ava.offsetWidth;ava.classList.add("hit");setTimeout(()=>ava.classList.remove("hit"),300);}
+  const ba=document.querySelector(".boss-word-area");
+  if(ba){const df=document.createElement("div");df.className="dmg-float";df.textContent=`-${dmg}`;df.style.left="50%";df.style.top="10px";ba.style.position="relative";ba.appendChild(df);setTimeout(()=>{if(df.parentNode)df.parentNode.removeChild(df);},600);}
+  bossUpdateUI();
+  if(bossState.hp<=0){bossDefeated();return;}
+  bossSpawnWord();
+}
+
+function bossWordMissed(){
+  if(!bossState.currentWord)return;
+  bossState.missedWords.push({text:bossState.currentWord});
+  bossState.combo=0;bossState.lives--;
+  SoundFX.lifeLost();bossUpdateUI();
+  if(bossState.lives<=0){bossGameOver();return;}
+  bossSpawnWord();
+}
+
+function bossDefeated(){
+  if(bossState.bossIdx>=BOSSES.length-1){bossEndGame(true);return;}
+  // Animasi defeated
+  const ava=document.getElementById("boss-avatar");
+  if(ava){ava.classList.add("defeated");setTimeout(()=>{ava.classList.remove("defeated");bossState.bossIdx++;bossLoadBoss();},700);}
+  else{bossState.bossIdx++;bossLoadBoss();}
+}
+
+function bossGameOver(){bossEndGame(false);}
+
+function bossLoadBoss(){
+  const diff=BOSS_DIFF[bossState.difficulty];
+  const boss=BOSSES[bossState.bossIdx];
+  bossState.maxHp=Math.round(boss.hpBase*diff.hpMult);
+  bossState.hp=bossState.maxHp;
+  document.getElementById("boss-avatar").textContent=boss.avatar;
+  document.getElementById("boss-name").textContent=boss.name;
+  document.getElementById("boss-stage-label").textContent=`Stage ${bossState.bossIdx+1} / ${BOSSES.length}`;
+  document.getElementById("boss-kicker").textContent=`Boss Battle — ${boss.desc}`;
+  // Stage pips
+  const pips=document.getElementById("boss-stage-pips");
+  if(pips)pips.innerHTML=BOSSES.map((_,i)=>`<div class="boss-stage-pip${i<bossState.bossIdx?" done":i===bossState.bossIdx?" current":""}"></div>`).join("");
+  bossUpdateUI();bossSpawnWord();
+}
+
+function bossEndGame(won){
+  bossState.active=false;
+  if(bossState.rafId){clearInterval(bossState.rafId);bossState.rafId=null;}
+  if(bossState.wordTimerRaf){clearInterval(bossState.wordTimerRaf);bossState.wordTimerRaf=null;}
+  SoundFX.gameOver();
+  const mins=bossState.elapsedTime/60;
+  const wpm=bossState.elapsedTime>=1?Math.round((bossState.correctKeys/5)/mins):0;
+  const cpm=bossState.elapsedTime>=1?Math.round(bossState.correctKeys/mins):0;
+  const acc=bossState.totalKeys===0?100:Math.round((bossState.correctKeys/bossState.totalKeys)*100);
+  document.getElementById("screen-boss").classList.add("hidden");
+  const kicker=document.getElementById("bres-kicker");
+  const title=document.getElementById("bres-title");
+  if(kicker)kicker.textContent=won?"🏆 Kemenangan!":"💀 Kalah";
+  if(title)title.textContent=won?"Semua Boss Dikalahkan!":`Tumbang di Stage ${bossState.bossIdx+1}`;
+  const diffLabel={easy:"Mudah",medium:"Sedang",hard:"Sulit"};
+  const statsEl=document.getElementById("bres-stats");
+  if(statsEl)statsEl.innerHTML=`
+    <div class="stat-cell"><div class="stat-cell-label">Skor</div><div class="stat-cell-val">${bossState.score.toLocaleString("id-ID")}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Total Damage</div><div class="stat-cell-val">${bossState.totalDmg.toLocaleString("id-ID")}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">WPM</div><div class="stat-cell-val">${wpm}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Akurasi</div><div class="stat-cell-val">${acc}%</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Boss Dikalahkan</div><div class="stat-cell-val">${bossState.bossIdx+(won?1:0)}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Max Combo</div><div class="stat-cell-val">${bossState.maxCombo}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">CPM</div><div class="stat-cell-val">${cpm}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Kata Diketik</div><div class="stat-cell-val">${bossState.wordsCleared}</div></div>
+  `;
+  const missedEl=document.getElementById("bres-missed");
+  if(missedEl){
+    const uniq=[...new Map(bossState.missedWords.map(m=>[m.text,m])).values()];
+    if(!uniq.length){missedEl.innerHTML=`<div class="missed-empty">Tidak ada kata yang terlewat — hebat!</div>`;}
+    else{missedEl.innerHTML=uniq.map(m=>`<div class="missed-item"><span class="missed-word">${esc(m.text)}</span><span class="missed-hint">Pelajari kata ini</span></div>`).join("");}
+  }
+  const hist=readStor(SK.history,[]);
+  hist.unshift({date:new Date().toISOString(),mode:`Boss Battle (Stage ${bossState.bossIdx+(won?1:0)}/${BOSSES.length})`,
+    category:"Semua",difficulty:diffLabel[bossState.difficulty]||"Sedang",
+    score:bossState.score,wpm,cpm,accuracy:acc,level:bossState.bossIdx+(won?1:0)});
+  if(hist.length>50)hist.length=50;
+  writeStor(SK.history,hist);
+  const rec=readStor(SK.records,DEF_RECORDS);
+  if(bossState.score>rec.bestScore)rec.bestScore=bossState.score;
+  if(wpm>rec.bestWpm)rec.bestWpm=wpm;
+  if(acc>rec.bestAccuracy&&bossState.wordsCleared>0)rec.bestAccuracy=acc;
+  rec.totalGames++;
+  writeStor(SK.records,rec);
+  const bp=readStor("syntax_rush_boss_v1",{wins:0,bestScore:0,bestBoss:0,totalDmg:0});
+  if(won)bp.wins++;
+  if(bossState.score>bp.bestScore)bp.bestScore=bossState.score;
+  if(bossState.bossIdx+(won?1:0)>bp.bestBoss)bp.bestBoss=bossState.bossIdx+(won?1:0);
+  bp.totalDmg=(bp.totalDmg||0)+bossState.totalDmg;
+  writeStor("syntax_rush_boss_v1",bp);
+  // Evaluasi achievement Boss
+  const unlocked=readStor(SK.achievements,{});
+  let achChanged=false;
+  const bossWon=won;
+  const bossDefeatedCount=bossState.bossIdx+(won?1:0);
+  if(!unlocked.boss_slayer&&bossDefeatedCount>=1){unlocked.boss_slayer={unlockedAt:new Date().toISOString()};achChanged=true;showToast("Pencapaian Terbuka!","Boss Slayer: Mengalahkan minimal 1 Boss!");}
+  if(!unlocked.boss_champion&&won){unlocked.boss_champion={unlockedAt:new Date().toISOString()};achChanged=true;showToast("Pencapaian Terbuka!","Boss Champion: Semua Boss dikalahkan!");}
+  if(achChanged)writeStor(SK.achievements,unlocked);
+  document.getElementById("screen-boss-result").classList.remove("hidden");
+}
+
+function startBossBattle(diff){
+  bossState.difficulty=diff||"medium";
+  const d=BOSS_DIFF[bossState.difficulty];
+  Object.assign(bossState,{active:true,bossIdx:0,score:0,totalDmg:0,combo:0,maxCombo:0,
+    lives:d.lives,wordsCleared:0,correctKeys:0,totalKeys:0,elapsedTime:0,lastTs:0,
+    missedWords:[],currentWord:null,typedCount:0,wrongCount:0,wordTimerRaf:null});
+  document.getElementById("screen-start").classList.add("hidden");
+  bossLoadBoss();
+  document.getElementById("screen-boss").classList.remove("hidden");
+  // Timer utama: elapsed + countdown kata
+  bossState.rafId=setInterval(()=>{
+    if(!bossState.active)return;
+    bossState.elapsedTime++;
+    // Countdown kata
+    bossState.wordTimeLeft=Math.max(0,bossState.wordTimeLeft-1);
+    if(bossState.wordTimeLeft<=0){bossWordMissed();}
+    bossUpdateUI();
+  },1000);
+}
+
+// Keyboard boss
+document.addEventListener("keydown",e=>{
+  if(!bossState.active)return;
+  if(e.key==="Escape"){bossGameOver();return;}
+  if(e.key.length!==1)return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  bossHandleKey(e.key.toLowerCase());
+});
+// ============================================================
+// CODE TYPING ENGINE
+// ============================================================
+const CODE_SNIPPETS={
+  javascript:{
+    easy:["const x = 10;","let name = 'Syntax';","console.log('Hello World');","var total = 0;","x = x + 1;","return true;","let arr = [];","if (x > 0)","x++;","let obj = {};"],
+    medium:["for (let i = 0; i < 10; i++)","if (nilai >= 75) { lulus(); }","function hitungLuas(p, l) {","const arr = [1, 2, 3, 4, 5];","arr.map(x => x * 2);","while (x > 0) { x--; }","const sum = arr.reduce((a,b) => a+b);","try { fetch(url); } catch(e) {}","Object.keys(obj).forEach(k => {","async function getData() {"],
+    hard:["class Mahasiswa extends Person {","public static void main(String[] args) {","const result = arr.filter(x => x > 0).map(x => x * 2);","async function fetchData(url) { const res = await fetch(url); return res.json(); }","const dp = Array(n+1).fill(0).map(() => Array(m+1).fill(0));","function quickSort(arr, low, high) {","export default function Component({ data }) {","const [state, setState] = useState(null);","Promise.all([fetch(a), fetch(b)]).then(([r1, r2]) => {","Object.entries(map).reduce((acc,[k,v]) => ({...acc,[k]:v*2}), {});"]
+  },
+  python:{
+    easy:["x = 10","print('Hello World')","name = 'Syntax'","total = 0","x += 1","return True","arr = []","if x > 0:","x = x * 2","def fungsi():"],
+    medium:["for i in range(10):","if nilai >= 75:","def hitung_luas(p, l):","arr = [1, 2, 3, 4, 5]","result = [x*2 for x in arr]","while x > 0: x -= 1","total = sum(arr)","try: data = json.load(f)","dict.keys()","lambda x: x * 2"],
+    hard:["class Mahasiswa(Person):","def __init__(self, nama, nim):","result = sorted(data, key=lambda x: x['nilai'], reverse=True)","with open('data.txt', 'r') as f: lines = f.readlines()","dp = [[0]*(m+1) for _ in range(n+1)]","def quick_sort(arr, low, high):","@staticmethod","from functools import reduce","async def fetch_data(url): async with aiohttp.ClientSession() as s:","{k: v*2 for k,v in dictionary.items() if v > 0}"]
+  },
+  java:{
+    easy:["int x = 10;","System.out.println(\"Hello\");","String nama = \"Syntax\";","int total = 0;","x++;","return true;","int[] arr = new int[5];","if (x > 0)","x = x * 2;","boolean flag = false;"],
+    medium:["for (int i = 0; i < 10; i++)","if (nilai >= 75) { System.out.println(\"Lulus\"); }","public int hitungLuas(int p, int l) {","int[] arr = {1, 2, 3, 4, 5};","Arrays.sort(arr);","while (x > 0) { x--; }","List<Integer> list = new ArrayList<>();","try { ... } catch (Exception e) { e.printStackTrace(); }","HashMap<String, Integer> map = new HashMap<>();","Scanner sc = new Scanner(System.in);"],
+    hard:["public class Mahasiswa extends Person {","public static void main(String[] args) {","Collections.sort(list, (a, b) -> b.getNilai() - a.getNilai());","public <T extends Comparable<T>> T findMax(T[] arr) {","int[][] dp = new int[n+1][m+1];","public void quickSort(int[] arr, int low, int high) {","@Override public String toString() {","interface Sortable { void sort(); }","synchronized void update() { count++; }","Stream<Integer> stream = list.stream().filter(x -> x > 0).map(x -> x*2);"]
+  },
+  c:{
+    easy:["int x = 10;","printf(\"Hello World\");","char nama[] = \"Syntax\";","int total = 0;","x++;","return 0;","int arr[5];","if (x > 0)","x = x * 2;","scanf(\"%d\", &x);"],
+    medium:["for (int i = 0; i < 10; i++)","if (nilai >= 75) { printf(\"Lulus\"); }","int hitungLuas(int p, int l) {","int arr[] = {1, 2, 3, 4, 5};","while (x > 0) { x--; }","malloc(sizeof(int) * n)","struct Node { int data; struct Node* next; };","FILE* f = fopen(\"data.txt\", \"r\");","typedef struct { int x; int y; } Point;","int* ptr = &x;"],
+    hard:["struct Node* buat_node(int data) { struct Node* n = malloc(sizeof(*n)); n->data = data; n->next = NULL; return n; }","void quick_sort(int arr[], int low, int high) {","int dp[MAX][MAX] = {0};","void* memcpy(void* dst, const void* src, size_t n);","int biner_cari(int arr[], int n, int target) {","typedef struct { char nama[50]; int nilai; } Mahasiswa;","#define MAX(a,b) ((a) > (b) ? (a) : (b))","pthread_create(&tid, NULL, fungsi, NULL);","void swap(int* a, int* b) { int t = *a; *a = *b; *b = t; }","int* alokasi_array(int n) { return (int*)calloc(n, sizeof(int)); }"]
+  },
+  cpp:{
+    easy:["int x = 10;","cout << \"Hello World\";","string nama = \"Syntax\";","int total = 0;","x++;","return 0;","vector<int> arr;","if (x > 0)","x = x * 2;","cin >> x;"],
+    medium:["for (int i = 0; i < 10; i++)","if (nilai >= 75) { cout << \"Lulus\"; }","int hitungLuas(int p, int l) {","vector<int> arr = {1, 2, 3, 4, 5};","sort(arr.begin(), arr.end());","while (x > 0) { x--; }","map<string, int> kamus;","try { ... } catch (exception& e) { }","auto lambda = [](int x) { return x * 2; };","unique_ptr<int> ptr = make_unique<int>(10);"],
+    hard:["class Mahasiswa : public Person {","template<typename T> T findMax(vector<T>& v) {","sort(v.begin(), v.end(), [](auto& a, auto& b){ return a.nilai > b.nilai; });","int dp[MAX][MAX] = {};","void quickSort(vector<int>& arr, int lo, int hi) {","virtual void display() const override {","shared_ptr<Node> root = make_shared<Node>(val);","std::thread t([&](){ process(data); }); t.join();","unordered_map<string,vector<int>> graph;","auto it = find_if(v.begin(), v.end(), [](const auto& x){ return x.id == target; });"]
+  },
+  sql:{
+    easy:["SELECT * FROM users;","INSERT INTO users VALUES (1, 'Syntax');","DELETE FROM users WHERE id = 1;","UPDATE users SET nama = 'Rush';","CREATE TABLE users (id INT);","DROP TABLE users;","SELECT nama FROM users;","WHERE id = 1","ORDER BY nama ASC","LIMIT 10"],
+    medium:["SELECT nama, nilai FROM mahasiswa WHERE nilai >= 75;","INSERT INTO orders (id, total) VALUES (1, 50000);","UPDATE mahasiswa SET nilai = 90 WHERE nim = '001';","SELECT COUNT(*) FROM users GROUP BY status;","SELECT * FROM orders ORDER BY total DESC LIMIT 10;","JOIN mahasiswa ON m.id = k.mhs_id","SELECT AVG(nilai) FROM mahasiswa;","DELETE FROM log WHERE tanggal < '2024-01-01';","CREATE INDEX idx_nama ON users(nama);","ALTER TABLE users ADD COLUMN email VARCHAR(100);"],
+    hard:["SELECT m.nama, AVG(n.nilai) FROM mahasiswa m JOIN nilai n ON m.id = n.mhs_id GROUP BY m.nama HAVING AVG(n.nilai) >= 75;","CREATE TABLE mahasiswa (id INT PRIMARY KEY AUTO_INCREMENT, nama VARCHAR(100) NOT NULL, nim VARCHAR(20) UNIQUE);","SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY kelas ORDER BY nilai DESC) rn FROM nilai) t WHERE rn = 1;","UPDATE mahasiswa SET status = 'lulus' WHERE id IN (SELECT mhs_id FROM nilai WHERE nilai >= 75 GROUP BY mhs_id HAVING COUNT(*) >= 5);","CREATE VIEW top_mahasiswa AS SELECT nama, AVG(nilai) avg_nilai FROM mahasiswa m JOIN nilai n ON m.id = n.mhs_id GROUP BY m.id ORDER BY avg_nilai DESC;","WITH RECURSIVE cte AS (SELECT id, parent_id, nama FROM kategori WHERE parent_id IS NULL UNION ALL SELECT k.id, k.parent_id, k.nama FROM kategori k JOIN cte ON k.parent_id = cte.id) SELECT * FROM cte;","SELECT k.nama, COUNT(m.id) jumlah FROM kelas k LEFT JOIN mahasiswa m ON k.id = m.kelas_id GROUP BY k.id ORDER BY jumlah DESC;","INSERT INTO log SELECT NOW(), user_id, action FROM audit_temp WHERE processed = 0;","ALTER TABLE orders ADD CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;","SELECT DISTINCT k.nama FROM kelas k WHERE NOT EXISTS (SELECT 1 FROM mahasiswa m WHERE m.kelas_id = k.id AND m.nilai < 75);"]
+  },
+  html:{
+    easy:["<h1>Hello World</h1>","<p>Paragraf teks</p>","<div class=\"box\">","<a href=\"#\">Link</a>","<img src=\"img.jpg\" alt=\"\">","<br>","<span>teks</span>","<ul><li>Item</li></ul>","body { margin: 0; }","color: #1D4ED8;"],
+    medium:["<nav class=\"navbar\">","<form action=\"/login\" method=\"post\">","<input type=\"text\" placeholder=\"Nama...\">","display: flex; align-items: center;","grid-template-columns: repeat(3, 1fr);","@media (max-width: 768px) {","<button type=\"submit\">Kirim</button>","background: linear-gradient(to right, #1D4ED8, #7C3AED);","border: 1px solid rgba(0,0,0,0.1);","transition: all 0.3s ease;"],
+    hard:["<header class=\"site-header\" role=\"banner\">","@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }","<template id=\"card-template\"><div class=\"card\"><slot></slot></div></template>","display: grid; grid-template-areas: 'header header' 'sidebar main';","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">","filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));","<input type=\"search\" autocomplete=\"off\" aria-label=\"Cari istilah\">","--accent: #1D4ED8; --bg: #F6F4EF; --ink: #18181B;","scroll-behavior: smooth; scroll-snap-type: x mandatory;","content-visibility: auto; contain-intrinsic-size: 300px;"]
+  }
+};
+
+const codeState={
+  active:false,lang:"javascript",difficulty:"medium",
+  snippets:[],snippetIdx:0,currentSnippet:"",typedCount:0,wrongAt:-1,
+  score:0,correctKeys:0,totalKeys:0,wrongCount:0,
+  elapsedTime:0,rafId:null,done:0
+};
+
+function codeRender(){
+  const el=document.getElementById("code-display");
+  if(!el||!codeState.currentSnippet)return;
+  const s=codeState.currentSnippet;
+  let html="";
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    // Tampilkan spasi sebagai titik tengah, tab sebagai panah — agar terlihat
+    const disp=c===" "?"<span style='opacity:.4'>·</span>":c==="\t"?"<span style='opacity:.4'>→</span>":esc(c);
+    if(i<codeState.typedCount){
+      html+=`<span class="c-typed">${disp}</span>`;
+    } else if(i===codeState.typedCount&&codeState.wrongAt>=0){
+      // Karakter ini salah diketik — tandai merah
+      html+=`<span class="c-wrong">${disp}</span>`;
+    } else if(i===codeState.typedCount){
+      // Karakter aktif yang harus diketik berikutnya
+      html+=`<span class="c-current">${disp}</span>`;
+    } else {
+      html+=`<span class="c-pending">${disp}</span>`;
+    }
+  }
+  el.innerHTML=html;
+  // Scroll ke karakter aktif agar selalu terlihat
+  const curEl=el.querySelector(".c-current,.c-wrong");
+  if(curEl)curEl.scrollIntoView({block:"nearest",inline:"nearest"});
+  // Progress bar
+  const pct=(codeState.snippetIdx/Math.max(1,codeState.snippets.length))*100;
+  const pb=document.getElementById("code-progress");
+  if(pb)pb.style.width=pct+"%";
+}
+
+function codeUpdateStats(){
+  const mins=codeState.elapsedTime/60;
+  const wpm=codeState.elapsedTime>=1?Math.round((codeState.correctKeys/5)/mins):0;
+  const acc=codeState.totalKeys===0?100:Math.round((codeState.correctKeys/codeState.totalKeys)*100);
+  document.getElementById("code-score").textContent=codeState.score.toLocaleString("id-ID");
+  document.getElementById("code-wpm").textContent=wpm;
+  document.getElementById("code-acc").textContent=acc+"%";
+  document.getElementById("code-done").textContent=codeState.done;
+}
+
+function codeHandleKey(ch){
+  if(!codeState.active)return;
+  const s=codeState.currentSnippet;
+
+  // Jika ada karakter salah yang belum dikoreksi (wrongAt >= 0),
+  // user WAJIB tekan Backspace dulu — tolak semua input lain
+  if(codeState.wrongAt>=0){
+    SoundFX.keyWrong();
+    const el=document.getElementById("code-display");
+    if(el){el.style.outline="2px solid #DC2626";setTimeout(()=>{if(el)el.style.outline="";},180);}
+    return; // Jangan hitung totalKeys — bukan input valid
+  }
+
+  // Karakter yang akan dicocokkan
+  const expected=s[codeState.typedCount];
+  codeState.totalKeys++;
+
+  if(ch===expected){
+    // Benar
+    codeState.correctKeys++;
+    codeState.typedCount++;
+    SoundFX.keyCorrect();
+    if(codeState.typedCount>=s.length){
+      codeSnippetDone();
+    }else{
+      codeRender();
+      codeUpdateStats();
+    }
+  }else{
+    // Salah — catat posisi kesalahan, TIDAK geser typedCount
+    codeState.wrongCount++;
+    codeState.wrongAt=codeState.typedCount; // posisi yg salah
+    SoundFX.keyWrong();
+    codeRender();
+    codeUpdateStats();
+  }
+}
+
+function codeSnippetDone(){
+  codeState.done++;
+  codeState.score+=codeState.currentSnippet.length*15;
+  SoundFX.wordDone();
+  codeState.snippetIdx++;
+  if(codeState.snippetIdx>=codeState.snippets.length){codeEndGame();return;}
+  codeState.currentSnippet=codeState.snippets[codeState.snippetIdx];
+  codeState.typedCount=0;codeState.wrongAt=-1;
+  codeRender();codeUpdateStats();
+}
+
+function codeEndGame(){
+  codeState.active=false;
+  if(codeState.rafId){clearInterval(codeState.rafId);codeState.rafId=null;}
+  SoundFX.gameOver();
+  const mins=codeState.elapsedTime/60;
+  const wpm=codeState.elapsedTime>=1?Math.round((codeState.correctKeys/5)/mins):0;
+  const cpm=codeState.elapsedTime>=1?Math.round(codeState.correctKeys/mins):0;
+  const acc=codeState.totalKeys===0?100:Math.round((codeState.correctKeys/codeState.totalKeys)*100);
+  const langNames={javascript:"JavaScript",python:"Python",java:"Java",c:"C",cpp:"C++",sql:"SQL",html:"HTML/CSS"};
+  const diffNames={easy:"Mudah",medium:"Sedang",hard:"Sulit"};
+  document.getElementById("screen-code").classList.add("hidden");
+  document.getElementById("cres-kicker").textContent=`Code Typing — ${langNames[codeState.lang]}`;
+  document.getElementById("cres-title").textContent=`Sesi Selesai`;
+  const statsEl=document.getElementById("cres-stats");
+  if(statsEl)statsEl.innerHTML=`
+    <div class="stat-cell"><div class="stat-cell-label">Skor</div><div class="stat-cell-val">${codeState.score.toLocaleString("id-ID")}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">WPM</div><div class="stat-cell-val">${wpm}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">CPM</div><div class="stat-cell-val">${cpm}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Akurasi</div><div class="stat-cell-val">${acc}%</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Kode Selesai</div><div class="stat-cell-val">${codeState.done}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Karakter Benar</div><div class="stat-cell-val">${codeState.correctKeys}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Karakter Salah</div><div class="stat-cell-val">${codeState.wrongCount}</div></div>
+    <div class="stat-cell"><div class="stat-cell-label">Bahasa</div><div class="stat-cell-val">${langNames[codeState.lang]}</div></div>
+  `;
+  // Simpan riwayat
+  const hist=readStor(SK.history,[]);
+  hist.unshift({date:new Date().toISOString(),mode:`Code Typing (${langNames[codeState.lang]})`,
+    category:langNames[codeState.lang],difficulty:diffNames[codeState.difficulty],
+    score:codeState.score,wpm,cpm,accuracy:acc,level:codeState.done});
+  if(hist.length>50)hist.length=50;
+  writeStor(SK.history,hist);
+  const rec=readStor(SK.records,DEF_RECORDS);
+  if(codeState.score>rec.bestScore)rec.bestScore=codeState.score;
+  if(wpm>rec.bestWpm)rec.bestWpm=wpm;rec.totalGames++;
+  writeStor(SK.records,rec);
+  // Evaluasi achievement Code
+  const unlockedC=readStor(SK.achievements,{});let cAchChanged=false;
+  if(!unlockedC.first_blood){unlockedC.first_blood={unlockedAt:new Date().toISOString()};cAchChanged=true;showToast("Pencapaian Terbuka!","First Blood: Sesi pertama selesai!");}
+  if(!unlockedC.code_initiate){unlockedC.code_initiate={unlockedAt:new Date().toISOString()};cAchChanged=true;showToast("Pencapaian Terbuka!","Code Initiate: Sesi Code Typing pertama!");}
+  if(!unlockedC.code_master&&wpm>=40){unlockedC.code_master={unlockedAt:new Date().toISOString()};cAchChanged=true;showToast("Pencapaian Terbuka!","Code Master: WPM 40+ di Code Typing!");}
+  if(cAchChanged)writeStor(SK.achievements,unlockedC);
+  document.getElementById("screen-code-result").classList.remove("hidden");
+}
+
+function startCodeTyping(lang,diff){
+  const pool=CODE_SNIPPETS[lang]?.[diff]||CODE_SNIPPETS.javascript.easy;
+  const shuffled=[...pool].sort(()=>Math.random()-.5);
+  Object.assign(codeState,{active:true,lang,difficulty:diff,
+    snippets:shuffled,snippetIdx:0,currentSnippet:shuffled[0],
+    typedCount:0,wrongAt:-1,score:0,correctKeys:0,totalKeys:0,wrongCount:0,
+    elapsedTime:0,done:0});
+  const langNames={javascript:"JavaScript",python:"Python",java:"Java",c:"C",cpp:"C++",sql:"SQL",html:"HTML/CSS"};
+  const diffNames={easy:"Mudah",medium:"Sedang",hard:"Sulit"};
+  document.getElementById("code-kicker").textContent=`Code Typing — ${langNames[lang]} · ${diffNames[diff]}`;
+  document.getElementById("screen-start").classList.add("hidden");
+  document.getElementById("screen-code").classList.remove("hidden");
+  codeRender();codeUpdateStats();
+  const ci=document.getElementById("code-input");
+  if(ci)ci.focus();
+  codeState.rafId=setInterval(()=>{if(codeState.active)codeState.elapsedTime++;codeUpdateStats();},1000);
+}
+
+// Keyboard code
+document.addEventListener("keydown",e=>{
+  if(!codeState.active)return;
+  if(e.key==="Escape"){codeEndGame();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Tab"){e.preventDefault();codeHandleKey("\t");return;}
+  if(e.key==="Enter"){e.preventDefault();codeHandleKey("\n");return;}
+  if(e.key==="Backspace"){
+    e.preventDefault();
+    if(codeState.wrongAt>=0){
+      // Ada karakter salah di posisi typedCount — hapus kesalahan, JANGAN mundur posisi
+      codeState.wrongAt=-1;
+      codeRender();
+    } else if(codeState.typedCount>0){
+      // Tidak ada kesalahan — mundur satu karakter benar
+      codeState.typedCount--;
+      codeState.correctKeys=Math.max(0,codeState.correctKeys-1);
+      codeRender();
+    }
+    return;
+  }
+  if(e.key.length===1)codeHandleKey(e.key);
+});
+
+// ============================================================
+// PROGRESSION ANALYTICS ENGINE
+// ============================================================
+let analyticsDays=30;
+
+function getFilteredHistory(days){
+  const hist=readStor(SK.history,[]);
+  if(!days)return hist;
+  const cutoff=Date.now()-days*24*60*60*1000;
+  return hist.filter(h=>new Date(h.date).getTime()>=cutoff);
+}
+
+function renderAnalytics(){
+  const hist=getFilteredHistory(analyticsDays);
+  // Cards
+  const cards=document.getElementById("analytics-cards");
+  if(cards){
+    if(!hist.length){
+      cards.innerHTML=`<div style="grid-column:1/-1;padding:12px;color:var(--ink-muted);font-size:.82rem">Belum ada data. Mainkan beberapa sesi terlebih dahulu.</div>`;
+    }else{
+      const totalTime=hist.reduce((s,h)=>s+(h.wpm>0?(h.score/(h.wpm*5/60)||0):0),0);
+      const avgWpm=Math.round(hist.reduce((s,h)=>s+h.wpm,0)/hist.length);
+      const maxWpm=Math.max(...hist.map(h=>h.wpm));
+      const avgAcc=Math.round(hist.reduce((s,h)=>s+h.accuracy,0)/hist.length);
+      const topScore=Math.max(...hist.map(h=>h.score));
+      const avgCpm=Math.round(hist.reduce((s,h)=>s+(h.cpm||0),0)/hist.length);
+      cards.innerHTML=`
+        <div class="an-card"><div class="an-card-label">Total Sesi</div><div class="an-card-val">${hist.length}</div></div>
+        <div class="an-card"><div class="an-card-label">Rata-rata WPM</div><div class="an-card-val">${avgWpm}</div></div>
+        <div class="an-card"><div class="an-card-label">WPM Tertinggi</div><div class="an-card-val">${maxWpm}</div></div>
+        <div class="an-card"><div class="an-card-label">Rata-rata Akurasi</div><div class="an-card-val">${avgAcc}%</div></div>
+        <div class="an-card"><div class="an-card-label">Skor Terbaik</div><div class="an-card-val">${topScore.toLocaleString("id-ID")}</div></div>
+        <div class="an-card"><div class="an-card-label">Rata-rata CPM</div><div class="an-card-val">${avgCpm}</div></div>
+        <div class="an-card"><div class="an-card-label">Total Kesalahan</div><div class="an-card-val">${hist.reduce((s,h)=>s+(h.wpm>0?Math.round(h.wpm*(100-h.accuracy)/100):0),0)}</div></div>
+        <div class="an-card"><div class="an-card-label">Total Kata Benar</div><div class="an-card-val">${hist.reduce((s,h)=>s+(h.wpm||0),0)}</div></div>
+      `;
+    }
+  }
+  // Charts
+  drawChart("chart-wpm",hist.slice().reverse(),"wpm","WPM","#1D4ED8");
+  drawChart("chart-acc",hist.slice().reverse(),"accuracy","Akurasi","#15803D");
+  // Compare
+  renderCompare(hist);
+  // Insight
+  renderInsight(hist);
+}
+
+function drawChart(canvasId,data,field,label,color){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  // Pakai offsetWidth setelah visible — fallback ke 400
+  const W=canvas.offsetWidth>0?canvas.offsetWidth:canvas.parentElement?.offsetWidth||400;
+  const H=140;
+  canvas.width=W;canvas.height=H;
+  ctx.clearRect(0,0,W,H);
+
+  // Ambil warna dari CSS variable secara nyata
+  const isDark=document.documentElement.getAttribute("data-theme")==="dark";
+  const gridColor=isDark?"#2E2E36":"#D4D4D8";
+  const textColor=isDark?"#71717A":"#71717A";
+  const bgColor=isDark?"#18181D":"#FFFFFF";
+
+  if(!data||!data.length){
+    ctx.fillStyle=textColor;ctx.font="12px sans-serif";ctx.textAlign="center";
+    ctx.fillText("Belum ada data — mainkan beberapa sesi terlebih dahulu",W/2,H/2);
+    return;
+  }
+
+  const vals=data.map(d=>Number(d[field])||0);
+  const mx=Math.max(...vals,1);
+  const pad={top:16,right:12,bottom:20,left:36};
+  const iW=W-pad.left-pad.right;
+  const iH=H-pad.top-pad.bottom;
+
+  // Grid lines + Y labels
+  ctx.strokeStyle=gridColor;ctx.lineWidth=0.5;ctx.font="9px monospace";ctx.fillStyle=textColor;ctx.textAlign="right";
+  for(let g=0;g<=4;g++){
+    const y=pad.top+(iH/4)*g;
+    const val=Math.round(mx*(1-g/4));
+    ctx.beginPath();ctx.moveTo(pad.left,y);ctx.lineTo(W-pad.right,y);ctx.stroke();
+    ctx.fillText(val,pad.left-4,y+3);
+  }
+
+  // Area fill
+  ctx.beginPath();
+  data.forEach((d,i)=>{
+    const x=pad.left+(i/Math.max(data.length-1,1))*iW;
+    const y=pad.top+iH-(vals[i]/mx)*iH;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  // Close area
+  const lastX=pad.left+iW;
+  const firstX=pad.left;
+  ctx.lineTo(lastX,pad.top+iH);
+  ctx.lineTo(firstX,pad.top+iH);
+  ctx.closePath();
+  ctx.fillStyle=color+"22";
+  ctx.fill();
+
+  // Line
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin="round";
+  data.forEach((d,i)=>{
+    const x=pad.left+(i/Math.max(data.length-1,1))*iW;
+    const y=pad.top+iH-(vals[i]/mx)*iH;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  // Dots + X labels (tanggal)
+  ctx.textAlign="center";ctx.font="8px monospace";
+  data.forEach((d,i)=>{
+    const x=pad.left+(i/Math.max(data.length-1,1))*iW;
+    const y=pad.top+iH-(vals[i]/mx)*iH;
+    ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
+    // Hanya tampilkan label tiap beberapa titik agar tidak bertumpuk
+    if(data.length<=10||(i%(Math.ceil(data.length/6))===0)){
+      ctx.fillStyle=textColor;
+      const dt=d.date?new Date(d.date):null;
+      const lbl=dt?`${dt.getDate()}/${dt.getMonth()+1}`:"";
+      ctx.fillText(lbl,x,H-4);
+    }
+  });
+}
+
+function renderCompare(hist){
+  const el=document.getElementById("analytics-compare");
+  if(!el)return;
+  if(hist.length<2){el.innerHTML=`<div style="grid-column:1/-1;padding:10px;color:var(--ink-muted);font-size:.8rem">Butuh minimal 2 sesi untuk perbandingan.</div>`;return;}
+  const half=Math.min(5,Math.floor(hist.length/2));
+  const recent=hist.slice(0,half);
+  const prev=hist.slice(half,half*2);
+  const avg=(arr,f)=>Math.round(arr.reduce((s,h)=>s+(h[f]||0),0)/arr.length);
+  const rWpm=avg(recent,"wpm"),pWpm=avg(prev,"wpm");
+  const rAcc=avg(recent,"accuracy"),pAcc=avg(prev,"accuracy");
+  const rScore=avg(recent,"score"),pScore=avg(prev,"score");
+  const rCpm=avg(recent,"cpm")||0,pCpm=avg(prev,"cpm")||0;
+  function row(label,rv,pv,unit=""){
+    const diff=rv-pv;const cls=diff>0?"pos":diff<0?"neg":"";
+    const sign=diff>0?"+":"";
+    return `<div class="compare-row"><span>${label}</span><span class="compare-delta ${cls}">${sign}${diff}${unit}</span></div>`;
+  }
+  el.innerHTML=`
+    <div class="compare-col">
+      <div class="compare-col-title">Sebelumnya (${half} sesi)</div>
+      <div class="compare-row"><span>WPM</span><span>${pWpm}</span></div>
+      <div class="compare-row"><span>Akurasi</span><span>${pAcc}%</span></div>
+      <div class="compare-row"><span>Skor Rata</span><span>${pScore.toLocaleString("id-ID")}</span></div>
+      <div class="compare-row"><span>CPM</span><span>${pCpm}</span></div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-col-title">Terbaru (${half} sesi) — Perubahan</div>
+      ${row("WPM",rWpm,pWpm)}
+      ${row("Akurasi",rAcc,pAcc,"%")}
+      ${row("Skor",rScore,pScore)}
+      ${row("CPM",rCpm,pCpm)}
+    </div>
+  `;
+}
+
+function renderInsight(hist){
+  const el=document.getElementById("analytics-insight");
+  if(!el)return;
+  if(hist.length<3){el.innerHTML="Mainkan minimal 3 sesi untuk mendapatkan analisis kemampuan.";return;}
+  const insights=[];
+  const half=Math.min(5,Math.floor(hist.length/2));
+  const recent=hist.slice(0,half),prev=hist.slice(half,half*2);
+  const avg=(arr,f)=>arr.reduce((s,h)=>s+(h[f]||0),0)/arr.length;
+  const wpmDiff=avg(recent,"wpm")-avg(prev,"wpm");
+  const accDiff=avg(recent,"accuracy")-avg(prev,"accuracy");
+  if(wpmDiff>2)insights.push(`Kecepatan mengetik meningkat ${Math.round(wpmDiff)} WPM dibanding sesi sebelumnya.`);
+  else if(wpmDiff<-2)insights.push(`Kecepatan mengetik turun ${Math.abs(Math.round(wpmDiff))} WPM. Coba latihan lebih teratur.`);
+  else insights.push("Kecepatan mengetik stabil.");
+  if(accDiff>1)insights.push(`Akurasi meningkat ${Math.round(accDiff)}% — ketepatan mengetik semakin baik.`);
+  else if(accDiff<-1)insights.push(`Akurasi turun ${Math.abs(Math.round(accDiff))}% — fokus pada ketepatan, bukan kecepatan.`);
+  const modes={};hist.forEach(h=>{modes[h.mode]=(modes[h.mode]||0)+1;});
+  const topMode=Object.entries(modes).sort((a,b)=>b[1]-a[1])[0];
+  if(topMode)insights.push(`Mode paling sering dimainkan: ${topMode[0]} (${topMode[1]} sesi).`);
+  const maxWpm=Math.max(...hist.map(h=>h.wpm));
+  insights.push(`WPM tertinggi yang pernah dicapai: ${maxWpm} WPM.`);
+  if(hist.length>=10)insights.push(`Konsistensi baik — sudah ${hist.length} sesi tercatat.`);
+  el.innerHTML=`<ul>${insights.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+}
+
+function renderBossTab(){
+  const bp=readStor("syntax_rush_boss_v1",{wins:0,bestScore:0,bestBoss:0,totalDmg:0});
+  const bossNames=BOSSES.map(b=>b.name);
+  const el=document.getElementById("pb-boss");
+  if(el)el.textContent=bp.bestBoss>0?bossNames[Math.min(bp.bestBoss-1,BOSSES.length-1)]:"-";
+  const we=document.getElementById("pb-boss-wins");if(we)we.textContent=bp.wins||0;
+  const se=document.getElementById("pb-boss-score");if(se)se.textContent=(bp.bestScore||0).toLocaleString("id-ID");
+  const de=document.getElementById("pb-boss-dmg");if(de)de.textContent=(bp.totalDmg||0).toLocaleString("id-ID");
 }
 
 init();
