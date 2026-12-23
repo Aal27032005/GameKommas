@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syntax Rush — Instrumen Latihan Ketik Informatika</title>
+  <style>
+    /* =========================================================================
+       SWISS EDITORIAL / LAB INSTRUMENT DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      --bg-paper: #F6F4EF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDEAE2;
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --border-hairline: #D4D4D8;
+      --border-strong: #18181B;
+      --accent-cobalt: #1D4ED8;
+      --accent-cobalt-soft: #EFF6FF;
+      --signal-green: #15803D;
+      --signal-green-soft: #F0FDF4;
+      --signal-red: #DC2626;
+      --signal-red-soft: #FEF2F2;
+
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* =========================================================================
+       LAYOUT UTAMA (NO PAGE SCROLL)
+       ========================================================================= */
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100dvh;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      gap: 12px;
+    }
+
+    /* Header Instrumen & Telemetri */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 10px 16px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .telemetry-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 64px;
+    }
+
+    .metric-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .metric-value.combo-active {
+      color: var(--accent-cobalt);
+    }
+
+    /* Nyawa (3 Ikon Hati SVG) */
+    .lives-container {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .heart-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--signal-red);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .heart-icon.lost {
+      color: var(--border-hairline);
+      opacity: 0.6;
+    }
+
+    /* Kontrol Aksi (Mute & Pause) */
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       ARENA JATUH KATA (INSTRUMEN PRESISI)
+       ========================================================================= */
+    .arena-wrapper {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Garis skala vertikal tipis di tepi kiri arena */
+    .arena-ruler {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 10px;
+      border-right: 1px solid var(--border-hairline);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 23px,
+        var(--border-hairline) 23px,
+        var(--border-hairline) 24px
+      );
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Zona Bahaya di bagian bawah arena */
+    .danger-zone {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 16%;
+      border-top: 1px dashed rgba(220, 38, 38, 0.45);
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(220, 38, 38, 0.025),
+        rgba(220, 38, 38, 0.025) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .danger-label {
+      position: absolute;
+      right: 12px;
+      top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(220, 38, 38, 0.7);
+    }
+
+    /* Garis Baseline Bawah */
+    .baseline-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--ink-primary);
+      z-index: 3;
+      transition: background-color 0.12s ease;
+    }
+
+    .baseline-bar.flash-success {
+      background: var(--signal-green);
+    }
+
+    .baseline-bar.flash-danger {
+      background: var(--signal-red);
+    }
+
+    /* Layer Kata yang Jatuh */
+    .words-layer {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .word-token {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      will-change: transform;
+      transition: border-color 0.1s ease, background-color 0.1s ease;
+    }
+
+    .word-token.locked {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent-cobalt);
+      z-index: 5;
+    }
+
+    .word-token.in-danger:not(.locked) {
+      border-color: rgba(220, 38, 38, 0.65);
+    }
+
+    .word-category-pill {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .word-token.locked .word-category-pill {
+      color: var(--accent-cobalt);
+    }
+
+    .word-letters {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .char-typed {
+      color: var(--signal-green);
+    }
+
+    .char-current {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent-cobalt);
+    }
+
+    .char-pending {
+      color: var(--ink-primary);
+    }
+
+    /* Animasi mikro saat salah ketik (2-3px shake) & kilat merah */
+    @keyframes micro-shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+
+    .word-token.error-flash {
+      border-color: var(--signal-red) !important;
+      background-color: var(--signal-red-soft) !important;
+    }
+
+    .word-token.error-flash .word-letters {
+      animation: micro-shake 0.16s ease-in-out;
+    }
+
+    .word-token.error-flash .char-current {
+      color: var(--signal-red);
+      text-decoration-color: var(--signal-red);
+    }
+
+    /* =========================================================================
+       PANEL HINT / DEFINISI EDUKATIF DI BAWAH ARENA
+       ========================================================================= */
+    .hint-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 12px 16px;
+      min-height: 58px;
+    }
+
+    .hint-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hint-badge {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+    }
+
+    .hint-badge.active {
+      border-color: var(--accent-cobalt);
+      background: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+    }
+
+    .hint-text {
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hint-text.muted {
+      color: var(--ink-muted);
+    }
+
+    .hint-shortcut {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       OVERLAY LAYAR (MULAI, PAUSE, GAME OVER)
+       ========================================================================= */
+    .overlay-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(246, 244, 239, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 20;
+    }
+
+    .overlay-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 28px 32px;
+      max-height: 100%;
+      overflow-y: auto;
+    }
+
+    .modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cobalt);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Pilihan Tingkat Kesulitan */
+    .difficulty-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .difficulty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .diff-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .diff-option:hover {
+      border-color: var(--ink-secondary);
+    }
+
+    .diff-option.selected {
+      background: var(--accent-cobalt-soft);
+      border: 1.5px solid var(--accent-cobalt);
+    }
+
+    .diff-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .diff-option.selected .diff-name {
+      color: var(--accent-cobalt);
+    }
+
+    .diff-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tombol Utama & Sekunder */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 42px;
+      padding: 0 20px;
+      background: var(--ink-primary);
+      color: var(--bg-surface);
+      border: 1px solid var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+    }
+
+    .btn-secondary {
+      height: 42px;
+      padding: 0 18px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Ringkasan Game Over */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 20px;
+    }
+
+    .stat-cell {
+      padding: 12px;
+      border-right: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+    }
+
+    .stat-cell:last-child {
+      border-right: none;
+    }
+
+    .stat-cell-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-cell-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    .missed-section {
+      margin-bottom: 20px;
+    }
+
+    .missed-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .missed-list {
+      border: 1px solid var(--border-hairline);
+      max-height: 165px;
+      overflow-y: auto;
+      background: var(--bg-paper);
+    }
+
+    .missed-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .missed-item:last-child {
+      border-bottom: none;
+    }
+
+    .missed-word {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--signal-red);
+    }
+
+    .missed-hint {
+      color: var(--ink-secondary);
+    }
+
+    .missed-empty {
+      padding: 12px;
+      font-size: 0.85rem;
+      color: var(--signal-green);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: 10px 12px;
+      }
+      .hud-bar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .telemetry-group {
+        gap: 12px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-cell:nth-child(2) {
+        border-right: none;
+      }
+      .stat-cell:nth-child(1),
+      .stat-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .hint-shortcut {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER TELEMETRI & KONTROL -->
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="brand-title">Syntax Rush</span>
+        <span class="brand-tag">INFORMATIKA // LATIHAN KETIK</span>
+      </div>
+
+      <div class="telemetry-group">
+        <div class="metric">
+          <span class="metric-label">Skor</span>
+          <span class="metric-value" id="hud-score">0</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Level</span>
+          <span class="metric-value" id="hud-level">1</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Combo</span>
+          <span class="metric-value" id="hud-combo">0 (1x)</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Akurasi</span>
+          <span class="metric-value" id="hud-accuracy">100%</span>
+        </div>
+
+        <div class="lives-container" id="hud-lives" aria-label="Sisa Nyawa">
+          <!-- 3 Hati SVG dirender melalui JS atau statis -->
+          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <div class="hud-controls">
+          <button type="button" class="icon-btn" id="btn-mute" title="Bisukan / Aktifkan Suara">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="mute-label">Suara</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-pause" disabled title="Jeda / Lanjut (Esc)">
+            <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <svg id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="pause-label">Jeda</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ARENA PERMAINAN -->
+    <main class="arena-wrapper" id="arena">
+      <div class="arena-ruler" aria-hidden="true"></div>
+      <div class="danger-zone" aria-hidden="true">
+        <span class="danger-label">Batas Kritis</span>
+      </div>
+
+      <div class="words-layer" id="words-layer"></div>
+      <div class="baseline-bar" id="baseline-bar"></div>
+
+      <!-- LAYAR MULAI -->
+      <section class="overlay-backdrop" id="screen-start">
+        <div class="modal-card">
+          <div class="modal-kicker">Modul Latihan Ketik // Informatika</div>
+          <h1 class="modal-title">Syntax Rush</h1>
+          <p class="modal-desc">
+            Ketik istilah informatika dan pemrograman sebelum menyentuh garis bawah.
+            Saat huruf pertama ditekan, sistem otomatis mengunci kata terdekat di bawah.
+            Setiap 5 kata beruntun tanpa salah menaikkan pengali skor.
+          </p>
+
+          <span class="difficulty-label">Pilih Tingkat Kesulitan</span>
+          <div class="difficulty-grid" id="difficulty-grid">
+            <button type="button" class="diff-option" data-diff="easy">
+              <span class="diff-name">Mudah</span>
+              <span class="diff-meta">Lambat · 3.2s spawn</span>
+            </button>
+            <button type="button" class="diff-option selected" data-diff="medium">
+              <span class="diff-name">Sedang</span>
+              <span class="diff-meta">Standar · 2.4s spawn</span>
+            </button>
+            <button type="button" class="diff-option" data-diff="hard">
+              <span class="diff-name">Sulit</span>
+              <span class="diff-meta">Cepat · 1.7s spawn</span>
+            </button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btn-start">Mulai Main</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR PAUSE -->
+      <section class="overlay-backdrop hidden" id="screen-pause">
+        <div class="modal-card">
+          <div class="modal-kicker">Status Sistem</div>
+          <h2 class="modal-title">Permainan Dijeda</h2>
+          <p class="modal-desc">
+            Tekan tombol Lanjutkan atau tombol <strong>Esc</strong> pada keyboard untuk kembali bermain.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btn-resume">Lanjutkan</button>
+            <button type="button" class="btn-secondary" id="btn-quit-to-menu">Ke Menu Awal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR GAME OVER -->
+      <section class="overlay-backdrop hidden" id="screen-gameover">
+        <div class="modal-card">
+          <div class="modal-kicker">Sesi Selesai</div>
+          <h2 class="modal-title">Laporan Akhir</h2>
+
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-cell-label">Skor Akhir</div>
+              <div class="stat-cell-val" id="go-score">0</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell-label">Level</div>
+              <div class="stat-cell-val" id="go-level">1</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell-label">Akurasi</div>
+              <div class="stat-cell-val" id="go-accuracy">0%</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell-label">Max Combo</div>
+              <div class="stat-cell-val" id="go-max-combo">0</div>
+            </div>
+          </div>
+
+          <div class="missed-section">
+            <div class="missed-header">Catatan Istilah yang Lolos (Bahan Belajar)</div>
+            <div class="missed-list" id="go-missed-list"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btn-restart">Main Lagi</button>
+            <button type="button" class="btn-secondary" id="btn-menu">Ubah Kesulitan</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PANEL DEFINISI EDUKATIF -->
+    <footer class="hint-panel">
+      <div class="hint-left">
+        <span class="hint-badge" id="hint-badge">DEFINISI</span>
+        <span class="hint-text muted" id="hint-text">
+          Mulai mengetik langsung pada keyboard — kata terdekat dengan garis bawah akan terkunci otomatis.
+        </span>
+      </div>
+      <span class="hint-shortcut">[Esc] Jeda / Lanjut</span>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* =========================================================================
+       1. BANK SOAL (MUDAH DIEDIT)
+       Format setiap objek: { text: "istilah", category: "Kategori", hint: "Definisi singkat" }
+       Gunakan huruf kecil tanpa spasi agar nyaman diketik cepat.
+       ========================================================================= */
+    const WORDS = [
+      { text: "algoritma", category: "Logika", hint: "Urutan langkah logis dan sistematis untuk menyelesaikan suatu masalah." },
+      { text: "variabel", category: "Pemrograman", hint: "Wadah bernama di memori untuk menyimpan nilai data yang dapat berubah." },
+      { text: "fungsi", category: "Pemrograman", hint: "Blok kode terstruktur yang menjalankan tugas tertentu dan dapat dipanggil ulang." },
+      { text: "rekursi", category: "Algoritma", hint: "Teknik pemrograman saat sebuah fungsi memanggil dirinya sendiri hingga kondisi dasar." },
+      { text: "kompilator", category: "Sistem", hint: "Program yang menerjemahkan kode sumber bahasa tingkat tinggi menjadi kode mesin." },
+      { text: "boolean", category: "Tipe Data", hint: "Tipe data logika yang hanya memiliki dua nilai: benar (true) atau salah (false)." },
+      { text: "array", category: "Struktur Data", hint: "Struktur data yang menyimpan kumpulan elemen bertipe sama secara berurutan." },
+      { text: "pointer", category: "Memori", hint: "Variabel yang menyimpan alamat memori dari variabel atau objek lain." },
+      { text: "enkripsi", category: "Keamanan", hint: "Proses mengacak data menjadi sandi agar tidak dapat dibaca pihak tanpa kunci." },
+      { text: "database", category: "Data", hint: "Kumpulan data terorganisir yang disimpan dan diakses secara elektronik." },
+      { text: "server", category: "Jaringan", hint: "Komputer atau sistem yang menyediakan layanan dan sumber daya bagi klien." },
+      { text: "protokol", category: "Jaringan", hint: "Aturan standar yang mengatur format dan cara pertukaran data antarperangkat." },
+      { text: "latensi", category: "Jaringan", hint: "Waktu tunda antara pengiriman permintaan data hingga respons mulai diterima." },
+      { text: "bandwidth", category: "Jaringan", hint: "Kapasitas maksimum aliran data yang dapat dikirimkan melalui koneksi per detik." },
+      { text: "antarmuka", category: "Arsitektur", hint: "Titik interaksi atau kontrak komunikasi antara dua sistem maupun pengguna." },
+      { text: "polimorfisme", category: "OOP", hint: "Kemampuan objek berbeda merespons pemanggilan metode yang sama secara unik." },
+      { text: "enkapsulasi", category: "OOP", hint: "Pembungkusan data dan metode dalam satu unit serta pembatasan akses langsung." },
+      { text: "pewarisan", category: "OOP", hint: "Mekanisme kelas anak menurunkan atribut dan perilaku dari kelas induknya." },
+      { text: "iterasi", category: "Logika", hint: "Proses pengulangan serangkaian instruksi hingga kondisi berhenti terpenuhi." },
+      { text: "kondisional", category: "Logika", hint: "Percabangan alur program yang berjalan berdasarkan evaluasi benar atau salah." },
+      { text: "debugging", category: "Pengembangan", hint: "Proses mencari, menganalisis, dan memperbaiki kesalahan atau bug pada kode." },
+      { text: "sintaks", category: "Bahasa", hint: "Aturan tata bahasa penulisan kode yang wajib dipatuhi agar dapat dijalankan." },
+      { text: "semantik", category: "Bahasa", hint: "Makna atau perilaku logis dari rangkaian kode saat dieksekusi oleh komputer." },
+      { text: "biner", category: "Dasar", hint: "Sistem bilangan berbasis dua yang hanya menggunakan angka 0 dan 1." },
+      { text: "heksadesimal", category: "Dasar", hint: "Sistem bilangan berbasis 16 yang memakai digit 0-9 dan huruf A-F." },
+      { text: "tumpukan", category: "Struktur Data", hint: "Struktur data LIFO di mana elemen terakhir masuk adalah yang pertama keluar." },
+      { text: "antrean", category: "Struktur Data", hint: "Struktur data FIFO di mana elemen pertama masuk diproses lebih dahulu." },
+      { text: "indeks", category: "Data", hint: "Struktur penunjuk posisi untuk mempercepat pencarian data di dalam tabel atau array." },
+      { text: "kueri", category: "Data", hint: "Permintaan terstruktur untuk mengambil atau memanipulasi data dari basis data." },
+      { text: "kerangka", category: "Pengembangan", hint: "Struktur dasar kode siap pakai yang mempercepat pembangunan aplikasi." },
+      { text: "repositori", category: "Pengembangan", hint: "Lokasi penyimpanan terpusat untuk kode sumber beserta riwayat perubahannya." },
+      { text: "asinkron", category: "Konkurensi", hint: "Pola eksekusi tugas di latar belakang tanpa memblokir proses utama." },
+      { text: "deadlock", category: "Sistem", hint: "Kondisi dua atau lebih proses saling menunggu sumber daya sehingga macet total." },
+      { text: "cache", category: "Memori", hint: "Penyimpanan sementara berkecepatan tinggi untuk mempercepat akses data berulang." }
+    ];
+
+    /* =========================================================================
+       2. KONFIGURASI TINGKAT KESULITAN
+       ========================================================================= */
+    const DIFFICULTIES = {
+      easy:   { label: "Mudah",  baseSpeed: 42, speedStep: 6,  baseSpawn: 3.2, minSpawn: 1.35, maxWords: 5 },
+      medium: { label: "Sedang", baseSpeed: 58, speedStep: 8,  baseSpawn: 2.4, minSpawn: 1.05, maxWords: 6 },
+      hard:   { label: "Sulit",  baseSpeed: 76, speedStep: 10, baseSpawn: 1.7, minSpawn: 0.80, maxWords: 7 }
+    };
+
+    /* =========================================================================
+       3. AUDIO SYNTHESIZER (WEB AUDIO API TANPA ASET EKSTERNAL)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume();
+        }
+      }
+
+      function playTone(freq, duration, type = "sine", volume = 0.08, endFreq = null) {
+        if (muted) return;
+        ensureContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+        }
+
+        gain.gain.setValueAtTime(volume, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute: () => {
+          muted = !muted;
+          return muted;
+        },
+        keyCorrect: () => playTone(620, 0.045, "triangle", 0.05, 720),
+        keyWrong:   () => playTone(160, 0.09, "sawtooth", 0.06, 110),
+        wordDone:   () => {
+          playTone(523.25, 0.08, "sine", 0.08);
+          setTimeout(() => playTone(783.99, 0.12, "sine", 0.08), 55);
+        },
+        lifeLost:   () => playTone(260, 0.22, "sawtooth", 0.08, 120),
+        gameOver:   () => {
+          playTone(240, 0.18, "triangle", 0.09, 180);
+          setTimeout(() => playTone(165, 0.35, "triangle", 0.09, 95), 160);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       4. REFERENSI DOM & STATE PERMAINAN
+       ========================================================================= */
+    const dom = {
+      arena: document.getElementById("arena"),
+      wordsLayer: document.getElementById("words-layer"),
+      baselineBar: document.getElementById("baseline-bar"),
+      hudScore: document.getElementById("hud-score"),
+      hudLevel: document.getElementById("hud-level"),
+      hudCombo: document.getElementById("hud-combo"),
+      hudAccuracy: document.getElementById("hud-accuracy"),
+      hudLives: document.getElementById("hud-lives"),
+      hintBadge: document.getElementById("hint-badge"),
+      hintText: document.getElementById("hint-text"),
+      btnMute: document.getElementById("btn-mute"),
+      iconSoundOn: document.getElementById("icon-sound-on"),
+      iconSoundOff: document.getElementById("icon-sound-off"),
+      muteLabel: document.getElementById("mute-label"),
+      btnPause: document.getElementById("btn-pause"),
+      iconPause: document.getElementById("icon-pause"),
+      iconPlay: document.getElementById("icon-play"),
+      pauseLabel: document.getElementById("pause-label"),
+      screenStart: document.getElementById("screen-start"),
+      screenPause: document.getElementById("screen-pause"),
+      screenGameOver: document.getElementById("screen-gameover"),
+      diffGrid: document.getElementById("difficulty-grid"),
+      btnStart: document.getElementById("btn-start"),
+      btnResume: document.getElementById("btn-resume"),
+      btnQuitToMenu: document.getElementById("btn-quit-to-menu"),
+      btnRestart: document.getElementById("btn-restart"),
+      btnMenu: document.getElementById("btn-menu"),
+      goScore: document.getElementById("go-score"),
+      goLevel: document.getElementById("go-level"),
+      goAccuracy: document.getElementById("go-accuracy"),
+      goMaxCombo: document.getElementById("go-max-combo"),
+      goMissedList: document.getElementById("go-missed-list")
+    };
+
+    const state = {
+      status: "start", // "start" | "playing" | "paused" | "gameover"
+      difficulty: "medium",
+      score: 0,
+      level: 1,
+      lives: 3,
+      combo: 0,
+      maxCombo: 0,
+      wordsCleared: 0,
+      correctKeys: 0,
+      totalKeys: 0,
+      activeWords: [], // { id, text, category, hint, x, y, width, height, typedCount, el }
+      lockedWordId: null,
+      missedWords: [],
+      spawnTimer: 0,
+      nextWordId: 1,
+      rafId: null,
+      lastTimestamp: 0
+    };
+
+    /* =========================================================================
+       5. HELPER & RENDER UI
+       ========================================================================= */
+    function getMultiplier(combo) {
+      return 1 + Math.floor(combo / 5);
+    }
+
+    function getCurrentSpeed() {
+      const cfg = DIFFICULTIES[state.difficulty];
+      return cfg.baseSpeed + (state.level - 1) * cfg.speedStep;
+    }
+
+    function getCurrentSpawnInterval() {
+      const cfg = DIFFICULTIES[state.difficulty];
+      return Math.max(cfg.minSpawn, cfg.baseSpawn - (state.level - 1) * 0.16);
+    }
+
+    function updateHUD() {
+      const mult = getMultiplier(state.combo);
+      const acc = state.totalKeys === 0
+        ? 100
+        : Math.round((state.correctKeys / state.totalKeys) * 100);
+
+      dom.hudScore.textContent = state.score.toLocaleString("id-ID");
+      dom.hudLevel.textContent = String(state.level);
+      dom.hudCombo.textContent = `${state.combo} (${mult}x)`;
+      dom.hudCombo.classList.toggle("combo-active", mult > 1);
+      dom.hudAccuracy.textContent = `${acc}%`;
+
+      const hearts = dom.hudLives.querySelectorAll(".heart-icon");
+      hearts.forEach((heart, idx) => {
+        heart.classList.toggle("lost", idx >= state.lives);
+      });
+    }
+
+    function updateHintPanel() {
+      let target = state.activeWords.find(w => w.id === state.lockedWordId);
+
+      // Jika belum ada kata terkunci, tampilkan definisi kata paling dekat dengan garis bawah
+      if (!target && state.activeWords.length > 0) {
+        target = state.activeWords.reduce((lowest, curr) =>
+          curr.y > lowest.y ? curr : lowest
+        );
+      }
+
+      if (target) {
+        const isLocked = target.id === state.lockedWordId;
+        dom.hintBadge.textContent = isLocked ? `TERKUNCI · ${target.category}` : target.category;
+        dom.hintBadge.classList.toggle("active", isLocked);
+        dom.hintText.textContent = `${target.text.toUpperCase()} — ${target.hint}`;
+        dom.hintText.classList.remove("muted");
+      } else {
+        dom.hintBadge.textContent = "DEFINISI";
+        dom.hintBadge.classList.remove("active");
+        dom.hintText.textContent = "Ketik langsung huruf pertama dari kata yang muncul untuk mengunci target.";
+        dom.hintText.classList.add("muted");
+      }
+    }
+
+    function flashBaseline(type) {
+      const cls = type === "success" ? "flash-success" : "flash-danger";
+      dom.baselineBar.classList.remove("flash-success", "flash-danger");
+      void dom.baselineBar.offsetWidth; // trigger reflow
+      dom.baselineBar.classList.add(cls);
+      setTimeout(() => dom.baselineBar.classList.remove(cls), 160);
+    }
+
+    function renderWordLetters(wordObj) {
+      const lettersEl = wordObj.el.querySelector(".word-letters");
+      const typed = wordObj.text.slice(0, wordObj.typedCount);
+      const current = wordObj.text.slice(wordObj.typedCount, wordObj.typedCount + 1);
+      const pending = wordObj.text.slice(wordObj.typedCount + 1);
+
+      lettersEl.innerHTML =
+        `<span class="char-typed">${typed}</span>` +
+        `<span class="char-current">${current}</span>` +
+        `<span class="char-pending">${pending}</span>`;
+
+      wordObj.el.classList.toggle("locked", wordObj.id === state.lockedWordId);
+    }
+
+    /* =========================================================================
+       6. SPAWN & SIKLUS HIDUP KATA
+       ========================================================================= */
+    function spawnWord() {
+      const cfg = DIFFICULTIES[state.difficulty];
+      if (state.activeWords.length >= cfg.maxWords) return;
+
+      // Hindari kata duplikat yang sedang aktif di layar
+      const activeTexts = new Set(state.activeWords.map(w => w.text));
+      const pool = WORDS.filter(w => !activeTexts.has(w.text));
+      if (pool.length === 0) return;
+
+      const entry = pool[Math.floor(Math.random() * pool.length)];
+
+      const el = document.createElement("div");
+      el.className = "word-token";
+      el.innerHTML = `
+        <span class="word-category-pill">${entry.category}</span>
+        <span class="word-letters"></span>
+      `;
+      dom.wordsLayer.appendChild(el);
+
+      const wordObj = {
+        id: state.nextWordId++,
+        text: entry.text,
+        category: entry.category,
+        hint: entry.hint,
+        x: 0,
+        y: -44,
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+        typedCount: 0,
+        el
+      };
+
+      renderWordLetters(wordObj);
+      wordObj.width = el.offsetWidth;
+      wordObj.height = el.offsetHeight;
+
+      // Hitung posisi X aman agar tidak keluar batas arena
+      const arenaWidth = dom.wordsLayer.clientWidth;
+      const minX = 20;
+      const maxX = Math.max(minX, arenaWidth - wordObj.width - 16);
+      wordObj.x = minX + Math.random() * (maxX - minX);
+      wordObj.el.style.transform = `translate3d(${wordObj.x}px, ${wordObj.y}px, 0)`;
+
+      state.activeWords.push(wordObj);
+      updateHintPanel();
+    }
+
+    function removeWord(wordObj) {
+      if (wordObj.el && wordObj.el.parentNode) {
+        wordObj.el.parentNode.removeChild(wordObj.el);
+      }
+      state.activeWords = state.activeWords.filter(w => w.id !== wordObj.id);
+      if (state.lockedWordId === wordObj.id) {
+        state.lockedWordId = null;
+      }
+    }
+
+    function clearArenaWords() {
+      dom.wordsLayer.innerHTML = "";
+      state.activeWords = [];
+      state.lockedWordId = null;
+    }
+
+    /* =========================================================================
+       7. GAME LOOP (requestAnimationFrame + DELTA TIME)
+       ========================================================================= */
+    function gameLoop(timestamp) {
+      if (state.status !== "playing") return;
+
+      if (!state.lastTimestamp) {
+        state.lastTimestamp = timestamp;
+      }
+
+      // Delta time dalam detik, dibatasi maks 0.1s agar aman saat perpindahan tab
+      const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.1);
+      state.lastTimestamp = timestamp;
+
+      // Spawn timer
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) {
+        spawnWord();
+        state.spawnTimer = getCurrentSpawnInterval();
+      }
+
+      const arenaHeight = dom.wordsLayer.clientHeight;
+      const speed = getCurrentSpeed();
+      const dangerThreshold = arenaHeight * 0.84;
+      const missedThisFrame = [];
+
+      for (const wordObj of state.activeWords) {
+        wordObj.y += speed * dt;
+        wordObj.el.style.transform = `translate3d(${wordObj.x}px, ${wordObj.y}px, 0)`;
+        wordObj.el.classList.toggle("in-danger", wordObj.y + wordObj.height >= dangerThreshold);
+
+        if (wordObj.y + wordObj.height >= arenaHeight - 2) {
+          missedThisFrame.push(wordObj);
+        }
+      }
+
+      // Tangani kata yang lolos ke garis bawah
+      for (const missed of missedThisFrame) {
+        handleWordMissed(missed);
+        if (state.status !== "playing") return;
+      }
+
+      state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function handleWordMissed(wordObj) {
+      state.missedWords.push({
+        text: wordObj.text,
+        category: wordObj.category,
+        hint: wordObj.hint
+      });
+
+      removeWord(wordObj);
+      state.lives -= 1;
+      state.combo = 0;
+
+      flashBaseline("danger");
+      updateHUD();
+      updateHintPanel();
+
+      if (state.lives <= 0) {
+        endGame();
+      } else {
+        SoundFX.lifeLost();
+      }
+    }
+
+    /* =========================================================================
+       8. INPUT HANDLER (TARGET LOCK & FEEDBACK PER HURUF)
+       ========================================================================= */
+    function handleKeyDown(event) {
+      // Tombol Escape untuk Jeda / Lanjut saat bermain
+      if (event.key === "Escape") {
+        if (state.status === "playing") {
+          pauseGame();
+        } else if (state.status === "paused") {
+          resumeGame();
+        }
+        return;
+      }
+
+      if (state.status !== "playing") return;
+
+      // Abaikan tombol modifier atau non-karakter tunggal
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key.length !== 1) return;
+
+      // Cegah spasi menggulir atau memicu tombol fokus
+      if (event.key === " ") {
+        event.preventDefault();
+      }
+
+      const char = event.key.toLowerCase();
+      let target = state.activeWords.find(w => w.id === state.lockedWordId);
+
+      // Jika belum terkunci, cari kata dengan huruf awal cocok yang PALING DEKAT garis bawah (y terbesar)
+      if (!target) {
+        const candidates = state.activeWords.filter(w => w.text[0] === char);
+        if (candidates.length === 0) {
+          // Salah ketik saat belum ada target terkunci
+          state.totalKeys += 1;
+          state.combo = 0;
+          SoundFX.keyWrong();
+          updateHUD();
+          return;
+        }
+
+        target = candidates.reduce((lowest, curr) =>
+          curr.y > lowest.y ? curr : lowest
+        );
+        state.lockedWordId = target.id;
+      }
+
+      state.totalKeys += 1;
+      const expectedChar = target.text[target.typedCount];
+
+      if (char === expectedChar) {
+        state.correctKeys += 1;
+        target.typedCount += 1;
+        SoundFX.keyCorrect();
+
+        if (target.typedCount >= target.text.length) {
+          // Kata selesai diketik
+          completeWord(target);
+        } else {
+          renderWordLetters(target);
+          updateHUD();
+          updateHintPanel();
+        }
+      } else {
+        // Salah ketik pada kata terkunci: reset combo & kedipkan merah tanpa menghentikan game
+        state.combo = 0;
+        SoundFX.keyWrong();
+
+        target.el.classList.remove("error-flash");
+        void target.el.offsetWidth;
+        target.el.classList.add("error-flash");
+        setTimeout(() => {
+          if (target.el) target.el.classList.remove("error-flash");
+        }, 180);
+
+        updateHUD();
+      }
+    }
+
+    function completeWord(wordObj) {
+      state.wordsCleared += 1;
+      state.combo += 1;
+      if (state.combo > state.maxCombo) {
+        state.maxCombo = state.combo;
+      }
+
+      const mult = getMultiplier(state.combo);
+      const basePoints = wordObj.text.length * 10;
+      state.score += basePoints * mult;
+
+      // Naik level setiap 6 kata selesai
+      const newLevel = 1 + Math.floor(state.wordsCleared / 6);
+      if (newLevel > state.level) {
+        state.level = newLevel;
+      }
+
+      removeWord(wordObj);
+      SoundFX.wordDone();
+      flashBaseline("success");
+      updateHUD();
+      updateHintPanel();
+    }
+
+    /* =========================================================================
+       9. KONTROL ALUR PERMAINAN (START, PAUSE, RESUME, GAME OVER)
+       ========================================================================= */
+    function resetState() {
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      clearArenaWords();
+      state.score = 0;
+      state.level = 1;
+      state.lives = 3;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.wordsCleared = 0;
+      state.correctKeys = 0;
+      state.totalKeys = 0;
+      state.missedWords = [];
+      state.spawnTimer = 0.25; // kata pertama segera muncul
+      state.lastTimestamp = 0;
+      updateHUD();
+      updateHintPanel();
+    }
+
+    function startGame() {
+      resetState();
+      state.status = "playing";
+
+      dom.screenStart.classList.add("hidden");
+      dom.screenPause.classList.add("hidden");
+      dom.screenGameOver.classList.add("hidden");
+
+      dom.btnPause.disabled = false;
+      updatePauseButtonUI(false);
+
+      // Lepas fokus dari tombol agar Enter/Space tidak memicu klik ulang
+      if (document.activeElement) document.activeElement.blur();
+
+      state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function pauseGame() {
+      if (state.status !== "playing") return;
+      state.status = "paused";
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      dom.screenPause.classList.remove("hidden");
+      updatePauseButtonUI(true);
+    }
+
+    function resumeGame() {
+      if (state.status !== "paused") return;
+      state.status = "playing";
+      state.lastTimestamp = 0; // reset timestamp agar dt tidak melompat
+      dom.screenPause.classList.add("hidden");
+      updatePauseButtonUI(false);
+      if (document.activeElement) document.activeElement.blur();
+      state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function updatePauseButtonUI(isPaused) {
+      dom.iconPause.style.display = isPaused ? "none" : "block";
+      dom.iconPlay.style.display = isPaused ? "block" : "none";
+      dom.pauseLabel.textContent = isPaused ? "Lanjut" : "Jeda";
+    }
+
+    function endGame() {
+      state.status = "gameover";
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      SoundFX.gameOver();
+
+      dom.btnPause.disabled = true;
+      updatePauseButtonUI(false);
+
+      const acc = state.totalKeys === 0
+        ? 0
+        : Math.round((state.correctKeys / state.totalKeys) * 100);
+
+      dom.goScore.textContent = state.score.toLocaleString("id-ID");
+      dom.goLevel.textContent = String(state.level);
+      dom.goAccuracy.textContent = `${acc}%`;
+      dom.goMaxCombo.textContent = String(state.maxCombo);
+
+      renderMissedList();
+      dom.screenGameOver.classList.remove("hidden");
+    }
+
+    function renderMissedList() {
+      if (state.missedWords.length === 0) {
+        dom.goMissedList.innerHTML = `<div class="missed-empty">Tidak ada kata yang lolos. Pertahankan akurasi Anda.</div>`;
+        return;
+      }
+
+      // Hilangkan duplikat jika istilah yang sama lolos lebih dari sekali
+      const uniqueMap = new Map();
+      for (const item of state.missedWords) {
+        if (!uniqueMap.has(item.text)) {
+          uniqueMap.set(item.text, item);
+        }
+      }
+
+      dom.goMissedList.innerHTML = Array.from(uniqueMap.values())
+        .map(item => `
+          <div class="missed-item">
+            <span class="missed-word">${item.text}</span>
+            <span class="missed-hint">${item.hint}</span>
+          </div>
+        `)
+        .join("");
+    }
+
+    function returnToMenu() {
+      resetState();
+      state.status = "start";
+      dom.btnPause.disabled = true;
+      dom.screenPause.classList.add("hidden");
+      dom.screenGameOver.classList.add("hidden");
+      dom.screenStart.classList.remove("hidden");
+    }
+
+    /* =========================================================================
+       10. INISIALISASI EVENT LISTENER (SEKALI SAJA, BEBAS DUPLIKASI)
+       ========================================================================= */
+    function init() {
+      document.addEventListener("keydown", handleKeyDown);
+
+      dom.diffGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".diff-option");
+        if (!btn) return;
+        state.difficulty = btn.dataset.diff;
+        dom.diffGrid.querySelectorAll(".diff-option").forEach(el => {
+          el.classList.toggle("selected", el === btn);
+        });
+      });
+
+      dom.btnStart.addEventListener("click", startGame);
+      dom.btnRestart.addEventListener("click", startGame);
+      dom.btnResume.addEventListener("click", resumeGame);
+      dom.btnQuitToMenu.addEventListener("click", returnToMenu);
+      dom.btnMenu.addEventListener("click", returnToMenu);
+
+      dom.btnPause.addEventListener("click", () => {
+        if (state.status === "playing") pauseGame();
+        else if (state.status === "paused") resumeGame();
+      });
+
+      dom.btnMute.addEventListener("click", () => {
+        const muted = SoundFX.toggleMute();
+        dom.iconSoundOn.style.display = muted ? "none" : "block";
+        dom.iconSoundOff.style.display = muted ? "block" : "none";
+        dom.muteLabel.textContent = muted ? "Bisu" : "Suara";
+        if (document.activeElement) document.activeElement.blur();
+      });
+
+      updateHUD();
+    }
+
+    init();
+  </script>
+</body>
+</html>
