@@ -35,7 +35,7 @@
     }
 
     html, body {
-      height: 100dvh;
+      height: var(--vvh, 100dvh);
       width: 100%;
       overflow: hidden;
       background-color: var(--bg-paper);
@@ -51,7 +51,7 @@
     .app-shell {
       display: grid;
       grid-template-rows: auto 1fr auto;
-      height: 100dvh;
+      height: var(--vvh, 100dvh);
       max-width: 1120px;
       margin: 0 auto;
       padding: 16px 24px;
@@ -420,6 +420,41 @@
       color: var(--ink-muted);
     }
 
+    /* Input tersembunyi untuk memicu keyboard virtual di HP */
+    .mobile-input-proxy {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      border: 0;
+      padding: 0;
+      font-size: 16px;
+    }
+
+    .mobile-kbd-btn {
+      display: none;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      background: var(--accent-cobalt-soft);
+      border: 1px solid var(--accent-cobalt);
+      color: var(--accent-cobalt);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-kbd-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
     /* =========================================================================
        OVERLAY LAYAR (MULAI, PAUSE, GAME OVER)
        ========================================================================= */
@@ -660,14 +695,81 @@
 
     @media (max-width: 768px) {
       .app-shell {
-        padding: 10px 12px;
+        padding: 8px 10px;
+        gap: 8px;
       }
       .hud-bar {
         flex-wrap: wrap;
-        gap: 10px;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .brand {
+        width: 100%;
+        justify-content: space-between;
       }
       .telemetry-group {
-        gap: 12px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .metric {
+        min-width: 0;
+        align-items: flex-start;
+      }
+      .metric-label {
+        font-size: 0.6rem;
+      }
+      .metric-value {
+        font-size: 0.92rem;
+      }
+      .lives-container {
+        padding-left: 8px;
+        gap: 3px;
+      }
+      .heart-icon {
+        width: 15px;
+        height: 15px;
+      }
+      .hud-controls {
+        padding-left: 8px;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .icon-btn {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 0.72rem;
+      }
+      .word-token {
+        padding: 4px 8px;
+      }
+      .word-letters {
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+      }
+      .hint-panel {
+        padding: 8px 10px;
+        min-height: 44px;
+        gap: 8px;
+      }
+      .hint-left {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .hint-text {
+        white-space: normal;
+        font-size: 0.78rem;
+        line-height: 1.35;
+      }
+      .overlay-backdrop {
+        padding: 12px;
+      }
+      .modal-card {
+        padding: 18px 16px;
+      }
+      .modal-title {
+        font-size: 1.35rem;
       }
       .stats-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -681,6 +783,40 @@
       }
       .hint-shortcut {
         display: none;
+      }
+      .mobile-kbd-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .mobile-kbd-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-tag {
+        display: none;
+      }
+      #mute-label,
+      #pause-label {
+        display: none;
+      }
+      .difficulty-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .diff-option {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 12px;
+      }
+      .missed-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
       }
     }
   </style>
@@ -763,6 +899,17 @@
 
       <div class="words-layer" id="words-layer"></div>
       <div class="baseline-bar" id="baseline-bar"></div>
+      <input
+        id="mobile-input"
+        class="mobile-input-proxy"
+        type="text"
+        autocomplete="off"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        inputmode="text"
+        aria-label="Input ketik mobile"
+      >
 
       <!-- LAYAR MULAI -->
       <section class="overlay-backdrop" id="screen-start">
@@ -859,6 +1006,13 @@
         </span>
       </div>
       <span class="hint-shortcut">[Esc] Jeda / Lanjut</span>
+      <button type="button" class="mobile-kbd-btn" id="btn-mobile-kbd" title="Buka Keyboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path>
+        </svg>
+        <span>Ketik</span>
+      </button>
     </footer>
   </div>
 
@@ -985,6 +1139,8 @@
       arena: document.getElementById("arena"),
       wordsLayer: document.getElementById("words-layer"),
       baselineBar: document.getElementById("baseline-bar"),
+      mobileInput: document.getElementById("mobile-input"),
+      btnMobileKbd: document.getElementById("btn-mobile-kbd"),
       hudScore: document.getElementById("hud-score"),
       hudLevel: document.getElementById("hud-level"),
       hudCombo: document.getElementById("hud-combo"),
@@ -1253,29 +1409,18 @@
     /* =========================================================================
        8. INPUT HANDLER (TARGET LOCK & FEEDBACK PER HURUF)
        ========================================================================= */
-    function handleKeyDown(event) {
-      // Tombol Escape untuk Jeda / Lanjut saat bermain
-      if (event.key === "Escape") {
-        if (state.status === "playing") {
-          pauseGame();
-        } else if (state.status === "paused") {
-          resumeGame();
-        }
-        return;
-      }
+    function isMobileContext() {
+      return window.matchMedia("(hover: none) and (pointer: coarse)").matches || window.innerWidth <= 768;
+    }
 
+    function focusMobileInput() {
+      if (state.status !== "playing" || !dom.mobileInput) return;
+      dom.mobileInput.focus({ preventScroll: true });
+    }
+
+    function processTypedChar(rawChar) {
       if (state.status !== "playing") return;
-
-      // Abaikan tombol modifier atau non-karakter tunggal
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key.length !== 1) return;
-
-      // Cegah spasi menggulir atau memicu tombol fokus
-      if (event.key === " ") {
-        event.preventDefault();
-      }
-
-      const char = event.key.toLowerCase();
+      const char = rawChar.toLowerCase();
       let target = state.activeWords.find(w => w.id === state.lockedWordId);
 
       // Jika belum terkunci, cari kata dengan huruf awal cocok yang PALING DEKAT garis bawah (y terbesar)
@@ -1325,6 +1470,45 @@
         }, 180);
 
         updateHUD();
+      }
+    }
+
+    function handleKeyDown(event) {
+      // Tombol Escape untuk Jeda / Lanjut saat bermain
+      if (event.key === "Escape") {
+        if (state.status === "playing") {
+          pauseGame();
+        } else if (state.status === "paused") {
+          resumeGame();
+        }
+        return;
+      }
+
+      if (state.status !== "playing") return;
+
+      // Jika input berasal dari mobileInput, biarkan event 'input' yang memprosesnya (mencegah bug Unidentified di Android)
+      if (event.target === dom.mobileInput) return;
+
+      // Abaikan tombol modifier atau non-karakter tunggal
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key.length !== 1) return;
+
+      // Cegah spasi menggulir atau memicu tombol fokus
+      if (event.key === " ") {
+        event.preventDefault();
+      }
+
+      processTypedChar(event.key);
+    }
+
+    function handleMobileInput() {
+      const val = dom.mobileInput.value;
+      if (!val) return;
+      dom.mobileInput.value = "";
+      for (const ch of val) {
+        if (ch.trim().length === 1) {
+          processTypedChar(ch);
+        }
       }
     }
 
@@ -1389,6 +1573,7 @@
 
       // Lepas fokus dari tombol agar Enter/Space tidak memicu klik ulang
       if (document.activeElement) document.activeElement.blur();
+      if (isMobileContext()) focusMobileInput();
 
       state.rafId = requestAnimationFrame(gameLoop);
     }
@@ -1411,6 +1596,7 @@
       dom.screenPause.classList.add("hidden");
       updatePauseButtonUI(false);
       if (document.activeElement) document.activeElement.blur();
+      if (isMobileContext()) focusMobileInput();
       state.rafId = requestAnimationFrame(gameLoop);
     }
 
@@ -1482,6 +1668,21 @@
        ========================================================================= */
     function init() {
       document.addEventListener("keydown", handleKeyDown);
+      dom.mobileInput.addEventListener("input", handleMobileInput);
+      dom.btnMobileKbd.addEventListener("click", focusMobileInput);
+      dom.arena.addEventListener("click", (e) => {
+        if (state.status === "playing" && !e.target.closest(".overlay-backdrop")) {
+          focusMobileInput();
+        }
+      });
+
+      if (window.visualViewport) {
+        const syncViewportHeight = () => {
+          document.documentElement.style.setProperty("--vvh", `${window.visualViewport.height}px`);
+        };
+        window.visualViewport.addEventListener("resize", syncViewportHeight);
+        syncViewportHeight();
+      }
 
       dom.diffGrid.addEventListener("click", (e) => {
         const btn = e.target.closest(".diff-option");
