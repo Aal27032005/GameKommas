@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -995,6 +995,137 @@ canvas.an-chart{width:100%;height:140px;display:block;cursor:crosshair;}
 .insight-box{padding:10px 12px;background:var(--accent-cobalt-soft);border:1px solid var(--accent-cobalt);font-size:.82rem;line-height:1.5;color:var(--ink-primary);}
 .insight-box li{margin-left:16px;margin-bottom:3px;}
 @media(max-width:520px){.analytics-cards{grid-template-columns:repeat(2,1fr);}.compare-box{grid-template-columns:1fr;}}
+
+/* =========================================================
+   ADVANCED ANIMATIONS & DYNAMIC INTERACTIONS
+   ========================================================= */
+@keyframes title-shimmer{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes float-gentle{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-4px);}
+}
+@keyframes btn-pulse-glow{
+  0%,100%{box-shadow:0 0 12px rgba(0,212,255,0.45);}
+  50%{box-shadow:0 0 24px rgba(0,212,255,0.8),0 0 40px rgba(168,85,247,0.3);}
+}
+@keyframes tab-slide-in{
+  from{opacity:0;transform:translateY(6px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes stagger-pop{
+  from{opacity:0;transform:translateY(8px) scale(.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+@keyframes token-spawn{
+  from{opacity:0;filter:brightness(1.4);}
+  to{opacity:1;filter:brightness(1);}
+}
+@keyframes combo-break-shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-4px);color:var(--signal-red);}
+  40%{transform:translateX(4px);color:var(--signal-red);}
+  60%{transform:translateX(-2px);}
+  80%{transform:translateX(2px);}
+}
+@keyframes boss-idle{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-5px) scale(1.03);}
+}
+@keyframes boss-screen-shake{
+  0%,100%{transform:translate3d(0,0,0);}
+  20%{transform:translate3d(-5px,2px,0);}
+  40%{transform:translate3d(5px,-2px,0);}
+  60%{transform:translate3d(-3px,1px,0);}
+  80%{transform:translate3d(3px,-1px,0);}
+}
+@keyframes code-cursor-pulse{
+  0%,100%{background:rgba(0,212,255,0.28);box-shadow:0 0 8px rgba(0,212,255,0.45);}
+  50%{background:rgba(0,212,255,0.1);box-shadow:none;}
+}
+@keyframes code-line-done{
+  0%{box-shadow:inset 0 0 0 1px var(--signal-green),0 0 18px rgba(0,255,136,0.35);}
+  100%{box-shadow:none;}
+}
+@keyframes ripple-out{
+  to{transform:scale(3.5);opacity:0;}
+}
+@keyframes particle-burst{
+  0%{opacity:1;transform:translate(0,0) scale(1);}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2);}
+}
+@keyframes confetti-fall{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg);}
+  100%{opacity:0;transform:translate3d(var(--cx),var(--cy),0) rotate(var(--cr));}
+}
+@keyframes gameover-dramatic{
+  0%{opacity:0;transform:scale(1.04);}
+  100%{opacity:1;transform:scale(1);}
+}
+
+/* Home & Navigation Transitions */
+.modal-title{
+  background:linear-gradient(90deg,var(--ink-primary),var(--accent-cobalt),var(--accent-purple),var(--accent-cobalt));
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:title-shimmer 6s ease-in-out infinite;
+}
+.hero-preview{animation:float-gentle 3.4s ease-in-out infinite;}
+.btn-play-hero{animation:btn-pulse-glow 2.4s ease-in-out infinite;}
+.tab-pane.active{animation:tab-slide-in .2s ease-out;}
+.overlay-backdrop:not(.hidden) .modal-card{animation:hero-enter .22s ease-out;}
+
+/* Interactive Buttons & Ripple */
+button{position:relative;overflow:hidden;transition:transform .12s ease,border-color .15s ease,box-shadow .15s ease,background-color .15s ease;}
+button:active:not(:disabled){transform:scale(.97);}
+.btn-ripple{
+  position:absolute;border-radius:50%;width:24px;height:24px;
+  margin-left:-12px;margin-top:-12px;
+  background:rgba(255,255,255,0.32);pointer-events:none;
+  transform:scale(0);animation:ripple-out .45s ease-out forwards;
+}
+
+/* Gameplay Animations */
+.word-token{animation:token-spawn .18s ease-out;}
+.metric-value.combo-break{animation:combo-break-shake .28s ease-out;}
+.burst-dot{
+  position:absolute;width:5px;height:5px;border-radius:50%;
+  pointer-events:none;z-index:12;
+  animation:particle-burst .42s ease-out forwards;
+}
+.confetti-piece{
+  position:fixed;width:7px;height:10px;pointer-events:none;z-index:200;
+  animation:confetti-fall .95s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+/* Boss Battle Animations */
+.boss-avatar{animation:boss-idle 2.6s ease-in-out infinite;box-shadow:0 0 18px rgba(0,212,255,0.18);}
+.boss-card.boss-shake{animation:boss-screen-shake .26s ease-out;}
+
+/* Code Typing Animations */
+.code-panel .c-current{animation:code-cursor-pulse .85s ease-in-out infinite;border-bottom:2px solid var(--accent-cobalt);}
+.code-ide-wrap.line-flash{animation:code-line-done .35s ease-out;}
+
+/* Analytics & Achievements Hover */
+.an-card,.ach-card{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;}
+.an-card:hover,.ach-card.unlocked:hover{transform:translateY(-2px);border-color:var(--accent-cobalt);box-shadow:var(--glow-blue);}
+.stat-cell{animation:stagger-pop .25s ease-out backwards;}
+.stat-cell:nth-child(2){animation-delay:.04s;}
+.stat-cell:nth-child(3){animation-delay:.08s;}
+.stat-cell:nth-child(4){animation-delay:.12s;}
+.stat-cell:nth-child(5){animation-delay:.16s;}
+.stat-cell:nth-child(6){animation-delay:.20s;}
+.stat-cell:nth-child(7){animation-delay:.24s;}
+.stat-cell:nth-child(8){animation-delay:.28s;}
+#screen-gameover:not(.hidden) .modal-card{
+  animation:gameover-dramatic .28s ease-out;
+  border-color:var(--signal-red);
+  box-shadow:0 0 28px rgba(255,51,102,0.22);
+}
 </style>
 </head>
 <body>
@@ -1926,10 +2057,13 @@ function gameLoop(ts){
 }
 
 function handleWordMissed(w){
+  const hadCombo=state.combo>=3;
   state.missedWords.push({text:w.text,category:w.category,hint:w.hint});
+  spawnBurst(w.x+w.width/2,w.y+w.height/2,"var(--signal-red)",8);
   removeWord(w);
   state.lives-=1;
   state.combo=0;
+  if(hadCombo)triggerComboBreak();
   flashBaseline("danger");
   updateHUD();
   updateHintPanel();
@@ -1956,7 +2090,9 @@ function processTypedChar(rawChar){
   if(!target){
     const cands=state.activeWords.filter(w=>w.text[0]===ch);
     if(!cands.length){
+      const hadCombo=state.combo>=3;
       state.totalKeys++;state.combo=0;
+      if(hadCombo)triggerComboBreak();
       SoundFX.keyWrong();updateHUD();return;
     }
     target=cands.reduce((low,c)=>c.y>low.y?c:low);
@@ -1975,7 +2111,9 @@ function processTypedChar(rawChar){
       updateHUD();updateHintPanel();
     }
   }else{
+    const hadCombo=state.combo>=3;
     state.combo=0;
+    if(hadCombo)triggerComboBreak();
     SoundFX.keyWrong();
     target.el.classList.remove("error-flash");
     void target.el.offsetWidth;
@@ -2068,8 +2206,10 @@ function completeWord(w){
     showArenaBanner(`LEVEL ${state.level}`,"green");
     SoundFX.levelUp();
     spawnLevelUpFlash();
+    spawnConfetti(20);
   }
 
+  spawnBurst(w.x+w.width/2,w.y+w.height/2,"var(--signal-green)",8);
   removeWord(w);
   SoundFX.wordDone();
   flashBaseline("success");
@@ -2146,6 +2286,21 @@ function returnToMenu(){
   dom.btnPause.disabled=true;
   dom.screenPause.classList.add("hidden");
   dom.screenGameOver.classList.add("hidden");
+  // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
   renderDashboardPanels();
   dom.screenStart.classList.remove("hidden");
 }
@@ -2169,10 +2324,10 @@ function endGame(reason="lives"){
 
   dom.goKicker.textContent=reason==="timeup"?"Waktu Habis":"Sesi Selesai";
   dom.goTitle.textContent=`Laporan Akhir — ${modeLabel}`;
-  dom.goScore.textContent=state.score.toLocaleString("id-ID");
-  dom.goWpm.textContent=String(wpm);
-  dom.goCpm.textContent=String(cpm);
-  dom.goAccuracy.textContent=`${acc}%`;
+  animateCounter(dom.goScore,state.score,"",true);
+  animateCounter(dom.goWpm,wpm);
+  animateCounter(dom.goCpm,cpm);
+  animateCounter(dom.goAccuracy,acc,"%");
   dom.goLevel.textContent=String(state.level);
   dom.goMaxCombo.textContent=String(state.maxCombo);
   dom.goWordsChars.textContent=`${state.wordsCleared} / ${state.correctKeys}`;
@@ -2194,7 +2349,7 @@ function endGame(reason="lives"){
   const hadPrev=rec.totalGames>0;
   rec.totalGames++;
   writeStor(SK.records,rec);
-  if(hadPrev&&broken.length>0)showToast("Rekor Baru!",`Rekor ${broken.join(" & ")} terpecahkan!`);
+  if(hadPrev&&broken.length>0){showToast("Rekor Baru!",`Rekor ${broken.join(" & ")} terpecahkan!`);spawnConfetti(28);}
 
   // Daily
   let dailyWon=false;
@@ -2230,6 +2385,21 @@ function endGame(reason="lives"){
   dom.btnSaveLb.textContent="Simpan Skor";
 
   renderMissedList();
+  // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
   renderDashboardPanels();
   dom.screenGameOver.classList.remove("hidden");
 }
@@ -2489,7 +2659,22 @@ function init(){
       const p=readStor(SK.prefs,DEF_PREFS);
       p.usedCategories=[];
       writeStor(SK.prefs,p);
-      renderDashboardPanels();
+      // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
+  renderDashboardPanels();
       showToast("Rekor Direset","Data rekor dan pencapaian telah dibersihkan.");
     }
   });
@@ -2590,17 +2775,62 @@ function init(){
     if(bossState.rafId){clearInterval(bossState.rafId);bossState.rafId=null;}
     document.getElementById("screen-boss").classList.add("hidden");
     document.getElementById("screen-start").classList.remove("hidden");
-    renderDashboardPanels();
+    // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
+  renderDashboardPanels();
   });
   document.getElementById("btn-bres-retry")?.addEventListener("click",()=>{
     document.getElementById("screen-boss-result").classList.add("hidden");
     document.getElementById("screen-start").classList.remove("hidden");
-    renderDashboardPanels();
+    // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
+  renderDashboardPanels();
   });
   document.getElementById("btn-bres-menu")?.addEventListener("click",()=>{
     document.getElementById("screen-boss-result").classList.add("hidden");
     document.getElementById("screen-start").classList.remove("hidden");
-    renderDashboardPanels();
+    // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
+  renderDashboardPanels();
   });
 
   // ---- CODE TYPING ----
@@ -2631,12 +2861,42 @@ function init(){
   document.getElementById("btn-cres-retry")?.addEventListener("click",()=>{
     document.getElementById("screen-code-result").classList.add("hidden");
     document.getElementById("screen-start").classList.remove("hidden");
-    renderDashboardPanels();
+    // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
+  renderDashboardPanels();
   });
   document.getElementById("btn-cres-menu")?.addEventListener("click",()=>{
     document.getElementById("screen-code-result").classList.add("hidden");
     document.getElementById("screen-start").classList.remove("hidden");
-    renderDashboardPanels();
+    // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
+
+  renderDashboardPanels();
   });
   // Code input (mobile)
   const ci=document.getElementById("code-input");
@@ -2656,6 +2916,21 @@ function init(){
       renderAnalytics();
     });
   }
+
+  // Global click ripple effect pada tombol interaktif
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled)return;
+    const p=readStor(SK.prefs,DEF_PREFS);
+    if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const rect=btn.getBoundingClientRect();
+    const r=document.createElement("span");
+    r.className="btn-ripple";
+    r.style.left=`${(e.clientX||rect.left+rect.width/2)-rect.left}px`;
+    r.style.top=`${(e.clientY||rect.top+rect.height/2)-rect.top}px`;
+    btn.appendChild(r);
+    setTimeout(()=>{if(r.parentNode)r.parentNode.removeChild(r);},460);
+  });
 
   renderDashboardPanels();
   updateHUD();
@@ -2782,6 +3057,8 @@ function bossWordComplete(w){
   if(bCard){
     const slash=document.createElement("div");slash.className="boss-slash-fx";
     bCard.appendChild(slash);setTimeout(()=>{if(slash.parentNode)slash.parentNode.removeChild(slash);},280);
+    bCard.classList.remove("boss-shake");void bCard.offsetWidth;bCard.classList.add("boss-shake");
+    setTimeout(()=>bCard.classList.remove("boss-shake"),260);
   }
   const ba=document.querySelector(".boss-word-area");
   if(ba){const df=document.createElement("div");df.className="dmg-float";df.textContent=`-${dmg}`;df.style.left="50%";df.style.top="10px";ba.style.position="relative";ba.appendChild(df);setTimeout(()=>{if(df.parentNode)df.parentNode.removeChild(df);},600);}
@@ -2830,7 +3107,7 @@ function bossEndGame(won){
   bossState.active=false;
   if(bossState.rafId){clearInterval(bossState.rafId);bossState.rafId=null;}
   if(bossState.wordTimerRaf){clearInterval(bossState.wordTimerRaf);bossState.wordTimerRaf=null;}
-  if(won){SoundFX.victory();}else{SoundFX.gameOver();}
+  if(won){SoundFX.victory();spawnConfetti(32);}else{SoundFX.gameOver();}
   const bresCard=document.getElementById("bres-modal-card");
   if(bresCard){bresCard.classList.toggle("victory-card",Boolean(won));}
   const mins=bossState.elapsedTime/60;
@@ -3068,8 +3345,10 @@ function codeSnippetDone(){
   codeState.done++;
   codeState.score+=codeState.currentSnippet.length*15;
   SoundFX.wordDone();
+  const ide=document.querySelector(".code-ide-wrap");
+  if(ide){ide.classList.remove("line-flash");void ide.offsetWidth;ide.classList.add("line-flash");}
   codeState.snippetIdx++;
-  if(codeState.snippetIdx>=codeState.snippets.length){codeEndGame();return;}
+  if(codeState.snippetIdx>=codeState.snippets.length){spawnConfetti(26);codeEndGame();return;}
   codeState.currentSnippet=codeState.snippets[codeState.snippetIdx];
   codeState.typedCount=0;codeState.wrongAt=-1;
   codeRender();codeUpdateStats();
@@ -3169,15 +3448,18 @@ function renderAnalytics(){
       const topScore=Math.max(...hist.map(h=>h.score));
       const avgCpm=Math.round(hist.reduce((s,h)=>s+(h.cpm||0),0)/hist.length);
       cards.innerHTML=`
-        <div class="an-card"><div class="an-card-label">Total Sesi</div><div class="an-card-val">${hist.length}</div></div>
-        <div class="an-card"><div class="an-card-label">Rata-rata WPM</div><div class="an-card-val">${avgWpm}</div></div>
-        <div class="an-card"><div class="an-card-label">WPM Tertinggi</div><div class="an-card-val">${maxWpm}</div></div>
-        <div class="an-card"><div class="an-card-label">Rata-rata Akurasi</div><div class="an-card-val">${avgAcc}%</div></div>
-        <div class="an-card"><div class="an-card-label">Skor Terbaik</div><div class="an-card-val">${topScore.toLocaleString("id-ID")}</div></div>
-        <div class="an-card"><div class="an-card-label">Rata-rata CPM</div><div class="an-card-val">${avgCpm}</div></div>
+        <div class="an-card"><div class="an-card-label">Total Sesi</div><div class="an-card-val" data-count="${hist.length}">${hist.length}</div></div>
+        <div class="an-card"><div class="an-card-label">Rata-rata WPM</div><div class="an-card-val" data-count="${avgWpm}">${avgWpm}</div></div>
+        <div class="an-card"><div class="an-card-label">WPM Tertinggi</div><div class="an-card-val" data-count="${maxWpm}">${maxWpm}</div></div>
+        <div class="an-card"><div class="an-card-label">Rata-rata Akurasi</div><div class="an-card-val" data-count="${avgAcc}" data-suf="%">${avgAcc}%</div></div>
+        <div class="an-card"><div class="an-card-label">Skor Terbaik</div><div class="an-card-val" data-count="${topScore}" data-loc="1">${topScore.toLocaleString("id-ID")}</div></div>
+        <div class="an-card"><div class="an-card-label">Rata-rata CPM</div><div class="an-card-val" data-count="${avgCpm}">${avgCpm}</div></div>
         <div class="an-card"><div class="an-card-label">Total Kesalahan</div><div class="an-card-val">${hist.reduce((s,h)=>s+(h.wpm>0?Math.round(h.wpm*(100-h.accuracy)/100):0),0)}</div></div>
         <div class="an-card"><div class="an-card-label">Total Kata Benar</div><div class="an-card-val">${hist.reduce((s,h)=>s+(h.wpm||0),0)}</div></div>
       `;
+      cards.querySelectorAll("[data-count]").forEach(el=>{
+        animateCounter(el,Number(el.dataset.count),el.dataset.suf||"",Boolean(el.dataset.loc));
+      });
     }
   }
   // Charts
@@ -3357,14 +3639,18 @@ function renderBossTab(){
 }
 
 // ============================================================
-// BACKGROUND PARTICLE SYSTEM
+// BACKGROUND PARTICLE, GEOMETRY & PARALLAX SYSTEM
 // ============================================================
 (function initParticles(){
   const canvas=document.getElementById("bg-canvas");
   if(!canvas)return;
   const ctx=canvas.getContext("2d");
-  let W=0,H=0,particles=[];
-  const PARTICLE_COUNT=55;
+  let W=0,H=0,particles=[],shapes=[],streaks=[];
+  let mx=0,my=0,px=0,py=0;
+  const isMob=window.innerWidth<=768;
+  const PARTICLE_COUNT=isMob?28:52;
+  const SHAPE_COUNT=isMob?4:8;
+  const STREAK_COUNT=isMob?3:6;
 
   function resize(){
     W=canvas.width=window.innerWidth;
@@ -3375,15 +3661,39 @@ function renderBossTab(){
     return{
       x:Math.random()*W,y:Math.random()*H,
       vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
-      r:Math.random()*1.5+.5,
-      a:Math.random(),life:Math.random()
+      r:Math.random()*1.5+.5,a:Math.random(),life:Math.random()
+    };
+  }
+
+  function mkShape(){
+    return{
+      x:Math.random()*W,y:Math.random()*H,
+      size:12+Math.random()*18,rot:Math.random()*Math.PI,
+      vrot:(Math.random()-.5)*.005,vy:-0.12-Math.random()*.15,
+      a:0.06+Math.random()*0.07
+    };
+  }
+
+  function mkStreak(){
+    return{
+      x:Math.random()*W,y:Math.random()*H,
+      len:45+Math.random()*70,speed:1.1+Math.random()*1.4,
+      a:0.08+Math.random()*0.1
     };
   }
 
   function init(){
     resize();
     particles=Array.from({length:PARTICLE_COUNT},mkParticle);
+    shapes=Array.from({length:SHAPE_COUNT},mkShape);
+    streaks=Array.from({length:STREAK_COUNT},mkStreak);
     window.addEventListener("resize",resize);
+    if(!isMob){
+      window.addEventListener("mousemove",e=>{
+        mx=(e.clientX/Math.max(1,W)-0.5)*16;
+        my=(e.clientY/Math.max(1,H)-0.5)*16;
+      },{passive:true});
+    }
     requestAnimationFrame(loop);
   }
 
@@ -3396,31 +3706,57 @@ function renderBossTab(){
       return;
     }
     ctx.clearRect(0,0,W,H);
+    px+=(mx-px)*0.05;py+=(my-py)*0.05;
     const isDark=document.documentElement.getAttribute("data-theme")!=="light";
     const col=isDark?"0,212,255":"29,78,216";
+    const col2=isDark?"168,85,247":"124,58,237";
 
+    // Digital data streaks
+    for(const st of streaks){
+      st.x+=st.speed;
+      if(st.x-st.len>W){st.x=-st.len;st.y=Math.random()*H;}
+      ctx.beginPath();
+      ctx.moveTo(st.x+px*0.3,st.y+py*0.3);
+      ctx.lineTo(st.x-st.len+px*0.3,st.y+py*0.3);
+      ctx.strokeStyle=`rgba(${col},${st.a})`;
+      ctx.lineWidth=1;ctx.stroke();
+    }
+
+    // Floating geometric diamonds
+    for(const sh of shapes){
+      sh.y+=sh.vy;sh.rot+=sh.vrot;
+      if(sh.y<-40){sh.y=H+40;sh.x=Math.random()*W;}
+      ctx.save();
+      ctx.translate(sh.x+px*0.6,sh.y+py*0.6);
+      ctx.rotate(sh.rot);
+      ctx.strokeStyle=`rgba(${col2},${sh.a})`;
+      ctx.lineWidth=1;
+      ctx.strokeRect(-sh.size/2,-sh.size/2,sh.size,sh.size);
+      ctx.restore();
+    }
+
+    // Floating particles & connections
     for(const p of particles){
       p.x+=p.vx;p.y+=p.vy;
       p.life+=.004;
       p.a=Math.sin(p.life*Math.PI)*0.6;
       if(p.x<0||p.x>W||p.y<0||p.y>H||p.life>1){Object.assign(p,mkParticle(),{x:Math.random()*W,y:Math.random()*H,life:0});}
       ctx.beginPath();
-      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.arc(p.x+px,p.y+py,p.r,0,Math.PI*2);
       ctx.fillStyle=`rgba(${col},${p.a.toFixed(2)})`;
       ctx.fill();
     }
 
-    // Draw subtle connection lines between nearby particles
     for(let i=0;i<particles.length;i++){
       for(let j=i+1;j<particles.length;j++){
         const dx=particles[i].x-particles[j].x;
         const dy=particles[i].y-particles[j].y;
         const dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<100){
+        if(dist<95){
           ctx.beginPath();
-          ctx.moveTo(particles[i].x,particles[i].y);
-          ctx.lineTo(particles[j].x,particles[j].y);
-          ctx.strokeStyle=`rgba(${col},${((1-dist/100)*0.08).toFixed(3)})`;
+          ctx.moveTo(particles[i].x+px,particles[i].y+py);
+          ctx.lineTo(particles[j].x+px,particles[j].y+py);
+          ctx.strokeStyle=`rgba(${col},${((1-dist/95)*0.08).toFixed(3)})`;
           ctx.lineWidth=.5;
           ctx.stroke();
         }
@@ -3435,6 +3771,69 @@ function renderBossTab(){
 // ============================================================
 // VISUAL EFFECTS HELPERS
 // ============================================================
+function animateCounter(el,target,suffix="",useLocale=false){
+  if(!el)return;
+  const p=readStor(SK.prefs,DEF_PREFS);
+  if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches||target<=0){
+    el.textContent=(useLocale?target.toLocaleString("id-ID"):String(target))+suffix;
+    return;
+  }
+  const dur=380,start=performance.now();
+  function step(now){
+    const t=Math.min(1,(now-start)/dur);
+    const val=Math.round(target*(1-Math.pow(1-t,3)));
+    el.textContent=(useLocale?val.toLocaleString("id-ID"):String(val))+suffix;
+    if(t<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function triggerComboBreak(){
+  const p=readStor(SK.prefs,DEF_PREFS);
+  if(p.reduceMotion)return;
+  dom.hudCombo.classList.remove("combo-break");
+  void dom.hudCombo.offsetWidth;
+  dom.hudCombo.classList.add("combo-break");
+  setTimeout(()=>dom.hudCombo.classList.remove("combo-break"),300);
+}
+
+function spawnBurst(x,y,color,count=8){
+  const p=readStor(SK.prefs,DEF_PREFS);
+  if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const n=isMobileCtx()?Math.min(5,count):count;
+  for(let i=0;i<n;i++){
+    const dot=document.createElement("div");
+    dot.className="burst-dot";
+    const ang=(Math.PI*2/n)*i+(Math.random()-.5)*.4;
+    const dist=18+Math.random()*24;
+    dot.style.left=`${x}px`;dot.style.top=`${y}px`;
+    dot.style.background=color;
+    dot.style.setProperty("--tx",`${Math.cos(ang)*dist}px`);
+    dot.style.setProperty("--ty",`${Math.sin(ang)*dist}px`);
+    dom.wordsLayer.appendChild(dot);
+    setTimeout(()=>{if(dot.parentNode)dot.parentNode.removeChild(dot);},430);
+  }
+}
+
+function spawnConfetti(count=24){
+  const p=readStor(SK.prefs,DEF_PREFS);
+  if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const n=isMobileCtx()?Math.min(14,count):count;
+  const colors=["#00d4ff","#a855f7","#00ff88","#ffb800","#ff3366"];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");
+    c.className="confetti-piece";
+    c.style.left=`${15+Math.random()*70}vw`;
+    c.style.top=`${12+Math.random()*20}vh`;
+    c.style.background=colors[i%colors.length];
+    c.style.setProperty("--cx",`${(Math.random()-.5)*220}px`);
+    c.style.setProperty("--cy",`${180+Math.random()*240}px`);
+    c.style.setProperty("--cr",`${(Math.random()-.5)*540}deg`);
+    document.body.appendChild(c);
+    setTimeout(()=>{if(c.parentNode)c.parentNode.removeChild(c);},960);
+  }
+}
+
 function spawnLevelUpFlash(){
   const p=readStor(SK.prefs,DEF_PREFS);
   if(p.reduceMotion)return;
