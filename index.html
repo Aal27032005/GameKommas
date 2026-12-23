@@ -6,7 +6,7 @@
   <title>Syntax Rush — Instrumen Latihan Ketik Informatika</title>
   <style>
     /* =========================================================================
-       SWISS EDITORIAL / LAB INSTRUMENT DESIGN TOKENS
+       DESIGN TOKENS — LIGHT & DARK
        ========================================================================= */
     :root {
       --bg-paper: #F6F4EF;
@@ -25,12 +25,12 @@
       --signal-red-soft: #FEF2F2;
       --signal-amber: #B45309;
       --signal-amber-soft: #FFFBEB;
-      --overlay-bg: rgba(246, 244, 239, 0.95);
-
-      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", monospace;
+      --signal-purple: #7C3AED;
+      --signal-purple-soft: rgba(124,58,237,0.10);
+      --overlay-bg: rgba(246,244,239,0.96);
+      --font-sans: "Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+      --font-mono: "JetBrains Mono","Cascadia Code","Fira Code","Consolas",monospace;
     }
-
     [data-theme="dark"] {
       --bg-paper: #111114;
       --bg-surface: #18181D;
@@ -41,1458 +41,544 @@
       --border-hairline: #2E2E36;
       --border-strong: #E4E4E7;
       --accent-cobalt: #3B82F6;
-      --accent-cobalt-soft: rgba(59, 130, 246, 0.14);
+      --accent-cobalt-soft: rgba(59,130,246,0.14);
       --signal-green: #22C55E;
-      --signal-green-soft: rgba(34, 197, 94, 0.14);
+      --signal-green-soft: rgba(34,197,94,0.14);
       --signal-red: #EF4444;
-      --signal-red-soft: rgba(239, 68, 68, 0.14);
+      --signal-red-soft: rgba(239,68,68,0.14);
       --signal-amber: #F59E0B;
-      --signal-amber-soft: rgba(245, 158, 11, 0.14);
-      --overlay-bg: rgba(17, 17, 20, 0.95);
+      --signal-amber-soft: rgba(245,158,11,0.14);
+      --signal-purple: #A78BFA;
+      --signal-purple-soft: rgba(167,139,250,0.14);
+      --overlay-bg: rgba(17,17,20,0.96);
     }
-
-    body, .hud-bar, .arena-wrapper, .hint-panel, .modal-card, .word-token, .icon-btn {
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    body,.hud-bar,.arena-wrapper,.hint-panel,.modal-card,.word-token,.icon-btn {
+      transition: background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease;
     }
-
-    body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
+    body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after {
+      animation-duration:0.001ms!important;
+      animation-iteration-count:1!important;
+      transition-duration:0.001ms!important;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html,body {
+      height:var(--vvh,100dvh); width:100%; overflow:hidden;
+      background-color:var(--bg-paper); color:var(--ink-primary);
+      font-family:var(--font-sans); -webkit-font-smoothing:antialiased; user-select:none;
     }
-
-    html, body {
-      height: var(--vvh, 100dvh);
-      width: 100%;
-      overflow: hidden;
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      user-select: none;
-    }
-
-    /* =========================================================================
-       LAYOUT UTAMA (NO PAGE SCROLL)
-       ========================================================================= */
+    /* LAYOUT */
     .app-shell {
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      height: var(--vvh, 100dvh);
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      gap: 12px;
+      display:grid; grid-template-rows:auto 1fr auto;
+      height:var(--vvh,100dvh); max-width:1120px;
+      margin:0 auto; padding:16px 24px; gap:12px;
     }
-
-    /* Header Instrumen & Telemetri */
+    /* HUD */
     .hud-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      padding: 10px 16px;
-      gap: 16px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:var(--bg-surface); border:1px solid var(--border-hairline);
+      padding:10px 16px; gap:16px;
     }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
+    .brand { display:flex; align-items:baseline; gap:10px; }
     .brand-title {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-primary);
+      font-size:1rem; font-weight:700; letter-spacing:0.04em;
+      text-transform:uppercase; color:var(--ink-primary);
     }
-
     .brand-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.02em;
+      font-family:var(--font-mono); font-size:0.72rem;
+      color:var(--ink-muted); letter-spacing:0.02em;
     }
-
-    .telemetry-group {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .metric {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      min-width: 64px;
-    }
-
+    .telemetry-group { display:flex; align-items:center; gap:20px; }
+    .metric { display:flex; flex-direction:column; align-items:flex-end; min-width:64px; }
     .metric-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
+      font-size:0.68rem; font-weight:600; text-transform:uppercase;
+      letter-spacing:0.08em; color:var(--ink-muted);
     }
-
     .metric-value {
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-primary);
-      line-height: 1.2;
+      font-family:var(--font-mono); font-size:1.05rem; font-weight:700;
+      font-variant-numeric:tabular-nums; color:var(--ink-primary); line-height:1.2;
     }
-
-    .metric-value.combo-active {
-      color: var(--accent-cobalt);
-    }
-
-    /* Nyawa (3 Ikon Hati SVG) */
+    .metric-value.combo-active { color:var(--accent-cobalt); }
     .lives-container {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding-left: 12px;
-      border-left: 1px solid var(--border-hairline);
+      display:flex; align-items:center; gap:5px;
+      padding-left:12px; border-left:1px solid var(--border-hairline);
     }
-
     .heart-icon {
-      width: 18px;
-      height: 18px;
-      color: var(--signal-red);
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      width:18px; height:18px; color:var(--signal-red);
+      transition:opacity 0.15s ease,transform 0.15s ease;
     }
-
-    .heart-icon.lost {
-      color: var(--border-hairline);
-      opacity: 0.6;
-    }
-
-    /* Kontrol Aksi (Mute & Pause) */
+    .heart-icon.lost { color:var(--border-hairline); opacity:0.6; }
     .hud-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-left: 12px;
-      border-left: 1px solid var(--border-hairline);
+      display:flex; align-items:center; gap:8px;
+      padding-left:12px; border-left:1px solid var(--border-hairline);
     }
-
     .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 32px;
-      padding: 0 10px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-primary);
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      height:32px; padding:0 10px; background:var(--bg-paper);
+      border:1px solid var(--border-hairline); color:var(--ink-primary);
+      font-family:var(--font-sans); font-size:0.78rem; font-weight:600;
+      cursor:pointer; transition:border-color 0.12s ease,background-color 0.12s ease;
     }
-
-    .icon-btn:hover:not(:disabled) {
-      border-color: var(--border-strong);
-      background: var(--bg-surface);
-    }
-
-    .icon-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .icon-btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-       ARENA JATUH KATA (INSTRUMEN PRESISI)
-       ========================================================================= */
+    .icon-btn:hover:not(:disabled) { border-color:var(--border-strong); background:var(--bg-surface); }
+    .icon-btn:disabled { opacity:0.45; cursor:not-allowed; }
+    .icon-btn svg { width:15px; height:15px; flex-shrink:0; }
+    /* ARENA */
     .arena-wrapper {
-      position: relative;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      position:relative; background:var(--bg-surface);
+      border:1px solid var(--border-strong); overflow:hidden; display:flex; flex-direction:column;
     }
-
-    /* Garis skala vertikal tipis di tepi kiri arena */
     .arena-ruler {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 10px;
-      border-right: 1px solid var(--border-hairline);
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 23px,
-        var(--border-hairline) 23px,
-        var(--border-hairline) 24px
-      );
-      opacity: 0.7;
-      pointer-events: none;
-      z-index: 1;
+      position:absolute; inset:0 auto 0 0; width:10px;
+      border-right:1px solid var(--border-hairline);
+      background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,var(--border-hairline) 23px,var(--border-hairline) 24px);
+      opacity:0.7; pointer-events:none; z-index:1;
     }
-
-    /* Zona Bahaya di bagian bawah arena */
     .danger-zone {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 16%;
-      border-top: 1px dashed rgba(220, 38, 38, 0.45);
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(220, 38, 38, 0.025),
-        rgba(220, 38, 38, 0.025) 6px,
-        transparent 6px,
-        transparent 12px
-      );
-      pointer-events: none;
-      z-index: 1;
+      position:absolute; left:0; right:0; bottom:0; height:16%;
+      border-top:1px dashed rgba(220,38,38,0.45);
+      background:repeating-linear-gradient(-45deg,rgba(220,38,38,0.025),rgba(220,38,38,0.025) 6px,transparent 6px,transparent 12px);
+      pointer-events:none; z-index:1;
     }
-
     .danger-label {
-      position: absolute;
-      right: 12px;
-      top: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(220, 38, 38, 0.7);
+      position:absolute; right:12px; top:6px; font-family:var(--font-mono);
+      font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;
+      color:rgba(220,38,38,0.7);
     }
-
-    /* Garis Baseline Bawah */
     .baseline-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 4px;
-      background: var(--ink-primary);
-      z-index: 3;
-      transition: background-color 0.12s ease;
+      position:absolute; left:0; right:0; bottom:0; height:4px;
+      background:var(--ink-primary); z-index:3; transition:background-color 0.12s ease;
     }
-
-    .baseline-bar.flash-success {
-      background: var(--signal-green);
-    }
-
-    .baseline-bar.flash-danger {
-      background: var(--signal-red);
-    }
-
-    /* Layer Kata yang Jatuh */
-    .words-layer {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-    }
-
+    .baseline-bar.flash-success { background:var(--signal-green); }
+    .baseline-bar.flash-danger { background:var(--signal-red); }
+    .words-layer { position:relative; flex:1; width:100%; height:100%; z-index:2; }
+    /* WORD TOKENS */
     .word-token {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 6px 12px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      will-change: transform;
-      transition: border-color 0.1s ease, background-color 0.1s ease;
+      position:absolute; top:0; left:0; display:inline-flex; flex-direction:column;
+      align-items:center; padding:6px 12px; background:var(--bg-paper);
+      border:1px solid var(--border-hairline); will-change:transform;
+      transition:border-color 0.1s ease,background-color 0.1s ease;
     }
-
     .word-token.locked {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--accent-cobalt);
-      z-index: 5;
+      background:var(--bg-surface); border:1.5px solid var(--accent-cobalt); z-index:5;
     }
-
-    .word-token.in-danger:not(.locked) {
-      border-color: rgba(220, 38, 38, 0.65);
-    }
-
+    .word-token.in-danger:not(.locked) { border-color:rgba(220,38,38,0.65); }
     .word-category-pill {
-      font-size: 0.6rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 2px;
+      font-size:0.6rem; font-weight:600; text-transform:uppercase;
+      letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:2px;
     }
-
-    .word-token.locked .word-category-pill {
-      color: var(--accent-cobalt);
-    }
-
+    .word-token.locked .word-category-pill { color:var(--accent-cobalt); }
     .word-letters {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-      line-height: 1.2;
+      font-family:var(--font-mono); font-size:1.15rem; font-weight:600;
+      letter-spacing:0.06em; white-space:nowrap; line-height:1.2;
     }
-
-    .char-typed {
-      color: var(--signal-green);
-    }
-
+    .char-typed { color:var(--signal-green); }
     .char-current {
-      color: var(--ink-primary);
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 4px;
-      text-decoration-color: var(--accent-cobalt);
+      color:var(--ink-primary); text-decoration:underline;
+      text-decoration-thickness:2px; text-underline-offset:4px;
+      text-decoration-color:var(--accent-cobalt);
     }
-
-    .char-pending {
-      color: var(--ink-primary);
-    }
-
-    /* Animasi mikro saat salah ketik (2-3px shake) & kilat merah */
+    .char-pending { color:var(--ink-primary); }
     @keyframes micro-shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-3px); }
-      75% { transform: translateX(3px); }
+      0%,100% { transform:translateX(0); }
+      25% { transform:translateX(-3px); }
+      75% { transform:translateX(3px); }
     }
-
-    .word-token.error-flash {
-      border-color: var(--signal-red) !important;
-      background-color: var(--signal-red-soft) !important;
-    }
-
-    .word-token.error-flash .word-letters {
-      animation: micro-shake 0.16s ease-in-out;
-    }
-
-    .word-token.error-flash .char-current {
-      color: var(--signal-red);
-      text-decoration-color: var(--signal-red);
-    }
-
-    /* =========================================================================
-       PANEL HINT / DEFINISI EDUKATIF DI BAWAH ARENA
-       ========================================================================= */
+    .word-token.error-flash { border-color:var(--signal-red)!important; background-color:var(--signal-red-soft)!important; }
+    .word-token.error-flash .word-letters { animation:micro-shake 0.16s ease-in-out; }
+    .word-token.error-flash .char-current { color:var(--signal-red); text-decoration-color:var(--signal-red); }
+    /* HINT PANEL */
     .hint-panel {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      padding: 12px 16px;
-      min-height: 58px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; background:var(--bg-surface); border:1px solid var(--border-hairline);
+      padding:12px 16px; min-height:58px;
     }
-
-    .hint-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-
+    .hint-left { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
     .hint-badge {
-      flex-shrink: 0;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-paper);
-      color: var(--ink-secondary);
+      flex-shrink:0; font-family:var(--font-mono); font-size:0.7rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:0.06em; padding:3px 8px;
+      border:1px solid var(--border-hairline); background:var(--bg-paper); color:var(--ink-secondary);
     }
-
     .hint-badge.active {
-      border-color: var(--accent-cobalt);
-      background: var(--accent-cobalt-soft);
-      color: var(--accent-cobalt);
+      border-color:var(--accent-cobalt); background:var(--accent-cobalt-soft); color:var(--accent-cobalt);
     }
-
-    .hint-text {
-      font-size: 0.9rem;
-      color: var(--ink-primary);
-      line-height: 1.4;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hint-text.muted {
-      color: var(--ink-muted);
-    }
-
-    .hint-shortcut {
-      flex-shrink: 0;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-
-    /* Input tersembunyi untuk memicu keyboard virtual di HP */
+    .hint-text { font-size:0.9rem; color:var(--ink-primary); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hint-text.muted { color:var(--ink-muted); }
+    .hint-shortcut { flex-shrink:0; font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted); }
     .mobile-input-proxy {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      border: 0;
-      padding: 0;
-      font-size: 16px;
+      position:absolute; left:0; bottom:0; width:1px; height:1px;
+      opacity:0; pointer-events:none; border:0; padding:0; font-size:16px;
     }
-
     .mobile-kbd-btn {
-      display: none;
-      flex-shrink: 0;
-      align-items: center;
-      gap: 5px;
-      height: 30px;
-      padding: 0 10px;
-      background: var(--accent-cobalt-soft);
-      border: 1px solid var(--accent-cobalt);
-      color: var(--accent-cobalt);
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
+      display:none; flex-shrink:0; align-items:center; gap:5px;
+      height:30px; padding:0 10px; background:var(--accent-cobalt-soft);
+      border:1px solid var(--accent-cobalt); color:var(--accent-cobalt);
+      font-family:var(--font-sans); font-size:0.75rem; font-weight:600; cursor:pointer;
     }
-
-    .mobile-kbd-btn svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* =========================================================================
-       OVERLAY LAYAR (MULAI, PAUSE, GAME OVER)
-       ========================================================================= */
+    .mobile-kbd-btn svg { width:14px; height:14px; }
+    /* OVERLAYS */
     .overlay-backdrop {
-      position: absolute;
-      inset: 0;
-      background: var(--overlay-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 20;
+      position:absolute; inset:0; background:var(--overlay-bg);
+      display:flex; align-items:center; justify-content:center; padding:20px; z-index:20;
     }
-
-    .overlay-backdrop.hidden {
-      display: none;
-    }
-
+    .overlay-backdrop.hidden { display:none; }
     .modal-card {
-      width: 100%;
-      max-width: 560px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      padding: 28px 32px;
-      max-height: 100%;
-      overflow-y: auto;
+      width:100%; max-width:560px; background:var(--bg-surface);
+      border:1px solid var(--border-strong); padding:28px 32px;
+      max-height:100%; overflow-y:auto;
     }
-
+    .modal-card.wide { max-width:720px; }
     .modal-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-cobalt);
-      margin-bottom: 6px;
+      font-family:var(--font-mono); font-size:0.72rem; font-weight:600;
+      letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-cobalt); margin-bottom:6px;
     }
-
     .modal-title {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      margin-bottom: 10px;
+      font-size:1.65rem; font-weight:700; letter-spacing:-0.02em;
+      color:var(--ink-primary); margin-bottom:10px;
     }
-
-    .modal-desc {
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: var(--ink-secondary);
-      margin-bottom: 20px;
-    }
-
-    /* Pilihan Tingkat Kesulitan */
+    .modal-desc { font-size:0.92rem; line-height:1.55; color:var(--ink-secondary); margin-bottom:20px; }
+    /* DIFFICULTY */
     .difficulty-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
+      display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:8px;
     }
-
-    .difficulty-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
+    .difficulty-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:24px; }
     .diff-option {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 10px 12px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
+      display:flex; flex-direction:column; align-items:flex-start; padding:10px 12px;
+      background:var(--bg-paper); border:1px solid var(--border-hairline); cursor:pointer;
+      text-align:left; transition:border-color 0.12s ease,background-color 0.12s ease;
     }
-
-    .diff-option:hover {
-      border-color: var(--ink-secondary);
-    }
-
-    .diff-option.selected {
-      background: var(--accent-cobalt-soft);
-      border: 1.5px solid var(--accent-cobalt);
-    }
-
-    .diff-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 2px;
-    }
-
-    .diff-option.selected .diff-name {
-      color: var(--accent-cobalt);
-    }
-
-    .diff-meta {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--ink-muted);
-    }
-
-    /* Tombol Utama & Sekunder */
-    .btn-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .diff-option:hover { border-color:var(--ink-secondary); }
+    .diff-option.selected { background:var(--accent-cobalt-soft); border:1.5px solid var(--accent-cobalt); }
+    .diff-name { font-size:0.9rem; font-weight:700; color:var(--ink-primary); margin-bottom:2px; }
+    .diff-option.selected .diff-name { color:var(--accent-cobalt); }
+    .diff-meta { font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-muted); }
+    /* BUTTONS */
+    .btn-row { display:flex; align-items:center; gap:10px; }
     .btn-primary {
-      flex: 1;
-      height: 42px;
-      padding: 0 20px;
-      background: var(--ink-primary);
-      color: var(--bg-surface);
-      border: 1px solid var(--ink-primary);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      transition: background-color 0.12s ease;
+      flex:1; height:42px; padding:0 20px; background:var(--ink-primary);
+      color:var(--bg-surface); border:1px solid var(--ink-primary); font-family:var(--font-sans);
+      font-size:0.9rem; font-weight:600; letter-spacing:0.02em; cursor:pointer;
+      transition:background-color 0.12s ease;
     }
-
-    .btn-primary:hover {
-      background: var(--accent-cobalt);
-      border-color: var(--accent-cobalt);
-    }
-
+    .btn-primary:hover { background:var(--accent-cobalt); border-color:var(--accent-cobalt); }
     .btn-secondary {
-      height: 42px;
-      padding: 0 18px;
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
+      height:42px; padding:0 18px; background:var(--bg-surface); color:var(--ink-primary);
+      border:1px solid var(--border-hairline); font-family:var(--font-sans); font-size:0.9rem; font-weight:600; cursor:pointer;
     }
-
-    .btn-secondary:hover {
-      border-color: var(--border-strong);
-    }
-
-    /* Ringkasan Game Over */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border-hairline);
-      margin-bottom: 20px;
-    }
-
-    .stat-cell {
-      padding: 12px;
-      border-right: 1px solid var(--border-hairline);
-      background: var(--bg-paper);
-    }
-
-    .stat-cell:last-child {
-      border-right: none;
-    }
-
-    .stat-cell-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .stat-cell-val {
-      font-family: var(--font-mono);
-      font-size: 1.2rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-primary);
-    }
-
-    .missed-section {
-      margin-bottom: 20px;
-    }
-
-    .missed-header {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .missed-list {
-      border: 1px solid var(--border-hairline);
-      max-height: 165px;
-      overflow-y: auto;
-      background: var(--bg-paper);
-    }
-
-    .missed-item {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 12px;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 0.82rem;
-      line-height: 1.4;
-    }
-
-    .missed-item:last-child {
-      border-bottom: none;
-    }
-
-    .missed-word {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--signal-red);
-    }
-
-    .missed-hint {
-      color: var(--ink-secondary);
-    }
-
-    .missed-empty {
-      padding: 12px;
-      font-size: 0.85rem;
-      color: var(--signal-green);
-      font-weight: 500;
-    }
-
-    /* =========================================================================
-       EFEK VISUAL ARENA (COMBO, LEVEL UP, TOAST, FLOATING SCORE)
-       ========================================================================= */
-    @keyframes combo-pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.16); }
-      100% { transform: scale(1); }
-    }
-
-    .metric-value.pop {
-      animation: combo-pop 0.22s ease-out;
-    }
-
-    @keyframes danger-pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
-
-    .danger-zone.critical {
-      border-top-color: var(--signal-red);
-      animation: danger-pulse 0.8s ease-in-out infinite;
-    }
-
-    .arena-banner {
-      position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      padding: 6px 14px;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--accent-cobalt);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-cobalt);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 15;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .arena-banner.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .arena-banner.amber {
-      border-color: var(--signal-amber);
-      color: var(--signal-amber);
-    }
-
-    .arena-banner.green {
-      border-color: var(--signal-green);
-      color: var(--signal-green);
-    }
-
-    @keyframes float-up {
-      0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-24px); }
-    }
-
-    .score-float {
-      position: absolute;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--signal-green);
-      pointer-events: none;
-      z-index: 12;
-      animation: float-up 0.55s ease-out forwards;
-    }
-
-    .toast-stack {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 50;
-      pointer-events: none;
-      max-width: 310px;
-    }
-
-    .toast-item {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--accent-cobalt);
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      color: var(--ink-primary);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-
-    .toast-title {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-cobalt);
-      margin-bottom: 2px;
-    }
-
-    /* =========================================================================
-       DASHBOARD TABS, MODE, KATEGORI, KAMUS, ACHIEVEMENT, RIWAYAT, LEADERBOARD
-       ========================================================================= */
-    .modal-card.wide {
-      max-width: 720px;
-    }
-
-    .dash-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-    }
-
-    .dash-tab {
-      padding: 6px 12px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .dash-tab:hover {
-      border-color: var(--ink-primary);
-      color: var(--ink-primary);
-    }
-
-    .dash-tab.active {
-      background: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: var(--bg-surface);
-    }
-
-    .tab-pane {
-      display: none;
-    }
-
-    .tab-pane.active {
-      display: block;
-    }
-
-    .pb-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-paper);
-      margin-bottom: 14px;
-    }
-
-    .pb-cell {
-      padding: 8px 10px;
-      border-right: 1px solid var(--border-hairline);
-    }
-
-    .pb-cell:last-child {
-      border-right: none;
-    }
-
-    .pb-label {
-      font-size: 0.62rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-    }
-
-    .pb-val {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-primary);
-    }
-
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .mode-option {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 8px 10px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .mode-option.selected {
-      background: var(--accent-cobalt-soft);
-      border: 1.5px solid var(--accent-cobalt);
-    }
-
-    .mode-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .mode-option.selected .mode-name {
-      color: var(--accent-cobalt);
-    }
-
-    .mode-sub {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--ink-muted);
-    }
-
-    .setup-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-bottom: 14px;
-      align-items: end;
-    }
-
-    .field-select, .field-input {
-      width: 100%;
-      height: 36px;
-      padding: 0 10px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-primary);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-    }
-
-    .timer-pills {
-      display: flex;
-      gap: 6px;
-    }
-
-    .pill-btn {
-      height: 36px;
-      padding: 0 12px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-primary);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pill-btn.selected {
-      background: var(--accent-cobalt-soft);
-      border: 1.5px solid var(--accent-cobalt);
-      color: var(--accent-cobalt);
-    }
-
-    .daily-box {
-      padding: 10px 12px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-hairline);
-      margin-bottom: 14px;
-      font-size: 0.82rem;
-      line-height: 1.45;
-    }
-
-    .daily-box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-cobalt);
-    }
-
-    .badge-done {
-      color: var(--signal-green);
-    }
-
-    /* Kamus */
-    .dict-controls {
-      display: grid;
-      grid-template-columns: 1fr 190px;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .scroll-panel {
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-paper);
-      max-height: 300px;
-      overflow-y: auto;
-    }
-
-    .dict-card {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .dict-card:last-child {
-      border-bottom: none;
-    }
-
-    .dict-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .dict-term {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .dict-cat {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      padding: 2px 6px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--ink-secondary);
-    }
-
-    .dict-def {
-      font-size: 0.82rem;
-      color: var(--ink-secondary);
-      line-height: 1.4;
-      margin-bottom: 3px;
-    }
-
-    .dict-ex {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-
-    /* Pencapaian */
-    .ach-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      max-height: 320px;
-      overflow-y: auto;
-    }
-
-    .ach-card {
-      display: flex;
-      gap: 10px;
-      padding: 10px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-paper);
-      align-items: flex-start;
-    }
-
-    .ach-card.locked {
-      opacity: 0.55;
-    }
-
-    .ach-card.unlocked {
-      border-color: var(--signal-green);
-      background: var(--signal-green-soft);
-    }
-
-    .ach-icon {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      color: var(--ink-muted);
-    }
-
-    .ach-card.unlocked .ach-icon {
-      color: var(--signal-green);
-    }
-
-    .ach-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .ach-desc {
-      font-size: 0.74rem;
-      color: var(--ink-secondary);
-      line-height: 1.35;
-    }
-
-    /* Tabel Riwayat & Leaderboard */
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.78rem;
-    }
-
-    .data-table th, .data-table td {
-      padding: 7px 8px;
-      border-bottom: 1px solid var(--border-hairline);
-      text-align: left;
-    }
-
-    .data-table th {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      background: var(--bg-surface);
-      position: sticky;
-      top: 0;
-    }
-
-    .data-table td.mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .panel-footer-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
+    .btn-secondary:hover { border-color:var(--border-strong); }
     .btn-danger-outline {
-      height: 32px;
-      padding: 0 12px;
-      background: transparent;
-      border: 1px solid var(--signal-red);
-      color: var(--signal-red);
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
+      height:32px; padding:0 12px; background:transparent;
+      border:1px solid var(--signal-red); color:var(--signal-red); font-size:0.76rem; font-weight:600; cursor:pointer;
     }
-
-    .lb-form {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      align-items: center;
+    /* STATS GRID */
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--border-hairline); margin-bottom:20px; }
+    .stat-cell { padding:12px; border-right:1px solid var(--border-hairline); background:var(--bg-paper); }
+    .stat-cell:last-child { border-right:none; }
+    .stat-cell-label {
+      font-size:0.68rem; font-weight:600; text-transform:uppercase;
+      letter-spacing:0.06em; color:var(--ink-muted); margin-bottom:4px;
     }
-
-    .lb-notice {
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-      line-height: 1.4;
+    .stat-cell-val {
+      font-family:var(--font-mono); font-size:1.2rem; font-weight:700;
+      font-variant-numeric:tabular-nums; color:var(--ink-primary);
     }
-
+    .stat-cell-val.new-record { color:var(--signal-green); }
+    .missed-section { margin-bottom:20px; }
+    .missed-header {
+      font-size:0.72rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:8px;
+    }
+    .missed-list {
+      border:1px solid var(--border-hairline); max-height:165px;
+      overflow-y:auto; background:var(--bg-paper);
+    }
+    .missed-item {
+      display:grid; grid-template-columns:140px 1fr; gap:12px;
+      padding:8px 12px; border-bottom:1px solid var(--border-hairline);
+      font-size:0.82rem; line-height:1.4;
+    }
+    .missed-item:last-child { border-bottom:none; }
+    .missed-word { font-family:var(--font-mono); font-weight:700; color:var(--signal-red); }
+    .missed-hint { color:var(--ink-secondary); }
+    .missed-empty { padding:12px; font-size:0.85rem; color:var(--signal-green); font-weight:500; }
+    /* EFEK VISUAL ARENA */
+    @keyframes combo-pop {
+      0% { transform:scale(1); }
+      30% { transform:scale(1.22); }
+      60% { transform:scale(0.95); }
+      100% { transform:scale(1); }
+    }
+    @keyframes combo-pop-mega {
+      0% { transform:scale(1); }
+      30% { transform:scale(1.4); }
+      60% { transform:scale(0.9); }
+      100% { transform:scale(1); }
+    }
+    .metric-value.pop { animation:combo-pop 0.28s cubic-bezier(.36,.07,.19,.97); }
+    .metric-value.pop-mega { animation:combo-pop-mega 0.35s cubic-bezier(.36,.07,.19,.97); }
+    @keyframes danger-pulse { 0%,100%{opacity:1;} 50%{opacity:0.55;} }
+    .danger-zone.critical {
+      border-top-color:var(--signal-red);
+      animation:danger-pulse 0.8s ease-in-out infinite;
+    }
+    .arena-banner {
+      position:absolute; top:14px; left:50%;
+      transform:translateX(-50%) translateY(-10px);
+      padding:6px 16px; background:var(--bg-surface);
+      border:1.5px solid var(--accent-cobalt); font-family:var(--font-mono);
+      font-size:0.82rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+      color:var(--accent-cobalt); opacity:0; pointer-events:none; z-index:15;
+      transition:opacity 0.18s ease,transform 0.2s ease;
+    }
+    .arena-banner.visible { opacity:1; transform:translateX(-50%) translateY(0); }
+    .arena-banner.amber { border-color:var(--signal-amber); color:var(--signal-amber); }
+    .arena-banner.green { border-color:var(--signal-green); color:var(--signal-green); }
+    .arena-banner.purple { border-color:var(--signal-purple); color:var(--signal-purple); }
+    .arena-banner.red { border-color:var(--signal-red); color:var(--signal-red); }
+    @keyframes float-up { 0%{opacity:1;transform:translateY(0);} 100%{opacity:0;transform:translateY(-28px);} }
+    .score-float {
+      position:absolute; font-family:var(--font-mono); font-size:0.85rem; font-weight:700;
+      color:var(--signal-green); pointer-events:none; z-index:12;
+      animation:float-up 0.6s ease-out forwards;
+    }
+    .score-float.mega { font-size:1.1rem; color:var(--signal-amber); }
+    .toast-stack {
+      position:fixed; top:14px; right:14px; display:flex; flex-direction:column;
+      gap:8px; z-index:50; pointer-events:none; max-width:320px;
+    }
+    .toast-item {
+      background:var(--bg-surface); border:1.5px solid var(--accent-cobalt);
+      padding:10px 14px; font-size:0.82rem; color:var(--ink-primary);
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+    .toast-item.achievement { border-color:var(--signal-green); }
+    .toast-item.record { border-color:var(--signal-amber); }
+    .toast-title {
+      font-family:var(--font-mono); font-size:0.7rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-cobalt); margin-bottom:2px;
+    }
+    .toast-item.achievement .toast-title { color:var(--signal-green); }
+    .toast-item.record .toast-title { color:var(--signal-amber); }
+    /* DASHBOARD TABS */
+    .dash-tabs {
+      display:flex; flex-wrap:wrap; gap:4px;
+      border-bottom:1px solid var(--border-hairline); padding-bottom:10px; margin-bottom:16px;
+    }
+    .dash-tab {
+      padding:6px 12px; background:var(--bg-paper); border:1px solid var(--border-hairline);
+      color:var(--ink-secondary); font-family:var(--font-sans); font-size:0.78rem; font-weight:600; cursor:pointer;
+    }
+    .dash-tab:hover { border-color:var(--ink-primary); color:var(--ink-primary); }
+    .dash-tab.active { background:var(--ink-primary); border-color:var(--ink-primary); color:var(--bg-surface); }
+    .tab-pane { display:none; }
+    .tab-pane.active { display:block; }
+    /* PERSONAL BEST STRIP */
+    .pb-strip {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      border:1px solid var(--border-hairline); background:var(--bg-paper); margin-bottom:14px;
+    }
+    .pb-cell { padding:8px 10px; border-right:1px solid var(--border-hairline); }
+    .pb-cell:last-child { border-right:none; }
+    .pb-label { font-size:0.62rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); }
+    .pb-val { font-family:var(--font-mono); font-size:0.95rem; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink-primary); }
+    /* MODE GRID */
+    .mode-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px; }
+    .mode-option {
+      display:flex; flex-direction:column; align-items:flex-start;
+      padding:8px 10px; background:var(--bg-paper); border:1px solid var(--border-hairline); cursor:pointer; text-align:left;
+    }
+    .mode-option.selected { background:var(--accent-cobalt-soft); border:1.5px solid var(--accent-cobalt); }
+    .mode-name { font-size:0.82rem; font-weight:700; color:var(--ink-primary); }
+    .mode-option.selected .mode-name { color:var(--accent-cobalt); }
+    .mode-sub { font-family:var(--font-mono); font-size:0.65rem; color:var(--ink-muted); }
+    .setup-row { display:grid; grid-template-columns:1fr auto; gap:10px; margin-bottom:14px; align-items:end; }
+    .field-select,.field-input {
+      width:100%; height:36px; padding:0 10px; background:var(--bg-paper);
+      border:1px solid var(--border-hairline); color:var(--ink-primary);
+      font-family:var(--font-sans); font-size:0.84rem;
+    }
+    .timer-pills { display:flex; gap:6px; }
+    .pill-btn {
+      height:36px; padding:0 12px; background:var(--bg-paper); border:1px solid var(--border-hairline);
+      color:var(--ink-primary); font-family:var(--font-mono); font-size:0.78rem; font-weight:600; cursor:pointer;
+    }
+    .pill-btn.selected { background:var(--accent-cobalt-soft); border:1.5px solid var(--accent-cobalt); color:var(--accent-cobalt); }
+    .daily-box {
+      padding:10px 12px; background:var(--bg-paper); border:1px solid var(--border-hairline);
+      margin-bottom:14px; font-size:0.82rem; line-height:1.45;
+    }
+    .daily-box-header {
+      display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;
+      font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--accent-cobalt);
+    }
+    .badge-done { color:var(--signal-green); }
+    /* KAMUS */
+    .dict-controls { display:grid; grid-template-columns:1fr 190px; gap:8px; margin-bottom:10px; }
+    .scroll-panel {
+      border:1px solid var(--border-hairline); background:var(--bg-paper); max-height:300px; overflow-y:auto;
+    }
+    .dict-card { padding:10px 12px; border-bottom:1px solid var(--border-hairline); }
+    .dict-card:last-child { border-bottom:none; }
+    .dict-card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; }
+    .dict-term { font-family:var(--font-mono); font-size:0.92rem; font-weight:700; color:var(--ink-primary); }
+    .dict-cat {
+      font-family:var(--font-mono); font-size:0.66rem; padding:2px 6px;
+      border:1px solid var(--border-hairline); background:var(--bg-surface); color:var(--ink-secondary);
+    }
+    .dict-def { font-size:0.82rem; color:var(--ink-secondary); line-height:1.4; margin-bottom:3px; }
+    .dict-ex { font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted); }
+    /* ACHIEVEMENTS */
+    .ach-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; max-height:340px; overflow-y:auto; }
+    .ach-card { display:flex; gap:10px; padding:10px; border:1px solid var(--border-hairline); background:var(--bg-paper); align-items:flex-start; }
+    .ach-card.locked { opacity:0.5; }
+    .ach-card.unlocked { border-color:var(--signal-green); background:var(--signal-green-soft); }
+    .ach-icon { width:22px; height:22px; flex-shrink:0; color:var(--ink-muted); }
+    .ach-card.unlocked .ach-icon { color:var(--signal-green); }
+    .ach-name { font-size:0.82rem; font-weight:700; color:var(--ink-primary); }
+    .ach-desc { font-size:0.74rem; color:var(--ink-secondary); line-height:1.35; }
+    .ach-date { font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-muted); margin-top:2px; }
+    /* DATA TABLES */
+    .data-table { width:100%; border-collapse:collapse; font-size:0.78rem; }
+    .data-table th,.data-table td { padding:7px 8px; border-bottom:1px solid var(--border-hairline); text-align:left; }
+    .data-table th {
+      font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--ink-muted); background:var(--bg-surface); position:sticky; top:0; z-index:2;
+    }
+    .data-table td.mono { font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+    .panel-footer-actions {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:8px; margin-top:10px; flex-wrap:wrap;
+    }
+    .lb-form { display:flex; gap:8px; margin-bottom:10px; align-items:center; }
+    .lb-notice { font-size:0.76rem; color:var(--ink-muted); margin-bottom:8px; line-height:1.4; }
     .stats-grid-detail {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border-hairline);
-      margin-bottom: 12px;
+      display:grid; grid-template-columns:repeat(4,1fr);
+      border:1px solid var(--border-hairline); margin-bottom:12px;
     }
-
-    .stats-grid-detail .stat-cell {
-      border-bottom: 1px solid var(--border-hairline);
+    .stats-grid-detail .stat-cell { border-bottom:1px solid var(--border-hairline); }
+    .stats-grid-detail .stat-cell:nth-child(n+5) { border-bottom:none; }
+    .stats-grid-detail .stat-cell:nth-child(4n) { border-right:none; }
+    /* COMBO RING BURST */
+    @keyframes ring-burst {
+      0% { opacity:0.9; transform:translate(-50%,-50%) scale(0.5); }
+      100% { opacity:0; transform:translate(-50%,-50%) scale(2.2); }
     }
-
-    .stats-grid-detail .stat-cell:nth-child(n+5) {
-      border-bottom: none;
+    .combo-ring {
+      position:absolute; width:60px; height:60px; border-radius:50%;
+      border:2px solid var(--signal-amber); pointer-events:none; z-index:10;
+      animation:ring-burst 0.5s ease-out forwards;
     }
-
-    .stats-grid-detail .stat-cell:nth-child(4n) {
-      border-right: none;
+    /* LEVEL UP FLASH */
+    @keyframes level-flash {
+      0%,100% { opacity:0; }
+      30%,70% { opacity:0.12; }
     }
-
-    @media (max-width: 768px) {
-      .app-shell {
-        padding: 8px 10px;
-        gap: 8px;
-      }
-      .hud-bar {
-        flex-wrap: wrap;
-        padding: 8px 10px;
-        gap: 8px;
-      }
-      .brand {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .telemetry-group {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .metric {
-        min-width: 0;
-        align-items: flex-start;
-      }
-      .metric-label {
-        font-size: 0.6rem;
-      }
-      .metric-value {
-        font-size: 0.92rem;
-      }
-      .lives-container {
-        padding-left: 8px;
-        gap: 3px;
-      }
-      .heart-icon {
-        width: 15px;
-        height: 15px;
-      }
-      .hud-controls {
-        padding-left: 8px;
-        gap: 6px;
-        margin-left: auto;
-      }
-      .icon-btn {
-        height: 28px;
-        padding: 0 8px;
-        font-size: 0.72rem;
-      }
-      .word-token {
-        padding: 4px 8px;
-      }
-      .word-letters {
-        font-size: 0.95rem;
-        letter-spacing: 0.04em;
-      }
-      .hint-panel {
-        padding: 8px 10px;
-        min-height: 44px;
-        gap: 8px;
-      }
-      .hint-left {
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .hint-text {
-        white-space: normal;
-        font-size: 0.78rem;
-        line-height: 1.35;
-      }
-      .overlay-backdrop {
-        padding: 12px;
-      }
-      .modal-card {
-        padding: 18px 16px;
-      }
-      .modal-title {
-        font-size: 1.35rem;
-      }
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .stat-cell:nth-child(2) {
-        border-right: none;
-      }
-      .stat-cell:nth-child(1),
-      .stat-cell:nth-child(2) {
-        border-bottom: 1px solid var(--border-hairline);
-      }
-      .hint-shortcut {
-        display: none;
-      }
-      .mobile-kbd-btn {
-        display: inline-flex;
-      }
+    .level-flash-overlay {
+      position:absolute; inset:0; background:var(--signal-green);
+      pointer-events:none; z-index:8; animation:level-flash 0.6s ease-in-out;
     }
-
-    @media (hover: none) and (pointer: coarse) {
-      .mobile-kbd-btn {
-        display: inline-flex;
-      }
+    /* RESPONSIVE */
+    @media (max-width:768px) {
+      .app-shell { padding:8px 10px; gap:8px; }
+      .hud-bar { flex-wrap:wrap; padding:8px 10px; gap:8px; }
+      .brand { width:100%; justify-content:space-between; }
+      .telemetry-group { width:100%; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+      .metric { min-width:0; align-items:flex-start; }
+      .metric-label { font-size:0.6rem; }
+      .metric-value { font-size:0.92rem; }
+      .lives-container { padding-left:8px; gap:3px; }
+      .heart-icon { width:15px; height:15px; }
+      .hud-controls { padding-left:8px; gap:6px; margin-left:auto; }
+      .icon-btn { height:28px; padding:0 8px; font-size:0.72rem; }
+      .word-token { padding:4px 8px; }
+      .word-letters { font-size:0.95rem; letter-spacing:0.04em; }
+      .hint-panel { padding:8px 10px; min-height:44px; gap:8px; }
+      .hint-left { flex-wrap:wrap; gap:6px; }
+      .hint-text { white-space:normal; font-size:0.78rem; line-height:1.35; }
+      .overlay-backdrop { padding:12px; }
+      .modal-card { padding:18px 16px; }
+      .modal-title { font-size:1.35rem; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .stat-cell:nth-child(2) { border-right:none; }
+      .stat-cell:nth-child(1),.stat-cell:nth-child(2) { border-bottom:1px solid var(--border-hairline); }
+      .hint-shortcut { display:none; }
+      .mobile-kbd-btn { display:inline-flex; }
     }
-
-    @media (max-width: 520px) {
-      .brand-tag {
-        display: none;
-      }
-      #mute-label,
-      #pause-label {
-        display: none;
-      }
-      .difficulty-grid {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        margin-bottom: 16px;
-      }
-      .diff-option {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 9px 12px;
-      }
-      .missed-item {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
-      .mode-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .pb-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .pb-cell:nth-child(2n) {
-        border-right: none;
-      }
-      .pb-cell:nth-child(1),
-      .pb-cell:nth-child(2) {
-        border-bottom: 1px solid var(--border-hairline);
-      }
-      .setup-row,
-      .dict-controls,
-      .ach-grid {
-        grid-template-columns: 1fr;
-      }
-      .stats-grid-detail {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .stats-grid-detail .stat-cell:nth-child(2n) {
-        border-right: none;
-      }
-      .stats-grid-detail .stat-cell:nth-child(n+5) {
-        border-bottom: 1px solid var(--border-hairline);
-      }
-      .stats-grid-detail .stat-cell:nth-child(n+7) {
-        border-bottom: none;
-      }
+    @media (hover:none) and (pointer:coarse) { .mobile-kbd-btn { display:inline-flex; } }
+    @media (max-width:520px) {
+      .brand-tag { display:none; }
+      #mute-label,#pause-label { display:none; }
+      .difficulty-grid { grid-template-columns:1fr; gap:6px; margin-bottom:16px; }
+      .diff-option { flex-direction:row; justify-content:space-between; align-items:center; padding:9px 12px; }
+      .missed-item { grid-template-columns:1fr; gap:2px; }
+      .mode-grid { grid-template-columns:repeat(2,1fr); }
+      .pb-strip { grid-template-columns:repeat(2,1fr); }
+      .pb-cell:nth-child(2n) { border-right:none; }
+      .pb-cell:nth-child(1),.pb-cell:nth-child(2) { border-bottom:1px solid var(--border-hairline); }
+      .setup-row,.dict-controls,.ach-grid { grid-template-columns:1fr; }
+      .stats-grid-detail { grid-template-columns:repeat(2,1fr); }
+      .stats-grid-detail .stat-cell:nth-child(2n) { border-right:none; }
+      .stats-grid-detail .stat-cell:nth-child(n+5) { border-bottom:1px solid var(--border-hairline); }
+      .stats-grid-detail .stat-cell:nth-child(n+7) { border-bottom:none; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- HEADER TELEMETRI & KONTROL -->
     <header class="hud-bar">
       <div class="brand">
         <span class="brand-title">Syntax Rush</span>
         <span class="brand-tag">INFORMATIKA // LATIHAN KETIK</span>
       </div>
-
       <div class="telemetry-group">
-        <div class="metric">
-          <span class="metric-label">Skor</span>
-          <span class="metric-value" id="hud-score">0</span>
-        </div>
-        <div class="metric">
-          <span class="metric-label">WPM</span>
-          <span class="metric-value" id="hud-wpm">0</span>
-        </div>
-        <div class="metric">
-          <span class="metric-label">CPM</span>
-          <span class="metric-value" id="hud-cpm">0</span>
-        </div>
-        <div class="metric" id="metric-timer" style="display:none;">
-          <span class="metric-label">Waktu</span>
-          <span class="metric-value" id="hud-timer">60s</span>
-        </div>
-        <div class="metric">
-          <span class="metric-label">Level</span>
-          <span class="metric-value" id="hud-level">1</span>
-        </div>
-        <div class="metric">
-          <span class="metric-label">Combo</span>
-          <span class="metric-value" id="hud-combo">0 (1x)</span>
-        </div>
-        <div class="metric">
-          <span class="metric-label">Akurasi</span>
-          <span class="metric-value" id="hud-accuracy">100%</span>
-        </div>
-
+        <div class="metric"><span class="metric-label">Skor</span><span class="metric-value" id="hud-score">0</span></div>
+        <div class="metric"><span class="metric-label">WPM</span><span class="metric-value" id="hud-wpm">0</span></div>
+        <div class="metric"><span class="metric-label">CPM</span><span class="metric-value" id="hud-cpm">0</span></div>
+        <div class="metric" id="metric-timer" style="display:none;"><span class="metric-label">Waktu</span><span class="metric-value" id="hud-timer">60s</span></div>
+        <div class="metric"><span class="metric-label">Level</span><span class="metric-value" id="hud-level">1</span></div>
+        <div class="metric"><span class="metric-label">Combo</span><span class="metric-value" id="hud-combo">0 (1x)</span></div>
+        <div class="metric"><span class="metric-label">Akurasi</span><span class="metric-value" id="hud-accuracy">100%</span></div>
         <div class="lives-container" id="hud-lives" aria-label="Sisa Nyawa">
-          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         </div>
-
         <div class="hud-controls">
-          <button type="button" class="icon-btn" id="btn-theme" title="Ubah Tema (Terang / Gelap)">
-            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
+          <button type="button" class="icon-btn" id="btn-theme" title="Ubah Tema">
+            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           </button>
-
-          <button type="button" class="icon-btn" id="btn-motion" title="Efek Visual: Aktif / Kurangi">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
+          <button type="button" class="icon-btn" id="btn-motion" title="Efek Visual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             <span id="motion-label">Efek</span>
           </button>
-
-          <button type="button" class="icon-btn" id="btn-mute" title="Bisukan / Aktifkan Suara">
-            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-            <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
+          <button type="button" class="icon-btn" id="btn-mute" title="Suara">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
             <span id="mute-label">Suara</span>
           </button>
-
-          <button type="button" class="icon-btn" id="btn-pause" disabled title="Jeda / Lanjut (Esc)">
-            <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="6" y="4" width="4" height="16"></rect>
-              <rect x="14" y="4" width="4" height="16"></rect>
-            </svg>
-            <svg id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
+          <button type="button" class="icon-btn" id="btn-pause" disabled title="Jeda/Lanjut (Esc)">
+            <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            <svg id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
             <span id="pause-label">Jeda</span>
           </button>
         </div>
       </div>
     </header>
-
-    <!-- ARENA PERMAINAN -->
     <main class="arena-wrapper" id="arena">
       <div class="arena-ruler" aria-hidden="true"></div>
-      <div class="danger-zone" id="danger-zone" aria-hidden="true">
-        <span class="danger-label">Batas Kritis</span>
-      </div>
+      <div class="danger-zone" id="danger-zone" aria-hidden="true"><span class="danger-label">Batas Kritis</span></div>
       <div class="arena-banner" id="arena-banner" aria-live="polite"></div>
-
       <div class="words-layer" id="words-layer"></div>
       <div class="baseline-bar" id="baseline-bar"></div>
-      <input
-        id="mobile-input"
-        class="mobile-input-proxy"
-        type="text"
-        autocomplete="off"
-        autocapitalize="none"
-        autocorrect="off"
-        spellcheck="false"
-        inputmode="text"
-        aria-label="Input ketik mobile"
-      >
+      <input id="mobile-input" class="mobile-input-proxy" type="text"
+        autocomplete="off" autocapitalize="none" autocorrect="off"
+        spellcheck="false" inputmode="text" aria-label="Input ketik mobile">
 
       <!-- LAYAR MULAI & DASHBOARD -->
       <section class="overlay-backdrop" id="screen-start">
         <div class="modal-card wide">
           <div class="modal-kicker">Modul Latihan Ketik // Informatika</div>
           <h1 class="modal-title">Syntax Rush</h1>
-
           <div class="dash-tabs" id="dash-tabs">
             <button type="button" class="dash-tab active" data-tab="play">Main</button>
             <button type="button" class="dash-tab" data-tab="dict">Kamus Istilah</button>
@@ -1501,49 +587,22 @@
             <button type="button" class="dash-tab" data-tab="leaderboard">Peringkat</button>
           </div>
 
-          <!-- TAB 1: MAIN -->
+          <!-- TAB MAIN -->
           <div class="tab-pane active" id="tab-play">
             <div class="pb-strip">
-              <div class="pb-cell">
-                <div class="pb-label">Skor Terbaik</div>
-                <div class="pb-val" id="pb-score">0</div>
-              </div>
-              <div class="pb-cell">
-                <div class="pb-label">WPM Terbaik</div>
-                <div class="pb-val" id="pb-wpm">0</div>
-              </div>
-              <div class="pb-cell">
-                <div class="pb-label">Akurasi Terbaik</div>
-                <div class="pb-val" id="pb-acc">0%</div>
-              </div>
-              <div class="pb-cell">
-                <div class="pb-label">Total Sesi</div>
-                <div class="pb-val" id="pb-games">0</div>
-              </div>
+              <div class="pb-cell"><div class="pb-label">Skor Terbaik</div><div class="pb-val" id="pb-score">0</div></div>
+              <div class="pb-cell"><div class="pb-label">WPM Terbaik</div><div class="pb-val" id="pb-wpm">0</div></div>
+              <div class="pb-cell"><div class="pb-label">Akurasi Terbaik</div><div class="pb-val" id="pb-acc">0%</div></div>
+              <div class="pb-cell"><div class="pb-label">Total Sesi</div><div class="pb-val" id="pb-games">0</div></div>
             </div>
-
             <span class="difficulty-label">Mode Permainan</span>
             <div class="mode-grid" id="mode-grid">
-              <button type="button" class="mode-option selected" data-mode="classic">
-                <span class="mode-name">Klasik</span>
-                <span class="mode-sub">3 Nyawa · Level</span>
-              </button>
-              <button type="button" class="mode-option" data-mode="timer">
-                <span class="mode-name">Countdown</span>
-                <span class="mode-sub">Batas Waktu</span>
-              </button>
-              <button type="button" class="mode-option" data-mode="endless">
-                <span class="mode-name">Endless</span>
-                <span class="mode-sub">Tanpa Batas</span>
-              </button>
-              <button type="button" class="mode-option" data-mode="daily">
-                <span class="mode-name">Daily</span>
-                <span class="mode-sub">Tantangan Harian</span>
-              </button>
+              <button type="button" class="mode-option selected" data-mode="classic"><span class="mode-name">Klasik</span><span class="mode-sub">3 Nyawa · Level</span></button>
+              <button type="button" class="mode-option" data-mode="timer"><span class="mode-name">Countdown</span><span class="mode-sub">Batas Waktu</span></button>
+              <button type="button" class="mode-option" data-mode="endless"><span class="mode-name">Endless</span><span class="mode-sub">Tanpa Batas</span></button>
+              <button type="button" class="mode-option" data-mode="daily"><span class="mode-name">Daily</span><span class="mode-sub">Tantangan Harian</span></button>
             </div>
-
-            <!-- Opsi Durasi Timer (hanya muncul saat mode Countdown) -->
-            <div id="timer-config-row" style="display:none; margin-bottom:14px;">
+            <div id="timer-config-row" style="display:none;margin-bottom:14px;">
               <span class="difficulty-label">Durasi Countdown</span>
               <div class="timer-pills" id="timer-pills">
                 <button type="button" class="pill-btn" data-sec="30">30 Detik</button>
@@ -1551,21 +610,18 @@
                 <button type="button" class="pill-btn" data-sec="120">120 Detik</button>
               </div>
             </div>
-
-            <!-- Info Daily Challenge (hanya muncul saat mode Daily) -->
             <div class="daily-box" id="daily-box" style="display:none;">
               <div class="daily-box-header">
                 <span id="daily-date-label">Tantangan Harian</span>
                 <span id="daily-status-badge">Belum Selesai</span>
               </div>
-              <div id="daily-target-desc">Memuat target harian...</div>
+              <div id="daily-target-desc">Memuat...</div>
             </div>
-
             <div class="setup-row" id="category-difficulty-wrap">
               <div>
                 <span class="difficulty-label">Kategori Materi</span>
                 <select class="field-select" id="select-category">
-                  <option value="all">Semua Kategori (60 Istilah)</option>
+                  <option value="all">Semua Kategori (90 Istilah)</option>
                   <option value="Dasar Pemrograman">Dasar Pemrograman</option>
                   <option value="Jaringan Komputer">Jaringan Komputer</option>
                   <option value="Basis Data">Basis Data</option>
@@ -1575,30 +631,18 @@
                 </select>
               </div>
             </div>
-
             <span class="difficulty-label" id="diff-label-heading">Tingkat Kesulitan</span>
             <div class="difficulty-grid" id="difficulty-grid">
-              <button type="button" class="diff-option" data-diff="easy">
-                <span class="diff-name">Mudah</span>
-                <span class="diff-meta">Lambat · 3.2s</span>
-              </button>
-              <button type="button" class="diff-option selected" data-diff="medium">
-                <span class="diff-name">Sedang</span>
-                <span class="diff-meta">Standar · 2.4s</span>
-              </button>
-              <button type="button" class="diff-option" data-diff="hard">
-                <span class="diff-name">Sulit</span>
-                <span class="diff-meta">Cepat · 1.7s</span>
-              </button>
+              <button type="button" class="diff-option" data-diff="easy"><span class="diff-name">Mudah</span><span class="diff-meta">Lambat · 3.2s</span></button>
+              <button type="button" class="diff-option selected" data-diff="medium"><span class="diff-name">Sedang</span><span class="diff-meta">Standar · 2.4s</span></button>
+              <button type="button" class="diff-option" data-diff="hard"><span class="diff-name">Sulit</span><span class="diff-meta">Cepat · 1.7s</span></button>
             </div>
-
             <div class="btn-row">
               <button type="button" class="btn-primary" id="btn-start">Mulai Main</button>
-              <button type="button" class="btn-secondary" id="btn-reset-records" title="Reset semua rekor pribadi">Reset Rekor</button>
+              <button type="button" class="btn-secondary" id="btn-reset-records">Reset Rekor</button>
             </div>
           </div>
-
-          <!-- TAB 2: KAMUS ISTILAH -->
+          <!-- TAB KAMUS -->
           <div class="tab-pane" id="tab-dict">
             <div class="dict-controls">
               <input type="text" class="field-input" id="dict-search" placeholder="Cari istilah atau pengertian...">
@@ -1615,51 +659,33 @@
             <div class="scroll-panel" id="dict-list"></div>
           </div>
 
-          <!-- TAB 3: PENCAPAIAN -->
+          <!-- TAB PENCAPAIAN -->
           <div class="tab-pane" id="tab-ach">
             <div class="ach-grid" id="ach-grid"></div>
           </div>
 
-          <!-- TAB 4: RIWAYAT PERMAINAN -->
+          <!-- TAB RIWAYAT -->
           <div class="tab-pane" id="tab-history">
             <div class="scroll-panel">
               <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Tanggal</th>
-                    <th>Mode</th>
-                    <th>Skor</th>
-                    <th>WPM</th>
-                    <th>Akurasi</th>
-                    <th>Lv</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Tanggal</th><th>Mode</th><th>Kategori</th><th>Skor</th><th>WPM</th><th>Akurasi</th><th>Lv</th></tr></thead>
                 <tbody id="history-tbody"></tbody>
               </table>
             </div>
             <div class="panel-footer-actions">
-              <span class="lb-notice" id="history-count-label">0 sesi tersimpan secara lokal.</span>
+              <span class="lb-notice" id="history-count-label">0 sesi tersimpan.</span>
               <button type="button" class="btn-danger-outline" id="btn-clear-history">Hapus Riwayat</button>
             </div>
           </div>
 
-          <!-- TAB 5: LEADERBOARD -->
+          <!-- TAB LEADERBOARD -->
           <div class="tab-pane" id="tab-leaderboard">
             <div class="lb-notice" id="lb-status-notice">
-              Mode Lokal (Offline): Peringkat disimpan di perangkat ini. Integrasi Supabase siap diaktifkan melalui konfigurasi <code>SUPABASE_CONFIG</code>.
+              Mode Lokal: Peringkat tersimpan di perangkat ini. Aktifkan Supabase via <code>SUPABASE_CONFIG</code> untuk leaderboard online.
             </div>
             <div class="scroll-panel">
               <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Nama</th>
-                    <th>Mode</th>
-                    <th>Skor</th>
-                    <th>WPM</th>
-                    <th>Akurasi</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>#</th><th>Nama</th><th>Mode</th><th>Skor</th><th>WPM</th><th>Akurasi</th></tr></thead>
                 <tbody id="lb-tbody"></tbody>
               </table>
             </div>
@@ -1672,9 +698,7 @@
         <div class="modal-card">
           <div class="modal-kicker">Status Sistem</div>
           <h2 class="modal-title">Permainan Dijeda</h2>
-          <p class="modal-desc">
-            Tekan tombol Lanjutkan atau tombol <strong>Esc</strong> pada keyboard untuk kembali bermain.
-          </p>
+          <p class="modal-desc">Tekan <strong>Lanjutkan</strong> atau <strong>Esc</strong> untuk kembali bermain.</p>
           <div class="btn-row">
             <button type="button" class="btn-primary" id="btn-resume">Lanjutkan</button>
             <button type="button" class="btn-secondary" id="btn-quit-to-menu">Ke Menu Awal</button>
@@ -1687,54 +711,25 @@
         <div class="modal-card wide">
           <div class="modal-kicker" id="go-kicker">Sesi Selesai</div>
           <h2 class="modal-title" id="go-title">Laporan Akhir</h2>
-
           <div class="daily-box" id="go-daily-result" style="display:none;"></div>
-
           <div class="stats-grid-detail">
-            <div class="stat-cell">
-              <div class="stat-cell-label">Skor Akhir</div>
-              <div class="stat-cell-val" id="go-score">0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">WPM</div>
-              <div class="stat-cell-val" id="go-wpm">0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">CPM</div>
-              <div class="stat-cell-val" id="go-cpm">0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Akurasi</div>
-              <div class="stat-cell-val" id="go-accuracy">0%</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Level</div>
-              <div class="stat-cell-val" id="go-level">1</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Max Combo</div>
-              <div class="stat-cell-val" id="go-max-combo">0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Kata / Karakter</div>
-              <div class="stat-cell-val" id="go-words-chars">0 / 0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Salah / Lolos</div>
-              <div class="stat-cell-val" id="go-err-missed">0 / 0</div>
-            </div>
+            <div class="stat-cell"><div class="stat-cell-label">Skor Akhir</div><div class="stat-cell-val" id="go-score">0</div></div>
+            <div class="stat-cell"><div class="stat-cell-label">WPM</div><div class="stat-cell-val" id="go-wpm">0</div></div>
+            <div class="stat-cell"><div class="stat-cell-label">CPM</div><div class="stat-cell-val" id="go-cpm">0</div></div>
+            <div class="stat-cell"><div class="stat-cell-label">Akurasi</div><div class="stat-cell-val" id="go-accuracy">0%</div></div>
+            <div class="stat-cell"><div class="stat-cell-label">Level</div><div class="stat-cell-val" id="go-level">1</div></div>
+            <div class="stat-cell"><div class="stat-cell-label">Max Combo</div><div class="stat-cell-val" id="go-max-combo">0</div></div>
+            <div class="stat-cell"><div class="stat-cell-label">Kata / Karakter</div><div class="stat-cell-val" id="go-words-chars">0 / 0</div></div>
+            <div class="stat-cell"><div class="stat-cell-label">Salah / Lolos</div><div class="stat-cell-val" id="go-err-missed">0 / 0</div></div>
           </div>
-
           <div class="lb-form" id="go-lb-form">
             <input type="text" class="field-input" id="go-player-name" maxlength="20" placeholder="Nama untuk Papan Peringkat...">
             <button type="button" class="btn-secondary" id="btn-save-lb">Simpan Skor</button>
           </div>
-
           <div class="missed-section">
             <div class="missed-header">Catatan Istilah yang Lolos (Bahan Belajar)</div>
             <div class="missed-list" id="go-missed-list"></div>
           </div>
-
           <div class="btn-row">
             <button type="button" class="btn-primary" id="btn-restart">Main Lagi</button>
             <button type="button" class="btn-secondary" id="btn-menu">Ke Dashboard</button>
@@ -1743,20 +738,14 @@
       </section>
     </main>
 
-    <!-- PANEL DEFINISI EDUKATIF -->
     <footer class="hint-panel">
       <div class="hint-left">
         <span class="hint-badge" id="hint-badge">DEFINISI</span>
-        <span class="hint-text muted" id="hint-text">
-          Mulai mengetik langsung pada keyboard — kata terdekat dengan garis bawah akan terkunci otomatis.
-        </span>
+        <span class="hint-text muted" id="hint-text">Mulai mengetik langsung — kata terdekat garis bawah terkunci otomatis.</span>
       </div>
       <span class="hint-shortcut">[Esc] Jeda / Lanjut</span>
       <button type="button" class="mobile-kbd-btn" id="btn-mobile-kbd" title="Buka Keyboard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path></svg>
         <span>Ketik</span>
       </button>
     </footer>
@@ -1765,1459 +754,115 @@
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
   <script>
-    "use strict";
-
-    /* =========================================================================
-       1. BANK SOAL & KAMUS ISTILAH INFORMATIKA (60 ISTILAH / 6 KATEGORI)
-       Format setiap objek: { text, category, hint, example }
-       ========================================================================= */
-    const CATEGORIES = [
-      "Dasar Pemrograman",
-      "Jaringan Komputer",
-      "Basis Data",
-      "Sistem Operasi",
-      "Struktur Data",
-      "Teknologi Informasi"
-    ];
-
-    const WORDS = [
-      // --- 1. Dasar Pemrograman (10) ---
-      { text: "algoritma", category: "Dasar Pemrograman", hint: "Urutan langkah logis dan sistematis untuk menyelesaikan suatu masalah.", example: "Langkah mengurutkan nilai ujian dari terkecil ke terbesar." },
-      { text: "variabel", category: "Dasar Pemrograman", hint: "Wadah bernama di memori untuk menyimpan nilai data yang dapat berubah.", example: "let skor = 100;" },
-      { text: "fungsi", category: "Dasar Pemrograman", hint: "Blok kode terstruktur yang menjalankan tugas tertentu dan dapat dipanggil ulang.", example: "function hitungLuas(p, l) { return p * l; }" },
-      { text: "rekursi", category: "Dasar Pemrograman", hint: "Teknik pemrograman saat fungsi memanggil dirinya sendiri hingga kondisi dasar.", example: "Menghitung faktorial: n * faktorial(n - 1)." },
-      { text: "boolean", category: "Dasar Pemrograman", hint: "Tipe data logika yang hanya memiliki dua nilai: benar (true) atau salah (false).", example: "const isLogin = true;" },
-      { text: "iterasi", category: "Dasar Pemrograman", hint: "Proses pengulangan serangkaian instruksi hingga kondisi berhenti terpenuhi.", example: "Perulangan for (let i = 0; i < 5; i++)." },
-      { text: "kondisional", category: "Dasar Pemrograman", hint: "Percabangan alur program berdasarkan evaluasi pernyataan benar atau salah.", example: "if (nilai >= 75) { lulus(); }" },
-      { text: "sintaks", category: "Dasar Pemrograman", hint: "Aturan tata bahasa penulisan kode yang wajib dipatuhi agar dapat dijalankan.", example: "Kurung kurawal dan titik koma pada JavaScript/C." },
-      { text: "debugging", category: "Dasar Pemrograman", hint: "Proses mencari, menganalisis, dan memperbaiki kesalahan atau bug pada kode.", example: "Memasang breakpoint di DevTools untuk melacak error." },
-      { text: "polimorfisme", category: "Dasar Pemrograman", hint: "Kemampuan objek berbeda merespons pemanggilan metode yang sama secara unik.", example: "Metode suara() menghasilkan hasil berbeda pada Kucing dan Anjing." },
-
-      // --- 2. Jaringan Komputer (10) ---
-      { text: "server", category: "Jaringan Komputer", hint: "Komputer atau sistem yang menyediakan layanan dan sumber daya bagi klien.", example: "Web server Nginx melayani permintaan halaman HTML." },
-      { text: "protokol", category: "Jaringan Komputer", hint: "Aturan standar yang mengatur format dan cara pertukaran data antarperangkat.", example: "HTTPS untuk komunikasi web terenkripsi." },
-      { text: "latensi", category: "Jaringan Komputer", hint: "Waktu tunda antara pengiriman permintaan data hingga respons mulai diterima.", example: "Ping 15 ms menuju server game lokal." },
-      { text: "bandwidth", category: "Jaringan Komputer", hint: "Kapasitas maksimum aliran data yang dapat dikirimkan melalui koneksi per detik.", example: "Koneksi internet dengan kecepatan unduh 100 Mbps." },
-      { text: "firewall", category: "Jaringan Komputer", hint: "Sistem keamanan yang menyaring lalu lintas jaringan masuk dan keluar berdasarkan aturan.", example: "Membuka port TCP 8000 pada Windows Firewall." },
-      { text: "router", category: "Jaringan Komputer", hint: "Perangkat jaringan yang meneruskan paket data antarjaringan berbeda menuju tujuan.", example: "Router Wi-Fi rumah menghubungkan HP ke internet." },
-      { text: "domain", category: "Jaringan Komputer", hint: "Nama alamat yang mudah diingat manusia untuk mengidentifikasi alamat IP server.", example: "github.com memetakan ke alamat IP server GitHub." },
-      { text: "subnet", category: "Jaringan Komputer", hint: "Pembagian jaringan IP besar menjadi segmen jaringan yang lebih kecil dan efisien.", example: "Subnet mask 255.255.255.0 pada jaringan LAN." },
-      { text: "paket", category: "Jaringan Komputer", hint: "Unit data berukuran kecil yang dikirimkan melalui jaringan komputer secara terpisah.", example: "File video dipecah menjadi ribuan paket TCP/IP." },
-      { text: "gateway", category: "Jaringan Komputer", hint: "Titik gerbang jaringan yang menghubungkan jaringan lokal dengan jaringan luar.", example: "Default gateway 192.168.1.1 pada pengaturan Wi-Fi." },
-
-      // --- 3. Basis Data (10) ---
-      { text: "database", category: "Basis Data", hint: "Kumpulan data terorganisir yang disimpan dan diakses secara elektronik.", example: "PostgreSQL menyimpan data pengguna dan transaksi." },
-      { text: "kueri", category: "Basis Data", hint: "Permintaan terstruktur untuk mengambil atau memanipulasi data dari basis data.", example: "SELECT nama, skor FROM leaderboard ORDER BY skor DESC;" },
-      { text: "indeks", category: "Basis Data", hint: "Struktur penunjuk posisi untuk mempercepat pencarian data di dalam tabel.", example: "CREATE INDEX idx_email ON users(email);" },
-      { text: "relasi", category: "Basis Data", hint: "Hubungan logis antartabel dalam basis data menggunakan kunci penghubung.", example: "Satu pelanggan memiliki banyak pesanan (one-to-many)." },
-      { text: "skema", category: "Basis Data", hint: "Cetak biru struktur tabel, kolom, tipe data, dan relasi dalam basis data.", example: "Definisi kolom id, nama, dan tanggal_buat." },
-      { text: "normalisasi", category: "Basis Data", hint: "Proses penataan tabel basis data untuk mengurangi duplikasi dan anomali data.", example: "Memisahkan tabel alamat dari tabel pelanggan." },
-      { text: "transaksi", category: "Basis Data", hint: "Sekumpulan operasi basis data yang harus berhasil seluruhnya atau dibatalkan bersama.", example: "Transfer saldo: debit pengirim dan kredit penerima." },
-      { text: "atribut", category: "Basis Data", hint: "Kolom atau karakteristik yang mendeskripsikan entitas di dalam tabel.", example: "Atribut 'nim' dan 'jurusan' pada tabel mahasiswa." },
-      { text: "entitas", category: "Basis Data", hint: "Objek atau konsep nyata yang datanya disimpan sebagai tabel dalam basis data.", example: "Entitas Produk, Pelanggan, dan Faktur." },
-      { text: "agregasi", category: "Basis Data", hint: "Operasi pengelompokan dan perhitungan ringkasan atas banyak baris data.", example: "COUNT(*), SUM(total), atau AVG(nilai)." },
-
-      // --- 4. Sistem Operasi (10) ---
-      { text: "kernel", category: "Sistem Operasi", hint: "Inti sistem operasi yang mengelola CPU, memori, dan perangkat keras langsung.", example: "Linux Kernel mengatur penjadwalan proses sistem." },
-      { text: "deadlock", category: "Sistem Operasi", hint: "Kondisi dua atau lebih proses saling menunggu sumber daya sehingga macet total.", example: "Proses A menunggu printer sambil mengunci disk yang dibutuhkan B." },
-      { text: "thread", category: "Sistem Operasi", hint: "Unit eksekusi terkecil di dalam proses yang dapat berjalan secara konkuren.", example: "Thread UI terpisah dari thread pengunduhan file." },
-      { text: "proses", category: "Sistem Operasi", hint: "Program yang sedang dieksekusi oleh sistem operasi beserta ruang memorinya.", example: "Browser Chrome berjalan sebagai beberapa proses terpisah." },
-      { text: "memori", category: "Sistem Operasi", hint: "Ruang penyimpanan sementara berkecepatan tinggi untuk data program yang berjalan.", example: "RAM 16 GB menampung aplikasi aktif dan sistem operasi." },
-      { text: "partisi", category: "Sistem Operasi", hint: "Pembagian logis ruang penyimpanan fisik menjadi beberapa bagian terpisah.", example: "Drive C: untuk sistem dan Drive D: untuk data." },
-      { text: "terminal", category: "Sistem Operasi", hint: "Antarmuka berbasis teks untuk menjalankan perintah langsung ke sistem operasi.", example: "PowerShell di Windows atau Bash di Linux." },
-      { text: "kompilator", category: "Sistem Operasi", hint: "Program yang menerjemahkan kode sumber bahasa tingkat tinggi menjadi kode mesin.", example: "GCC mengompilasi kode C menjadi file executable." },
-      { text: "direktori", category: "Sistem Operasi", hint: "Wadah dalam sistem berkas yang mengelompokkan file dan subdirektori lain.", example: "C:\\coba_deh\\GAME_Komas adalah sebuah direktori." },
-      { text: "perangkat", category: "Sistem Operasi", hint: "Komponen fisik atau virtual yang dikendalikan sistem operasi melalui driver.", example: "Keyboard, monitor, kartu jaringan, dan SSD." },
-
-      // --- 5. Struktur Data (10) ---
-      { text: "array", category: "Struktur Data", hint: "Struktur data yang menyimpan kumpulan elemen bertipe sama secara berurutan.", example: "const angka = [10, 20, 30, 40];" },
-      { text: "tumpukan", category: "Struktur Data", hint: "Struktur data LIFO di mana elemen terakhir masuk adalah yang pertama keluar.", example: "Riwayat Undo (Ctrl+Z) pada editor teks." },
-      { text: "antrean", category: "Struktur Data", hint: "Struktur data FIFO di mana elemen pertama masuk diproses lebih dahulu.", example: "Antrean pencetakan dokumen pada printer." },
-      { text: "pohon", category: "Struktur Data", hint: "Struktur data hierarkis berbentuk simpul akar dan cabang anak tanpa siklus.", example: "Struktur DOM HTML dan sistem folder." },
-      { text: "graf", category: "Struktur Data", hint: "Kumpulan simpul (node) yang saling terhubung oleh sisi (edge) berarah atau tak berarah.", example: "Peta rute jalan raya pada aplikasi navigasi." },
-      { text: "hash", category: "Struktur Data", hint: "Nilai ringkas hasil pemetaan kunci data untuk pencarian super cepat O(1).", example: "HashMap menyimpan pasangan kunci-nilai." },
-      { text: "simpul", category: "Struktur Data", hint: "Elemen dasar penyusun linked list, pohon, atau graf yang menyimpan nilai.", example: "Node pada linked list menyimpan data dan pointer next." },
-      { text: "pointer", category: "Struktur Data", hint: "Variabel yang menyimpan alamat memori dari variabel atau simpul lain.", example: "int *ptr = &angka; dalam bahasa C." },
-      { text: "matriks", category: "Struktur Data", hint: "Array dua dimensi berbentuk baris dan kolom untuk merepresentasikan tabel atau grid.", example: "Papan catur 8x8 atau piksel gambar." },
-      { text: "heap", category: "Struktur Data", hint: "Struktur pohon biner khusus yang menjaga nilai maksimum atau minimum di akar.", example: "Priority queue untuk menjadwalkan tugas penting." },
-
-      // --- 6. Teknologi Informasi (10) ---
-      { text: "enkripsi", category: "Teknologi Informasi", hint: "Proses mengacak data menjadi sandi agar tidak dapat dibaca pihak tanpa kunci.", example: "Enkripsi AES-256 melindungi pesan pribadi." },
-      { text: "komputasi", category: "Teknologi Informasi", hint: "Pemrosesan data dan perhitungan matematis menggunakan sistem komputer.", example: "Komputasi awan (cloud computing) untuk layanan skala besar." },
-      { text: "repositori", category: "Teknologi Informasi", hint: "Lokasi penyimpanan terpusat untuk kode sumber beserta riwayat perubahannya.", example: "Repository GitHub Aal27032005/GameKommas." },
-      { text: "kerangka", category: "Teknologi Informasi", hint: "Struktur dasar kode siap pakai yang mempercepat pembangunan aplikasi.", example: "React, Laravel, atau Express sebagai framework." },
-      { text: "asinkron", category: "Teknologi Informasi", hint: "Pola eksekusi tugas di latar belakang tanpa memblokir proses utama.", example: "Mengambil data API dengan fetch() secara async/await." },
-      { text: "cache", category: "Teknologi Informasi", hint: "Penyimpanan sementara berkecepatan tinggi untuk mempercepat akses data berulang.", example: "Browser menyimpan file CSS di cache lokal." },
-      { text: "biner", category: "Teknologi Informasi", hint: "Sistem bilangan berbasis dua yang hanya menggunakan angka 0 dan 1.", example: "Angka desimal 5 ditulis sebagai 101 dalam biner." },
-      { text: "heksadesimal", category: "Teknologi Informasi", hint: "Sistem bilangan berbasis 16 yang memakai digit 0-9 dan huruf A-F.", example: "Kode warna CSS #1D4ED8." },
-      { text: "antarmuka", category: "Teknologi Informasi", hint: "Titik interaksi atau kontrak komunikasi antara dua sistem maupun pengguna.", example: "UI (User Interface) dan API (Application Programming Interface)." },
-      { text: "autentikasi", category: "Teknologi Informasi", hint: "Proses verifikasi identitas pengguna sebelum memberikan akses ke sistem.", example: "Login menggunakan kata sandi dan kode OTP." }
-    ];
-
-    /* =========================================================================
-       2. KONFIGURASI KESULITAN, PENCAPAIAN & INTEGRASI SUPABASE OPSIONAL
-       ========================================================================= */
-    const DIFFICULTIES = {
-      easy:   { label: "Mudah",  baseSpeed: 42, speedStep: 6,  baseSpawn: 3.2, minSpawn: 1.35, maxWords: 5 },
-      medium: { label: "Sedang", baseSpeed: 58, speedStep: 8,  baseSpawn: 2.4, minSpawn: 1.05, maxWords: 6 },
-      hard:   { label: "Sulit",  baseSpeed: 76, speedStep: 10, baseSpawn: 1.7, minSpawn: 0.80, maxWords: 7 }
-    };
-
-    const ACHIEVEMENTS = [
-      { id: "first_blood",      name: "First Blood",      desc: "Menyelesaikan permainan pertama hingga akhir." },
-      { id: "speed_demon",      name: "Speed Demon",      desc: "Mencapai kecepatan mengetik minimal 50 WPM." },
-      { id: "perfect_typist",   name: "Perfect Typist",   desc: "Menyelesaikan sesi dengan akurasi 100% (min. 10 kata)." },
-      { id: "combo_master",     name: "Combo Master",     desc: "Mencapai combo minimal 15 kata beruntun tanpa salah." },
-      { id: "survivor",         name: "Survivor",         desc: "Bertahan hingga mencapai Level 5 atau lebih." },
-      { id: "daily_champion",   name: "Daily Champion",   desc: "Berhasil menuntaskan target Daily Challenge." },
-      { id: "knowledge_seeker", name: "Knowledge Seeker", desc: "Bermain menggunakan seluruh 6 kategori materi." },
-      { id: "endless_runner",   name: "Endless Runner",   desc: "Mencapai skor minimal 2.500 di Endless Mode." }
-    ];
-
-    // Opsional: Isi URL & Anon Key Supabase untuk mengaktifkan Leaderboard Online.
-    // Jangan taruh Service Role Key di frontend! Gunakan hanya Anon Public Key + RLS.
-    const SUPABASE_CONFIG = {
-      url: "",
-      anonKey: "",
-      table: "leaderboard"
-    };
-
-    /* =========================================================================
-       3. AUDIO SYNTHESIZER (WEB AUDIO API TANPA ASET EKSTERNAL)
-       ========================================================================= */
-    const SoundFX = (() => {
-      let ctx = null;
-      let muted = false;
-
-      function ensureContext() {
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) ctx = new AudioCtx();
-        }
-        if (ctx && ctx.state === "suspended") {
-          ctx.resume();
-        }
-      }
-
-      function playTone(freq, duration, type = "sine", volume = 0.08, endFreq = null) {
-        if (muted) return;
-        ensureContext();
-        if (!ctx) return;
-
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        if (endFreq !== null) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
-        }
-
-        gain.gain.setValueAtTime(volume, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now);
-        osc.stop(now + duration);
-      }
-
-      return {
-        isMuted: () => muted,
-        toggleMute: () => {
-          muted = !muted;
-          return muted;
-        },
-        keyCorrect: () => playTone(620, 0.045, "triangle", 0.05, 720),
-        keyWrong:   () => playTone(160, 0.09, "sawtooth", 0.06, 110),
-        wordDone:   () => {
-          playTone(523.25, 0.08, "sine", 0.08);
-          setTimeout(() => playTone(783.99, 0.12, "sine", 0.08), 55);
-        },
-        lifeLost:   () => playTone(260, 0.22, "sawtooth", 0.08, 120),
-        gameOver:   () => {
-          playTone(240, 0.18, "triangle", 0.09, 180);
-          setTimeout(() => playTone(165, 0.35, "triangle", 0.09, 95), 160);
-        }
-      };
-    })();
-
-    /* =========================================================================
-       4. REFERENSI DOM & STATE PERMAINAN
-       ========================================================================= */
-    const dom = {
-      arena: document.getElementById("arena"),
-      dangerZone: document.getElementById("danger-zone"),
-      arenaBanner: document.getElementById("arena-banner"),
-      wordsLayer: document.getElementById("words-layer"),
-      baselineBar: document.getElementById("baseline-bar"),
-      mobileInput: document.getElementById("mobile-input"),
-      btnMobileKbd: document.getElementById("btn-mobile-kbd"),
-      toastStack: document.getElementById("toast-stack"),
-      hudScore: document.getElementById("hud-score"),
-      hudWpm: document.getElementById("hud-wpm"),
-      hudCpm: document.getElementById("hud-cpm"),
-      metricTimer: document.getElementById("metric-timer"),
-      hudTimer: document.getElementById("hud-timer"),
-      hudLevel: document.getElementById("hud-level"),
-      hudCombo: document.getElementById("hud-combo"),
-      hudAccuracy: document.getElementById("hud-accuracy"),
-      hudLives: document.getElementById("hud-lives"),
-      hintBadge: document.getElementById("hint-badge"),
-      hintText: document.getElementById("hint-text"),
-      btnTheme: document.getElementById("btn-theme"),
-      iconSun: document.getElementById("icon-sun"),
-      iconMoon: document.getElementById("icon-moon"),
-      btnMotion: document.getElementById("btn-motion"),
-      motionLabel: document.getElementById("motion-label"),
-      btnMute: document.getElementById("btn-mute"),
-      iconSoundOn: document.getElementById("icon-sound-on"),
-      iconSoundOff: document.getElementById("icon-sound-off"),
-      muteLabel: document.getElementById("mute-label"),
-      btnPause: document.getElementById("btn-pause"),
-      iconPause: document.getElementById("icon-pause"),
-      iconPlay: document.getElementById("icon-play"),
-      pauseLabel: document.getElementById("pause-label"),
-      screenStart: document.getElementById("screen-start"),
-      screenPause: document.getElementById("screen-pause"),
-      screenGameOver: document.getElementById("screen-gameover"),
-      dashTabs: document.getElementById("dash-tabs"),
-      modeGrid: document.getElementById("mode-grid"),
-      timerConfigRow: document.getElementById("timer-config-row"),
-      timerPills: document.getElementById("timer-pills"),
-      dailyBox: document.getElementById("daily-box"),
-      dailyDateLabel: document.getElementById("daily-date-label"),
-      dailyStatusBadge: document.getElementById("daily-status-badge"),
-      dailyTargetDesc: document.getElementById("daily-target-desc"),
-      selectCategory: document.getElementById("select-category"),
-      diffGrid: document.getElementById("difficulty-grid"),
-      pbScore: document.getElementById("pb-score"),
-      pbWpm: document.getElementById("pb-wpm"),
-      pbAcc: document.getElementById("pb-acc"),
-      pbGames: document.getElementById("pb-games"),
-      btnResetRecords: document.getElementById("btn-reset-records"),
-      dictSearch: document.getElementById("dict-search"),
-      dictFilter: document.getElementById("dict-filter"),
-      dictList: document.getElementById("dict-list"),
-      achGrid: document.getElementById("ach-grid"),
-      historyTbody: document.getElementById("history-tbody"),
-      historyCountLabel: document.getElementById("history-count-label"),
-      btnClearHistory: document.getElementById("btn-clear-history"),
-      lbStatusNotice: document.getElementById("lb-status-notice"),
-      lbTbody: document.getElementById("lb-tbody"),
-      btnStart: document.getElementById("btn-start"),
-      btnResume: document.getElementById("btn-resume"),
-      btnQuitToMenu: document.getElementById("btn-quit-to-menu"),
-      btnRestart: document.getElementById("btn-restart"),
-      btnMenu: document.getElementById("btn-menu"),
-      goKicker: document.getElementById("go-kicker"),
-      goTitle: document.getElementById("go-title"),
-      goDailyResult: document.getElementById("go-daily-result"),
-      goScore: document.getElementById("go-score"),
-      goWpm: document.getElementById("go-wpm"),
-      goCpm: document.getElementById("go-cpm"),
-      goAccuracy: document.getElementById("go-accuracy"),
-      goLevel: document.getElementById("go-level"),
-      goMaxCombo: document.getElementById("go-max-combo"),
-      goWordsChars: document.getElementById("go-words-chars"),
-      goErrMissed: document.getElementById("go-err-missed"),
-      goLbForm: document.getElementById("go-lb-form"),
-      goPlayerName: document.getElementById("go-player-name"),
-      btnSaveLb: document.getElementById("btn-save-lb"),
-      goMissedList: document.getElementById("go-missed-list")
-    };
-
-    const state = {
-      status: "start", // "start" | "playing" | "paused" | "gameover"
-      mode: "classic", // "classic" | "timer" | "endless" | "daily"
-      category: "all",
-      difficulty: "medium",
-      timerDuration: 60,
-      timeLeft: 60,
-      elapsedPlayTime: 0,
-      score: 0,
-      level: 1,
-      lives: 3,
-      combo: 0,
-      maxCombo: 0,
-      wordsCleared: 0,
-      correctKeys: 0,
-      totalKeys: 0,
-      activeWords: [], // { id, text, category, hint, x, y, width, height, typedCount, el }
-      lockedWordId: null,
-      missedWords: [],
-      recentWords: [],
-      spawnTimer: 0,
-      nextWordId: 1,
-      rafId: null,
-      lastTimestamp: 0,
-      bannerTimer: null,
-      lastSessionSummary: null
-    };
-
-    /* =========================================================================
-       4B. PENYIMPANAN LOCALSTORAGE, DAILY CHALLENGE & SUPABASE OPSIONAL
-       ========================================================================= */
-    const STORAGE_KEYS = {
-      records: "syntax_rush_records_v1",
-      history: "syntax_rush_history_v1",
-      achievements: "syntax_rush_achievements_v1",
-      daily: "syntax_rush_daily_v1",
-      leaderboard: "syntax_rush_leaderboard_v1",
-      prefs: "syntax_rush_prefs_v1"
-    };
-
-    const DEFAULT_RECORDS = {
-      bestScore: 0,
-      bestWpm: 0,
-      bestCpm: 0,
-      bestAccuracy: 0,
-      bestLevel: 0,
-      bestCombo: 0,
-      totalGames: 0,
-      endlessBestScore: 0,
-      endlessBestLevel: 0
-    };
-
-    const DEFAULT_PREFS = {
-      theme: "light",
-      reduceMotion: false,
-      usedCategories: [],
-      playerName: ""
-    };
-
-    function readStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return Array.isArray(fallback) ? [...fallback] : { ...fallback };
-        const parsed = JSON.parse(raw);
-        return Array.isArray(fallback) ? parsed : { ...fallback, ...parsed };
-      } catch {
-        return Array.isArray(fallback) ? [...fallback] : { ...fallback };
-      }
-    }
-
-    function writeStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        // Abaikan jika storage penuh / private browsing
-      }
-    }
-
-    function getLocalDateKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function getDailyChallenge() {
-      const dateKey = getLocalDateKey();
-      // Hash deterministik dari YYYY-MM-DD agar konsisten di semua perangkat pada tanggal yang sama
-      let hash = 2166136261;
-      for (let i = 0; i < dateKey.length; i++) {
-        hash ^= dateKey.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      const seed = Math.abs(hash);
-      const diffs = ["easy", "medium", "hard"];
-      const diff = diffs[seed % diffs.length];
-      const cat = seed % 4 === 0 ? "all" : CATEGORIES[seed % CATEGORIES.length];
-      const targetScore = 700 + (seed % 6) * 200;
-      const targetWpm = 22 + (seed % 5) * 4;
-      const targetAcc = 80 + (seed % 3) * 5;
-
-      const dailyLog = readStorage(STORAGE_KEYS.daily, {});
-      const completed = Boolean(dailyLog[dateKey] && dailyLog[dateKey].completed);
-
-      return {
-        dateKey,
-        difficulty: diff,
-        category: cat,
-        targetScore,
-        targetWpm,
-        targetAcc,
-        completed,
-        record: dailyLog[dateKey] || null
-      };
-    }
-
-    function showToast(title, message) {
-      if (!dom.toastStack) return;
-      const item = document.createElement("div");
-      item.className = "toast-item";
-      item.innerHTML = `<div class="toast-title">${title}</div><div>${message}</div>`;
-      dom.toastStack.appendChild(item);
-      setTimeout(() => {
-        if (item.parentNode) item.parentNode.removeChild(item);
-      }, 3600);
-    }
-
-    function showArenaBanner(text, variant = "") {
-      if (!dom.arenaBanner) return;
-      const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-      if (prefs.reduceMotion) return;
-
-      dom.arenaBanner.className = `arena-banner ${variant} visible`.trim();
-      dom.arenaBanner.textContent = text;
-      clearTimeout(state.bannerTimer);
-      state.bannerTimer = setTimeout(() => {
-        dom.arenaBanner.classList.remove("visible");
-      }, 1100);
-    }
-
-    function spawnScoreFloat(x, y, points) {
-      const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-      if (prefs.reduceMotion) return;
-      const el = document.createElement("div");
-      el.className = "score-float";
-      el.textContent = `+${points}`;
-      el.style.left = `${Math.max(12, x)}px`;
-      el.style.top = `${Math.max(12, y)}px`;
-      dom.wordsLayer.appendChild(el);
-      setTimeout(() => {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      }, 560);
-    }
-
-    /* =========================================================================
-       5. HELPER & RENDER UI
-       ========================================================================= */
-    function getMultiplier(combo) {
-      return 1 + Math.floor(combo / 5);
-    }
-
-    function getEffectiveDifficulty() {
-      if (state.mode === "daily") return getDailyChallenge().difficulty;
-      return state.difficulty;
-    }
-
-    function getEffectiveCategory() {
-      if (state.mode === "daily") return getDailyChallenge().category;
-      return state.category;
-    }
-
-    function getCurrentSpeed() {
-      const cfg = DIFFICULTIES[getEffectiveDifficulty()];
-      const levelBonus = state.mode === "endless"
-        ? (state.level - 1) * (cfg.speedStep + 1.5)
-        : (state.level - 1) * cfg.speedStep;
-      const rawSpeed = cfg.baseSpeed + levelBonus;
-      const arenaHeight = dom.wordsLayer ? dom.wordsLayer.clientHeight : 520;
-
-      // Pada mobile / layar pendek (terpotong keyboard), skalakan kecepatan agar waktu reaksi tetap seimbang
-      if (isMobileContext()) {
-        const heightScale = Math.max(0.35, Math.min(0.75, arenaHeight / 520));
-        return rawSpeed * heightScale;
-      }
-
-      // Jika jendela desktop sangat pendek, tetap jaga proporsinya
-      const desktopScale = Math.max(0.65, Math.min(1, arenaHeight / 520));
-      return rawSpeed * desktopScale;
-    }
-
-    function getCurrentSpawnInterval() {
-      const cfg = DIFFICULTIES[getEffectiveDifficulty()];
-      const minSp = state.mode === "endless" ? Math.max(0.6, cfg.minSpawn - 0.2) : cfg.minSpawn;
-      const baseInterval = Math.max(minSp, cfg.baseSpawn - (state.level - 1) * 0.16);
-      return isMobileContext() ? baseInterval * 1.25 : baseInterval;
-    }
-
-    function getMaxActiveWords() {
-      const cfg = DIFFICULTIES[getEffectiveDifficulty()];
-      if (state.mode === "endless") {
-        return Math.min(9, cfg.maxWords + Math.floor((state.level - 1) / 2));
-      }
-      return cfg.maxWords;
-    }
-
-    function getTypingMetrics() {
-      const minutes = state.elapsedPlayTime / 60;
-      const wpm = state.elapsedPlayTime >= 1 ? Math.round((state.correctKeys / 5) / minutes) : 0;
-      const cpm = state.elapsedPlayTime >= 1 ? Math.round(state.correctKeys / minutes) : 0;
-      const acc = state.totalKeys === 0 ? 100 : Math.round((state.correctKeys / state.totalKeys) * 100);
-      return { wpm, cpm, acc };
-    }
-
-    function updateHUD() {
-      const mult = getMultiplier(state.combo);
-      const { wpm, cpm, acc } = getTypingMetrics();
-
-      dom.hudScore.textContent = state.score.toLocaleString("id-ID");
-      dom.hudWpm.textContent = String(wpm);
-      dom.hudCpm.textContent = String(cpm);
-      dom.hudLevel.textContent = String(state.level);
-      dom.hudCombo.textContent = `${state.combo} (${mult}x)`;
-      dom.hudCombo.classList.toggle("combo-active", mult > 1);
-      dom.hudAccuracy.textContent = `${acc}%`;
-
-      if (state.mode === "timer") {
-        dom.metricTimer.style.display = "flex";
-        dom.hudTimer.textContent = `${Math.ceil(Math.max(0, state.timeLeft))}s`;
-      } else {
-        dom.metricTimer.style.display = "none";
-      }
-
-      const hearts = dom.hudLives.querySelectorAll(".heart-icon");
-      hearts.forEach((heart, idx) => {
-        heart.classList.toggle("lost", idx >= state.lives);
-      });
-    }
-
-    function updateHintPanel() {
-      let target = state.activeWords.find(w => w.id === state.lockedWordId);
-
-      // Jika belum ada kata terkunci, tampilkan definisi kata paling dekat dengan garis bawah
-      if (!target && state.activeWords.length > 0) {
-        target = state.activeWords.reduce((lowest, curr) =>
-          curr.y > lowest.y ? curr : lowest
-        );
-      }
-
-      if (target) {
-        const isLocked = target.id === state.lockedWordId;
-        dom.hintBadge.textContent = isLocked ? `TERKUNCI · ${target.category}` : target.category;
-        dom.hintBadge.classList.toggle("active", isLocked);
-        dom.hintText.textContent = `${target.text.toUpperCase()} — ${target.hint}`;
-        dom.hintText.classList.remove("muted");
-      } else {
-        dom.hintBadge.textContent = "DEFINISI";
-        dom.hintBadge.classList.remove("active");
-        dom.hintText.textContent = "Ketik langsung huruf pertama dari kata yang muncul untuk mengunci target.";
-        dom.hintText.classList.add("muted");
-      }
-    }
-
-    function flashBaseline(type) {
-      const cls = type === "success" ? "flash-success" : "flash-danger";
-      dom.baselineBar.classList.remove("flash-success", "flash-danger");
-      void dom.baselineBar.offsetWidth; // trigger reflow
-      dom.baselineBar.classList.add(cls);
-      setTimeout(() => dom.baselineBar.classList.remove(cls), 160);
-    }
-
-    function renderWordLetters(wordObj) {
-      const lettersEl = wordObj.el.querySelector(".word-letters");
-      const typed = wordObj.text.slice(0, wordObj.typedCount);
-      const current = wordObj.text.slice(wordObj.typedCount, wordObj.typedCount + 1);
-      const pending = wordObj.text.slice(wordObj.typedCount + 1);
-
-      lettersEl.innerHTML =
-        `<span class="char-typed">${typed}</span>` +
-        `<span class="char-current">${current}</span>` +
-        `<span class="char-pending">${pending}</span>`;
-
-      wordObj.el.classList.toggle("locked", wordObj.id === state.lockedWordId);
-    }
-
-    /* =========================================================================
-       6. SPAWN & SIKLUS HIDUP KATA
-       ========================================================================= */
-    function spawnWord() {
-      if (state.activeWords.length >= getMaxActiveWords()) return;
-
-      const activeTexts = new Set(state.activeWords.map(w => w.text));
-      const cat = getEffectiveCategory();
-      const catPool = cat === "all" ? WORDS : WORDS.filter(w => w.category === cat);
-
-      // Hindari duplikat aktif di layar dan istilah yang baru saja muncul
-      let pool = catPool.filter(w => !activeTexts.has(w.text) && !state.recentWords.includes(w.text));
-      if (pool.length === 0) {
-        pool = catPool.filter(w => !activeTexts.has(w.text));
-      }
-      if (pool.length === 0) return;
-
-      const entry = pool[Math.floor(Math.random() * pool.length)];
-      state.recentWords.push(entry.text);
-      const maxRecent = Math.min(8, Math.max(1, catPool.length - 2));
-      if (state.recentWords.length > maxRecent) {
-        state.recentWords.shift();
-      }
-
-      const el = document.createElement("div");
-      el.className = "word-token";
-      el.innerHTML = `
-        <span class="word-category-pill">${entry.category}</span>
-        <span class="word-letters"></span>
-      `;
-      dom.wordsLayer.appendChild(el);
-
-      const wordObj = {
-        id: state.nextWordId++,
-        text: entry.text,
-        category: entry.category,
-        hint: entry.hint,
-        x: 0,
-        y: -44,
-        width: el.offsetWidth,
-        height: el.offsetHeight,
-        typedCount: 0,
-        el
-      };
-
-      renderWordLetters(wordObj);
-      wordObj.width = el.offsetWidth;
-      wordObj.height = el.offsetHeight;
-
-      // Hitung posisi X aman agar tidak keluar batas arena
-      const arenaWidth = dom.wordsLayer.clientWidth;
-      const minX = 20;
-      const maxX = Math.max(minX, arenaWidth - wordObj.width - 16);
-      wordObj.x = minX + Math.random() * (maxX - minX);
-      wordObj.el.style.transform = `translate3d(${wordObj.x}px, ${wordObj.y}px, 0)`;
-
-      state.activeWords.push(wordObj);
-      updateHintPanel();
-    }
-
-    function removeWord(wordObj) {
-      if (wordObj.el && wordObj.el.parentNode) {
-        wordObj.el.parentNode.removeChild(wordObj.el);
-      }
-      state.activeWords = state.activeWords.filter(w => w.id !== wordObj.id);
-      if (state.lockedWordId === wordObj.id) {
-        state.lockedWordId = null;
-      }
-    }
-
-    function clearArenaWords() {
-      dom.wordsLayer.innerHTML = "";
-      state.activeWords = [];
-      state.lockedWordId = null;
-    }
-
-    /* =========================================================================
-       7. GAME LOOP (requestAnimationFrame + DELTA TIME)
-       ========================================================================= */
-    function gameLoop(timestamp) {
-      if (state.status !== "playing") return;
-
-      if (!state.lastTimestamp) {
-        state.lastTimestamp = timestamp;
-      }
-
-      // Delta time dalam detik, dibatasi maks 0.1s agar aman saat perpindahan tab
-      const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.1);
-      state.lastTimestamp = timestamp;
-
-      // Akumulasi waktu bermain aktual (tidak berjalan saat dijeda)
-      state.elapsedPlayTime += dt;
-
-      // Mode Countdown Timer
-      if (state.mode === "timer") {
-        state.timeLeft -= dt;
-        if (state.timeLeft <= 0) {
-          state.timeLeft = 0;
-          updateHUD();
-          endGame("timeup");
-          return;
-        }
-      }
-
-      // Spawn timer
-      state.spawnTimer -= dt;
-      if (state.spawnTimer <= 0) {
-        spawnWord();
-        state.spawnTimer = getCurrentSpawnInterval();
-      }
-
-      const arenaHeight = dom.wordsLayer.clientHeight;
-      const speed = getCurrentSpeed();
-      const dangerThreshold = arenaHeight * 0.84;
-      const missedThisFrame = [];
-      let anyInDanger = false;
-
-      for (const wordObj of state.activeWords) {
-        wordObj.y += speed * dt;
-        wordObj.el.style.transform = `translate3d(${wordObj.x}px, ${wordObj.y}px, 0)`;
-        const inDanger = wordObj.y + wordObj.height >= dangerThreshold;
-        if (inDanger) anyInDanger = true;
-        wordObj.el.classList.toggle("in-danger", inDanger);
-
-        if (wordObj.y + wordObj.height >= arenaHeight - 2) {
-          missedThisFrame.push(wordObj);
-        }
-      }
-
-      dom.dangerZone.classList.toggle("critical", anyInDanger);
-      updateHUD();
-
-      // Tangani kata yang lolos ke garis bawah
-      for (const missed of missedThisFrame) {
-        handleWordMissed(missed);
-        if (state.status !== "playing") return;
-      }
-
-      state.rafId = requestAnimationFrame(gameLoop);
-    }
-
-    function handleWordMissed(wordObj) {
-      state.missedWords.push({
-        text: wordObj.text,
-        category: wordObj.category,
-        hint: wordObj.hint
-      });
-
-      removeWord(wordObj);
-      state.lives -= 1;
-      state.combo = 0;
-
-      flashBaseline("danger");
-      updateHUD();
-      updateHintPanel();
-
-      if (state.lives <= 0) {
-        endGame();
-      } else {
-        SoundFX.lifeLost();
-      }
-    }
-
-    /* =========================================================================
-       8. INPUT HANDLER (TARGET LOCK & FEEDBACK PER HURUF)
-       ========================================================================= */
-    function isMobileContext() {
-      return window.matchMedia("(hover: none) and (pointer: coarse)").matches || window.innerWidth <= 768;
-    }
-
-    function focusMobileInput() {
-      if (state.status !== "playing" || !dom.mobileInput) return;
-      dom.mobileInput.focus({ preventScroll: true });
-    }
-
-    function processTypedChar(rawChar) {
-      if (state.status !== "playing") return;
-      const char = rawChar.toLowerCase();
-      let target = state.activeWords.find(w => w.id === state.lockedWordId);
-
-      // Jika belum terkunci, cari kata dengan huruf awal cocok yang PALING DEKAT garis bawah (y terbesar)
-      if (!target) {
-        const candidates = state.activeWords.filter(w => w.text[0] === char);
-        if (candidates.length === 0) {
-          // Salah ketik saat belum ada target terkunci
-          state.totalKeys += 1;
-          state.combo = 0;
-          SoundFX.keyWrong();
-          updateHUD();
-          return;
-        }
-
-        target = candidates.reduce((lowest, curr) =>
-          curr.y > lowest.y ? curr : lowest
-        );
-        state.lockedWordId = target.id;
-      }
-
-      state.totalKeys += 1;
-      const expectedChar = target.text[target.typedCount];
-
-      if (char === expectedChar) {
-        state.correctKeys += 1;
-        target.typedCount += 1;
-        SoundFX.keyCorrect();
-
-        if (target.typedCount >= target.text.length) {
-          // Kata selesai diketik
-          completeWord(target);
-        } else {
-          renderWordLetters(target);
-          updateHUD();
-          updateHintPanel();
-        }
-      } else {
-        // Salah ketik pada kata terkunci: reset combo & kedipkan merah tanpa menghentikan game
-        state.combo = 0;
-        SoundFX.keyWrong();
-
-        target.el.classList.remove("error-flash");
-        void target.el.offsetWidth;
-        target.el.classList.add("error-flash");
-        setTimeout(() => {
-          if (target.el) target.el.classList.remove("error-flash");
-        }, 180);
-
-        updateHUD();
-      }
-    }
-
-    function handleKeyDown(event) {
-      // Tombol Escape untuk Jeda / Lanjut saat bermain
-      if (event.key === "Escape") {
-        if (state.status === "playing") {
-          pauseGame();
-        } else if (state.status === "paused") {
-          resumeGame();
-        }
-        return;
-      }
-
-      if (state.status !== "playing") return;
-
-      // Jika input berasal dari mobileInput, biarkan event 'input' yang memprosesnya (mencegah bug Unidentified di Android)
-      if (event.target === dom.mobileInput) return;
-
-      // Abaikan tombol modifier atau non-karakter tunggal
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key.length !== 1) return;
-
-      // Cegah spasi menggulir atau memicu tombol fokus
-      if (event.key === " ") {
-        event.preventDefault();
-      }
-
-      processTypedChar(event.key);
-    }
-
-    function handleMobileInput() {
-      const val = dom.mobileInput.value;
-      if (!val) return;
-      dom.mobileInput.value = "";
-      for (const ch of val) {
-        if (ch.trim().length === 1) {
-          processTypedChar(ch);
-        }
-      }
-    }
-
-    function completeWord(wordObj) {
-      state.wordsCleared += 1;
-      state.combo += 1;
-      if (state.combo > state.maxCombo) {
-        state.maxCombo = state.combo;
-      }
-
-      const mult = getMultiplier(state.combo);
-      const basePoints = wordObj.text.length * 10;
-      const earned = basePoints * mult;
-      state.score += earned;
-
-      spawnScoreFloat(wordObj.x, wordObj.y, earned);
-
-      // Efek milestone combo (kelipatan 5 / 10+)
-      if (state.combo > 0 && state.combo % 5 === 0) {
-        dom.hudCombo.classList.remove("pop");
-        void dom.hudCombo.offsetWidth;
-        dom.hudCombo.classList.add("pop");
-        showArenaBanner(`COMBO ${state.combo}! (${mult}x SKOR)`, state.combo >= 10 ? "amber" : "");
-      }
-
-      // Naik level setiap 6 kata selesai
-      const newLevel = 1 + Math.floor(state.wordsCleared / 6);
-      if (newLevel > state.level) {
-        state.level = newLevel;
-        showArenaBanner(`LEVEL ${state.level}`, "green");
-      }
-
-      removeWord(wordObj);
-      SoundFX.wordDone();
-      flashBaseline("success");
-      updateHUD();
-      updateHintPanel();
-    }
-
-    /* =========================================================================
-       9. KONTROL ALUR PERMAINAN (START, PAUSE, RESUME, GAME OVER)
-       ========================================================================= */
-    function resetState() {
-      if (state.rafId) {
-        cancelAnimationFrame(state.rafId);
-        state.rafId = null;
-      }
-      clearArenaWords();
-      dom.dangerZone.classList.remove("critical");
-      state.score = 0;
-      state.level = 1;
-      state.lives = 3;
-      state.combo = 0;
-      state.maxCombo = 0;
-      state.wordsCleared = 0;
-      state.correctKeys = 0;
-      state.totalKeys = 0;
-      state.elapsedPlayTime = 0;
-      state.timeLeft = state.timerDuration;
-      state.missedWords = [];
-      state.recentWords = [];
-      state.spawnTimer = 0.25; // kata pertama segera muncul
-      state.lastTimestamp = 0;
-      updateHUD();
-      updateHintPanel();
-    }
-
-    function startGame() {
-      resetState();
-      state.status = "playing";
-
-      // Catat kategori yang pernah dimainkan untuk pencapaian Knowledge Seeker
-      const usedCat = getEffectiveCategory();
-      if (usedCat !== "all") {
-        const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-        if (!prefs.usedCategories.includes(usedCat)) {
-          prefs.usedCategories.push(usedCat);
-          writeStorage(STORAGE_KEYS.prefs, prefs);
-        }
-      }
-
-      dom.screenStart.classList.add("hidden");
-      dom.screenPause.classList.add("hidden");
-      dom.screenGameOver.classList.add("hidden");
-
-      dom.btnPause.disabled = false;
-      updatePauseButtonUI(false);
-
-      // Lepas fokus dari tombol agar Enter/Space tidak memicu klik ulang
-      if (document.activeElement) document.activeElement.blur();
-      if (isMobileContext()) focusMobileInput();
-
-      state.rafId = requestAnimationFrame(gameLoop);
-    }
-
-    function pauseGame() {
-      if (state.status !== "playing") return;
-      state.status = "paused";
-      if (state.rafId) {
-        cancelAnimationFrame(state.rafId);
-        state.rafId = null;
-      }
-      dom.screenPause.classList.remove("hidden");
-      updatePauseButtonUI(true);
-    }
-
-    function resumeGame() {
-      if (state.status !== "paused") return;
-      state.status = "playing";
-      state.lastTimestamp = 0; // reset timestamp agar dt tidak melompat
-      dom.screenPause.classList.add("hidden");
-      updatePauseButtonUI(false);
-      if (document.activeElement) document.activeElement.blur();
-      if (isMobileContext()) focusMobileInput();
-      state.rafId = requestAnimationFrame(gameLoop);
-    }
-
-    function updatePauseButtonUI(isPaused) {
-      dom.iconPause.style.display = isPaused ? "none" : "block";
-      dom.iconPlay.style.display = isPaused ? "block" : "none";
-      dom.pauseLabel.textContent = isPaused ? "Lanjut" : "Jeda";
-    }
-
-    function getModeLabel(mode) {
-      const map = { classic: "Klasik", timer: `Timer ${state.timerDuration}d`, endless: "Endless", daily: "Daily" };
-      return map[mode] || "Klasik";
-    }
-
-    function endGame(reason = "lives") {
-      state.status = "gameover";
-      if (state.rafId) {
-        cancelAnimationFrame(state.rafId);
-        state.rafId = null;
-      }
-      dom.dangerZone.classList.remove("critical");
-      SoundFX.gameOver();
-
-      dom.btnPause.disabled = true;
-      updatePauseButtonUI(false);
-
-      const { wpm, cpm, acc } = getTypingMetrics();
-      const wrongKeys = Math.max(0, state.totalKeys - state.correctKeys);
-      const effDiff = getEffectiveDifficulty();
-      const effCat = getEffectiveCategory();
-      const modeLabel = getModeLabel(state.mode);
-
-      dom.goKicker.textContent = reason === "timeup" ? "Waktu Habis" : "Sesi Selesai";
-      dom.goTitle.textContent = `Laporan Akhir — ${modeLabel}`;
-
-      dom.goScore.textContent = state.score.toLocaleString("id-ID");
-      dom.goWpm.textContent = String(wpm);
-      dom.goCpm.textContent = String(cpm);
-      dom.goAccuracy.textContent = `${acc}%`;
-      dom.goLevel.textContent = String(state.level);
-      dom.goMaxCombo.textContent = String(state.maxCombo);
-      dom.goWordsChars.textContent = `${state.wordsCleared} / ${state.correctKeys}`;
-      dom.goErrMissed.textContent = `${wrongKeys} / ${state.missedWords.length}`;
-
-      // Simpan & evaluasi Rekor Pribadi
-      const records = readStorage(STORAGE_KEYS.records, DEFAULT_RECORDS);
-      const broken = [];
-      if (state.score > records.bestScore) { records.bestScore = state.score; broken.push("Skor"); }
-      if (wpm > records.bestWpm) { records.bestWpm = wpm; broken.push("WPM"); }
-      if (cpm > records.bestCpm) { records.bestCpm = cpm; }
-      if (acc > records.bestAccuracy && state.wordsCleared > 0) { records.bestAccuracy = acc; }
-      if (state.level > records.bestLevel) { records.bestLevel = state.level; }
-      if (state.maxCombo > records.bestCombo) { records.bestCombo = state.maxCombo; }
-      if (state.mode === "endless") {
-        if (state.score > records.endlessBestScore) records.endlessBestScore = state.score;
-        if (state.level > records.endlessBestLevel) records.endlessBestLevel = state.level;
-      }
-      const hadPrevGames = records.totalGames > 0;
-      records.totalGames += 1;
-      writeStorage(STORAGE_KEYS.records, records);
-
-      if (hadPrevGames && broken.length > 0) {
-        showToast("Rekor Baru!", `Anda memecahkan rekor ${broken.join(" & ")} pribadi.`);
-      }
-
-      // Evaluasi Daily Challenge
-      let dailyWon = false;
-      if (state.mode === "daily") {
-        const daily = getDailyChallenge();
-        dailyWon = state.score >= daily.targetScore && wpm >= daily.targetWpm && acc >= daily.targetAcc;
-        dom.goDailyResult.style.display = "block";
-        dom.goDailyResult.innerHTML = dailyWon
-          ? `<strong style="color:var(--signal-green)">Daily Challenge Berhasil!</strong> Semua target (${daily.targetScore} skor, ${daily.targetWpm} WPM, ${daily.targetAcc}% akurasi) terpenuhi.`
-          : `<strong style="color:var(--signal-amber)">Daily Challenge Belum Tercapai.</strong> Target: ${daily.targetScore} skor, ${daily.targetWpm} WPM, ${daily.targetAcc}% akurasi.`;
-
-        const dailyLog = readStorage(STORAGE_KEYS.daily, {});
-        const prevDone = Boolean(dailyLog[daily.dateKey] && dailyLog[daily.dateKey].completed);
-        dailyLog[daily.dateKey] = {
-          completed: prevDone || dailyWon,
-          bestScore: Math.max(state.score, dailyLog[daily.dateKey]?.bestScore || 0)
-        };
-        writeStorage(STORAGE_KEYS.daily, dailyLog);
-      } else {
-        dom.goDailyResult.style.display = "none";
-      }
-
-      // Simpan Riwayat Permainan (maks 50 sesi terbaru)
-      const history = readStorage(STORAGE_KEYS.history, []);
-      history.unshift({
-        date: new Date().toISOString(),
-        mode: modeLabel,
-        category: effCat === "all" ? "Semua" : effCat,
-        difficulty: DIFFICULTIES[effDiff].label,
-        score: state.score,
-        wpm,
-        cpm,
-        accuracy: acc,
-        level: state.level
-      });
-      if (history.length > 50) history.length = 50;
-      writeStorage(STORAGE_KEYS.history, history);
-
-      // Evaluasi Pencapaian / Achievements
-      evaluateAchievements({ wpm, acc, dailyWon });
-
-      // Siapkan form simpan ke Leaderboard
-      state.lastSessionSummary = { score: state.score, wpm, accuracy: acc, mode: modeLabel };
-      const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-      dom.goPlayerName.value = prefs.playerName || "";
-      dom.goLbForm.style.display = state.score > 0 ? "flex" : "none";
-      dom.btnSaveLb.disabled = false;
-      dom.btnSaveLb.textContent = "Simpan Skor";
-
-      renderMissedList();
-      renderDashboardPanels();
-      dom.screenGameOver.classList.remove("hidden");
-    }
-
-    function evaluateAchievements({ wpm, acc, dailyWon }) {
-      const unlocked = readStorage(STORAGE_KEYS.achievements, {});
-      const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-      const checks = {
-        first_blood: true,
-        speed_demon: wpm >= 50,
-        perfect_typist: acc === 100 && state.wordsCleared >= 10,
-        combo_master: state.maxCombo >= 15,
-        survivor: state.level >= 5,
-        daily_champion: dailyWon,
-        knowledge_seeker: prefs.usedCategories.length >= CATEGORIES.length,
-        endless_runner: state.mode === "endless" && state.score >= 2500
-      };
-
-      let changed = false;
-      for (const ach of ACHIEVEMENTS) {
-        if (!unlocked[ach.id] && checks[ach.id]) {
-          unlocked[ach.id] = { unlockedAt: new Date().toISOString() };
-          changed = true;
-          showToast("Pencapaian Terbuka", `${ach.name}: ${ach.desc}`);
-        }
-      }
-      if (changed) {
-        writeStorage(STORAGE_KEYS.achievements, unlocked);
-      }
-    }
-
-    function renderMissedList() {
-      if (state.missedWords.length === 0) {
-        dom.goMissedList.innerHTML = `<div class="missed-empty">Tidak ada kata yang lolos. Pertahankan akurasi Anda.</div>`;
-        return;
-      }
-
-      // Hilangkan duplikat jika istilah yang sama lolos lebih dari sekali
-      const uniqueMap = new Map();
-      for (const item of state.missedWords) {
-        if (!uniqueMap.has(item.text)) {
-          uniqueMap.set(item.text, item);
-        }
-      }
-
-      dom.goMissedList.innerHTML = Array.from(uniqueMap.values())
-        .map(item => `
-          <div class="missed-item">
-            <span class="missed-word">${item.text}</span>
-            <span class="missed-hint">${item.hint}</span>
-          </div>
-        `)
-        .join("");
-    }
-
-    function returnToMenu() {
-      resetState();
-      state.status = "start";
-      dom.btnPause.disabled = true;
-      dom.screenPause.classList.add("hidden");
-      dom.screenGameOver.classList.add("hidden");
-      renderDashboardPanels();
-      dom.screenStart.classList.remove("hidden");
-    }
-
-    /* =========================================================================
-       9B. RENDER DASHBOARD: REKOR, DAILY, KAMUS, PENCAPAIAN, RIWAYAT, LEADERBOARD
-       ========================================================================= */
-    function renderPersonalBest() {
-      const r = readStorage(STORAGE_KEYS.records, DEFAULT_RECORDS);
-      dom.pbScore.textContent = r.bestScore.toLocaleString("id-ID");
-      dom.pbWpm.textContent = String(r.bestWpm);
-      dom.pbAcc.textContent = `${r.bestAccuracy}%`;
-      dom.pbGames.textContent = String(r.totalGames);
-    }
-
-    function renderDailyBox() {
-      const daily = getDailyChallenge();
-      const catLabel = daily.category === "all" ? "Semua Kategori" : daily.category;
-      dom.dailyDateLabel.textContent = `Tantangan ${daily.dateKey}`;
-      dom.dailyStatusBadge.textContent = daily.completed ? "Selesai" : "Tersedia";
-      dom.dailyStatusBadge.classList.toggle("badge-done", daily.completed);
-      dom.dailyTargetDesc.textContent =
-        `Mode ${DIFFICULTIES[daily.difficulty].label} · Materi: ${catLabel}. ` +
-        `Target: Skor >= ${daily.targetScore}, WPM >= ${daily.targetWpm}, Akurasi >= ${daily.targetAcc}%.`;
-    }
-
-    function renderDictionary() {
-      const q = (dom.dictSearch.value || "").trim().toLowerCase();
-      const cat = dom.dictFilter.value;
-      const filtered = WORDS.filter(item => {
-        const matchCat = cat === "all" || item.category === cat;
-        const matchQ = !q || item.text.includes(q) || item.hint.toLowerCase().includes(q) || item.example.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      if (filtered.length === 0) {
-        dom.dictList.innerHTML = `<div class="missed-empty" style="color:var(--ink-muted)">Istilah tidak ditemukan.</div>`;
-        return;
-      }
-
-      dom.dictList.innerHTML = filtered.map(item => `
-        <div class="dict-card">
-          <div class="dict-card-head">
-            <span class="dict-term">${item.text}</span>
-            <span class="dict-cat">${item.category}</span>
-          </div>
-          <div class="dict-def">${item.hint}</div>
-          <div class="dict-ex">Contoh: ${item.example}</div>
-        </div>
-      `).join("");
-    }
-
-    function renderAchievements() {
-      const unlocked = readStorage(STORAGE_KEYS.achievements, {});
-      dom.achGrid.innerHTML = ACHIEVEMENTS.map(ach => {
-        const isOpen = Boolean(unlocked[ach.id]);
-        return `
-          <div class="ach-card ${isOpen ? "unlocked" : "locked"}">
-            <svg class="ach-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              ${isOpen
-                ? `<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>`
-                : `<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>`}
-            </svg>
-            <div>
-              <div class="ach-name">${ach.name}</div>
-              <div class="ach-desc">${ach.desc}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderHistory() {
-      const history = readStorage(STORAGE_KEYS.history, []);
-      dom.historyCountLabel.textContent = `${history.length} sesi tersimpan secara lokal.`;
-      if (history.length === 0) {
-        dom.historyTbody.innerHTML = `<tr><td colspan="6" style="color:var(--ink-muted)">Belum ada riwayat permainan.</td></tr>`;
-        return;
-      }
-
-      dom.historyTbody.innerHTML = history.map(row => {
-        const dt = new Date(row.date);
-        const dateStr = `${dt.toLocaleDateString("id-ID")} ${dt.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}`;
-        return `
-          <tr>
-            <td>${dateStr}</td>
-            <td>${row.mode}</td>
-            <td class="mono">${row.score.toLocaleString("id-ID")}</td>
-            <td class="mono">${row.wpm}</td>
-            <td class="mono">${row.accuracy}%</td>
-            <td class="mono">${row.level}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function isSupabaseConfigured() {
-      return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
-    }
-
-    async function renderLeaderboard() {
-      if (isSupabaseConfigured()) {
-        dom.lbStatusNotice.textContent = "Terhubung ke Supabase Online Leaderboard.";
-        try {
-          const res = await fetch(
-            `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?select=player_name,mode,score,wpm,accuracy&order=score.desc&limit=15`,
-            {
-              headers: {
-                apikey: SUPABASE_CONFIG.anonKey,
-                Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`
-              }
-            }
-          );
-          if (res.ok) {
-            const rows = await res.json();
-            renderLeaderboardRows(rows.map(r => ({
-              name: r.player_name, mode: r.mode, score: r.score, wpm: r.wpm, accuracy: r.accuracy
-            })));
-            return;
-          }
-        } catch {
-          dom.lbStatusNotice.textContent = "Gagal memuat Supabase; menampilkan Peringkat Lokal.";
-        }
-      }
-
-      const localRows = readStorage(STORAGE_KEYS.leaderboard, []);
-      renderLeaderboardRows(localRows);
-    }
-
-    function renderLeaderboardRows(rows) {
-      if (!rows || rows.length === 0) {
-        dom.lbTbody.innerHTML = `<tr><td colspan="6" style="color:var(--ink-muted)">Belum ada skor tersimpan. Mainkan satu sesi lalu simpan skor Anda.</td></tr>`;
-        return;
-      }
-
-      dom.lbTbody.innerHTML = rows.map((row, idx) => `
-        <tr>
-          <td class="mono">${idx + 1}</td>
-          <td>${row.name}</td>
-          <td>${row.mode}</td>
-          <td class="mono">${Number(row.score).toLocaleString("id-ID")}</td>
-          <td class="mono">${row.wpm}</td>
-          <td class="mono">${row.accuracy}%</td>
-        </tr>
-      `).join("");
-    }
-
-    async function saveScoreToLeaderboard() {
-      if (!state.lastSessionSummary) return;
-      const name = (dom.goPlayerName.value || "").trim() || "Anonim";
-      const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-      prefs.playerName = name;
-      writeStorage(STORAGE_KEYS.prefs, prefs);
-
-      const entry = {
-        name,
-        mode: state.lastSessionSummary.mode,
-        score: state.lastSessionSummary.score,
-        wpm: state.lastSessionSummary.wpm,
-        accuracy: state.lastSessionSummary.accuracy,
-        date: new Date().toISOString()
-      };
-
-      // Simpan ke peringkat lokal
-      const localRows = readStorage(STORAGE_KEYS.leaderboard, []);
-      localRows.push(entry);
-      localRows.sort((a, b) => b.score - a.score);
-      if (localRows.length > 20) localRows.length = 20;
-      writeStorage(STORAGE_KEYS.leaderboard, localRows);
-
-      // Kirim ke Supabase jika dikonfigurasi
-      if (isSupabaseConfigured()) {
-        try {
-          await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: SUPABASE_CONFIG.anonKey,
-              Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`
-            },
-            body: JSON.stringify({
-              player_name: entry.name,
-              mode: entry.mode,
-              score: entry.score,
-              wpm: entry.wpm,
-              accuracy: entry.accuracy
-            })
-          });
-        } catch {
-          // Tetap tersimpan secara lokal
-        }
-      }
-
-      dom.btnSaveLb.disabled = true;
-      dom.btnSaveLb.textContent = "Tersimpan";
-      renderLeaderboard();
-    }
-
-    function renderDashboardPanels() {
-      renderPersonalBest();
-      renderDailyBox();
-      renderDictionary();
-      renderAchievements();
-      renderHistory();
-      renderLeaderboard();
-    }
-
-    function applyPreferences() {
-      const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-      document.documentElement.setAttribute("data-theme", prefs.theme === "dark" ? "dark" : "light");
-      dom.iconSun.style.display = prefs.theme === "dark" ? "none" : "block";
-      dom.iconMoon.style.display = prefs.theme === "dark" ? "block" : "none";
-
-      document.body.classList.toggle("reduce-motion", Boolean(prefs.reduceMotion));
-      dom.motionLabel.textContent = prefs.reduceMotion ? "Minimal" : "Efek";
-    }
-
-    /* =========================================================================
-       10. INISIALISASI EVENT LISTENER (SEKALI SAJA, BEBAS DUPLIKASI)
-       ========================================================================= */
-    function init() {
-      applyPreferences();
-
-      document.addEventListener("keydown", handleKeyDown);
-      dom.mobileInput.addEventListener("input", handleMobileInput);
-      dom.btnMobileKbd.addEventListener("click", focusMobileInput);
-      dom.arena.addEventListener("click", (e) => {
-        if (state.status === "playing" && !e.target.closest(".overlay-backdrop")) {
-          focusMobileInput();
-        }
-      });
-
-      if (window.visualViewport) {
-        const syncViewportHeight = () => {
-          document.documentElement.style.setProperty("--vvh", `${window.visualViewport.height}px`);
-        };
-        window.visualViewport.addEventListener("resize", syncViewportHeight);
-        syncViewportHeight();
-      }
-
-      // Navigasi Tab Dashboard
-      dom.dashTabs.addEventListener("click", (e) => {
-        const tabBtn = e.target.closest(".dash-tab");
-        if (!tabBtn) return;
-        const targetTab = tabBtn.dataset.tab;
-        dom.dashTabs.querySelectorAll(".dash-tab").forEach(el => el.classList.toggle("active", el === tabBtn));
-        document.querySelectorAll(".tab-pane").forEach(pane => {
-          pane.classList.toggle("active", pane.id === `tab-${targetTab}`);
-        });
-      });
-
-      // Pilih Mode Permainan
-      dom.modeGrid.addEventListener("click", (e) => {
-        const btn = e.target.closest(".mode-option");
-        if (!btn) return;
-        state.mode = btn.dataset.mode;
-        dom.modeGrid.querySelectorAll(".mode-option").forEach(el => el.classList.toggle("selected", el === btn));
-        dom.timerConfigRow.style.display = state.mode === "timer" ? "block" : "none";
-        dom.dailyBox.style.display = state.mode === "daily" ? "block" : "none";
-        const isDaily = state.mode === "daily";
-        dom.selectCategory.disabled = isDaily;
-        dom.diffGrid.style.opacity = isDaily ? "0.5" : "1";
-        dom.diffGrid.style.pointerEvents = isDaily ? "none" : "auto";
-        updateHUD();
-      });
-
-      // Pilih Durasi Timer
-      dom.timerPills.addEventListener("click", (e) => {
-        const btn = e.target.closest(".pill-btn");
-        if (!btn) return;
-        state.timerDuration = Number(btn.dataset.sec);
-        dom.timerPills.querySelectorAll(".pill-btn").forEach(el => el.classList.toggle("selected", el === btn));
-      });
-
-      dom.selectCategory.addEventListener("change", () => {
-        state.category = dom.selectCategory.value;
-      });
-
-      dom.diffGrid.addEventListener("click", (e) => {
-        const btn = e.target.closest(".diff-option");
-        if (!btn) return;
-        state.difficulty = btn.dataset.diff;
-        dom.diffGrid.querySelectorAll(".diff-option").forEach(el => {
-          el.classList.toggle("selected", el === btn);
-        });
-      });
-
-      dom.dictSearch.addEventListener("input", renderDictionary);
-      dom.dictFilter.addEventListener("change", renderDictionary);
-
-      dom.btnResetRecords.addEventListener("click", () => {
-        if (window.confirm("Reset seluruh Rekor Pribadi dan Pencapaian?")) {
-          writeStorage(STORAGE_KEYS.records, DEFAULT_RECORDS);
-          writeStorage(STORAGE_KEYS.achievements, {});
-          writeStorage(STORAGE_KEYS.daily, {});
-          renderDashboardPanels();
-          showToast("Rekor Direset", "Data rekor pribadi dan pencapaian telah dibersihkan.");
-        }
-      });
-
-      dom.btnClearHistory.addEventListener("click", () => {
-        if (window.confirm("Hapus seluruh riwayat permainan?")) {
-          writeStorage(STORAGE_KEYS.history, []);
-          renderHistory();
-        }
-      });
-
-      dom.btnSaveLb.addEventListener("click", saveScoreToLeaderboard);
-
-      dom.btnTheme.addEventListener("click", () => {
-        const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-        prefs.theme = prefs.theme === "dark" ? "light" : "dark";
-        writeStorage(STORAGE_KEYS.prefs, prefs);
-        applyPreferences();
-        if (document.activeElement) document.activeElement.blur();
-      });
-
-      dom.btnMotion.addEventListener("click", () => {
-        const prefs = readStorage(STORAGE_KEYS.prefs, DEFAULT_PREFS);
-        prefs.reduceMotion = !prefs.reduceMotion;
-        writeStorage(STORAGE_KEYS.prefs, prefs);
-        applyPreferences();
-        if (document.activeElement) document.activeElement.blur();
-      });
-
-      dom.btnStart.addEventListener("click", startGame);
-      dom.btnRestart.addEventListener("click", startGame);
-      dom.btnResume.addEventListener("click", resumeGame);
-      dom.btnQuitToMenu.addEventListener("click", returnToMenu);
-      dom.btnMenu.addEventListener("click", returnToMenu);
-
-      dom.btnPause.addEventListener("click", () => {
-        if (state.status === "playing") pauseGame();
-        else if (state.status === "paused") resumeGame();
-      });
-
-      dom.btnMute.addEventListener("click", () => {
-        const muted = SoundFX.toggleMute();
-        dom.iconSoundOn.style.display = muted ? "none" : "block";
-        dom.iconSoundOff.style.display = muted ? "block" : "none";
-        dom.muteLabel.textContent = muted ? "Bisu" : "Suara";
-        if (document.activeElement) document.activeElement.blur();
-      });
-
-      renderDashboardPanels();
-      updateHUD();
-    }
-
-    init();
-  </script>
-</body>
-</html>
+  "use strict";
+
+  /* =========================================================================
+     1. BANK SOAL — 90 ISTILAH INFORMATIKA (15 PER KATEGORI)
+     ========================================================================= */
+  const CATEGORIES = ["Dasar Pemrograman","Jaringan Komputer","Basis Data","Sistem Operasi","Struktur Data","Teknologi Informasi"];
+
+  const WORDS = [
+    // DASAR PEMROGRAMAN (15)
+    {text:"algoritma",category:"Dasar Pemrograman",hint:"Urutan langkah logis dan sistematis untuk menyelesaikan suatu masalah.",example:"Langkah mengurutkan nilai ujian dari terkecil ke terbesar."},
+    {text:"variabel",category:"Dasar Pemrograman",hint:"Wadah bernama di memori untuk menyimpan nilai data yang dapat berubah.",example:"let skor = 100;"},
+    {text:"fungsi",category:"Dasar Pemrograman",hint:"Blok kode terstruktur yang menjalankan tugas tertentu dan dapat dipanggil ulang.",example:"function hitungLuas(p, l) { return p * l; }"},
+    {text:"rekursi",category:"Dasar Pemrograman",hint:"Teknik pemrograman saat fungsi memanggil dirinya sendiri hingga kondisi dasar.",example:"Menghitung faktorial: n * faktorial(n - 1)."},
+    {text:"boolean",category:"Dasar Pemrograman",hint:"Tipe data logika yang hanya memiliki dua nilai: benar (true) atau salah (false).",example:"const isLogin = true;"},
+    {text:"iterasi",category:"Dasar Pemrograman",hint:"Proses pengulangan serangkaian instruksi hingga kondisi berhenti terpenuhi.",example:"Perulangan for (let i = 0; i < 5; i++)."},
+    {text:"kondisional",category:"Dasar Pemrograman",hint:"Percabangan alur program berdasarkan evaluasi pernyataan benar atau salah.",example:"if (nilai >= 75) { lulus(); }"},
+    {text:"sintaks",category:"Dasar Pemrograman",hint:"Aturan tata bahasa penulisan kode yang wajib dipatuhi agar dapat dijalankan.",example:"Kurung kurawal dan titik koma pada JavaScript/C."},
+    {text:"debugging",category:"Dasar Pemrograman",hint:"Proses mencari, menganalisis, dan memperbaiki kesalahan atau bug pada kode.",example:"Memasang breakpoint di DevTools untuk melacak error."},
+    {text:"polimorfisme",category:"Dasar Pemrograman",hint:"Kemampuan objek berbeda merespons pemanggilan metode yang sama secara unik.",example:"Metode suara() menghasilkan hasil berbeda pada Kucing dan Anjing."},
+    {text:"enkapsulasi",category:"Dasar Pemrograman",hint:"Teknik menyembunyikan detail implementasi dan hanya mengekspos antarmuka publik.",example:"Properti private dalam class Java diakses via getter/setter."},
+    {text:"pewarisan",category:"Dasar Pemrograman",hint:"Mekanisme kelas anak mewarisi atribut dan metode dari kelas induk.",example:"class Kucing extends Hewan { ... }"},
+    {text:"objek",category:"Dasar Pemrograman",hint:"Instansi dari sebuah kelas yang memiliki atribut dan perilaku tertentu.",example:"const mobil = new Kendaraan('Avanza', 2024);"},
+    {text:"tipedata",category:"Dasar Pemrograman",hint:"Kategori nilai yang menentukan operasi yang dapat dilakukan pada data tersebut.",example:"integer, float, string, boolean, array."},
+    {text:"ekspresi",category:"Dasar Pemrograman",hint:"Kombinasi nilai, variabel, dan operator yang dievaluasi menghasilkan satu nilai.",example:"(a + b) * c adalah ekspresi aritmatika."},
+    // JARINGAN KOMPUTER (15)
+    {text:"server",category:"Jaringan Komputer",hint:"Komputer atau sistem yang menyediakan layanan dan sumber daya bagi klien.",example:"Web server Nginx melayani permintaan halaman HTML."},
+    {text:"protokol",category:"Jaringan Komputer",hint:"Aturan standar yang mengatur format dan cara pertukaran data antarperangkat.",example:"HTTPS untuk komunikasi web terenkripsi."},
+    {text:"latensi",category:"Jaringan Komputer",hint:"Waktu tunda antara pengiriman permintaan data hingga respons mulai diterima.",example:"Ping 15 ms menuju server game lokal."},
+    {text:"bandwidth",category:"Jaringan Komputer",hint:"Kapasitas maksimum aliran data yang dapat dikirimkan melalui koneksi per detik.",example:"Koneksi internet dengan kecepatan unduh 100 Mbps."},
+    {text:"firewall",category:"Jaringan Komputer",hint:"Sistem keamanan yang menyaring lalu lintas jaringan masuk dan keluar berdasarkan aturan.",example:"Membuka port TCP 8000 pada Windows Firewall."},
+    {text:"router",category:"Jaringan Komputer",hint:"Perangkat jaringan yang meneruskan paket data antarjaringan berbeda menuju tujuan.",example:"Router Wi-Fi rumah menghubungkan HP ke internet."},
+    {text:"domain",category:"Jaringan Komputer",hint:"Nama alamat yang mudah diingat manusia untuk mengidentifikasi alamat IP server.",example:"github.com memetakan ke alamat IP server GitHub."},
+    {text:"subnet",category:"Jaringan Komputer",hint:"Pembagian jaringan IP besar menjadi segmen jaringan yang lebih kecil dan efisien.",example:"Subnet mask 255.255.255.0 pada jaringan LAN."},
+    {text:"paket",category:"Jaringan Komputer",hint:"Unit data berukuran kecil yang dikirimkan melalui jaringan komputer secara terpisah.",example:"File video dipecah menjadi ribuan paket TCP/IP."},
+    {text:"gateway",category:"Jaringan Komputer",hint:"Titik gerbang jaringan yang menghubungkan jaringan lokal dengan jaringan luar.",example:"Default gateway 192.168.1.1 pada pengaturan Wi-Fi."},
+    {text:"topologi",category:"Jaringan Komputer",hint:"Susunan fisik atau logis perangkat dan kabel dalam suatu jaringan komputer.",example:"Topologi bintang menghubungkan semua node ke switch pusat."},
+    {text:"enkripsi",category:"Jaringan Komputer",hint:"Proses mengamankan data transmisi agar tidak bisa dibaca tanpa kunci dekripsi.",example:"TLS mengenkripsi data antara browser dan server."},
+    {text:"vpn",category:"Jaringan Komputer",hint:"Jaringan virtual privat yang menghubungkan perangkat melalui terowongan terenkripsi.",example:"VPN perusahaan memungkinkan akses intranet dari rumah."},
+    {text:"switch",category:"Jaringan Komputer",hint:"Perangkat jaringan yang menghubungkan beberapa perangkat dalam satu segmen LAN.",example:"Switch 24 port menghubungkan komputer di laboratorium."},
+    {text:"dhcp",category:"Jaringan Komputer",hint:"Protokol yang otomatis mendistribusikan konfigurasi IP kepada perangkat di jaringan.",example:"Router rumah bertindak sebagai server DHCP untuk perangkat Wi-Fi."},
+  ];
+
+  // Lanjutan WORDS array
+  WORDS.push(
+    // BASIS DATA (15)
+    {text:"database",category:"Basis Data",hint:"Kumpulan data terorganisir yang disimpan dan diakses secara elektronik.",example:"PostgreSQL menyimpan data pengguna dan transaksi."},
+    {text:"kueri",category:"Basis Data",hint:"Permintaan terstruktur untuk mengambil atau memanipulasi data dari basis data.",example:"SELECT nama, skor FROM leaderboard ORDER BY skor DESC;"},
+    {text:"indeks",category:"Basis Data",hint:"Struktur penunjuk posisi untuk mempercepat pencarian data di dalam tabel.",example:"CREATE INDEX idx_email ON users(email);"},
+    {text:"relasi",category:"Basis Data",hint:"Hubungan logis antartabel dalam basis data menggunakan kunci penghubung.",example:"Satu pelanggan memiliki banyak pesanan (one-to-many)."},
+    {text:"skema",category:"Basis Data",hint:"Cetak biru struktur tabel, kolom, tipe data, dan relasi dalam basis data.",example:"Definisi kolom id, nama, dan tanggal_buat."},
+    {text:"normalisasi",category:"Basis Data",hint:"Proses penataan tabel basis data untuk mengurangi duplikasi dan anomali data.",example:"Memisahkan tabel alamat dari tabel pelanggan."},
+    {text:"transaksi",category:"Basis Data",hint:"Sekumpulan operasi basis data yang harus berhasil seluruhnya atau dibatalkan bersama.",example:"Transfer saldo: debit pengirim dan kredit penerima."},
+    {text:"atribut",category:"Basis Data",hint:"Kolom atau karakteristik yang mendeskripsikan entitas di dalam tabel.",example:"Atribut 'nim' dan 'jurusan' pada tabel mahasiswa."},
+    {text:"entitas",category:"Basis Data",hint:"Objek atau konsep nyata yang datanya disimpan sebagai tabel dalam basis data.",example:"Entitas Produk, Pelanggan, dan Faktur."},
+    {text:"agregasi",category:"Basis Data",hint:"Operasi pengelompokan dan perhitungan ringkasan atas banyak baris data.",example:"COUNT(*), SUM(total), atau AVG(nilai)."},
+    {text:"kuncitamu",category:"Basis Data",hint:"Kolom yang merujuk ke kunci utama tabel lain untuk membuat hubungan antartabel.",example:"order.customer_id merujuk ke customer.id (foreign key)."},
+    {text:"view",category:"Basis Data",hint:"Tabel virtual hasil kueri tersimpan yang menyederhanakan akses data kompleks.",example:"CREATE VIEW top_mahasiswa AS SELECT * FROM nilai WHERE ipk > 3.5;"},
+    {text:"trigger",category:"Basis Data",hint:"Prosedur otomatis yang dieksekusi merespons operasi tertentu pada tabel.",example:"Trigger audit log menulis rekaman setiap kali data dihapus."},
+    {text:"prosedur",category:"Basis Data",hint:"Sekumpulan pernyataan SQL tersimpan yang dapat dipanggil dengan nama tertentu.",example:"CALL hitung_diskon(id_pelanggan, total_belanja);"},
+    {text:"replikasi",category:"Basis Data",hint:"Proses menyinkronkan salinan data ke beberapa server basis data secara bersamaan.",example:"Replikasi master-slave untuk ketersediaan tinggi (high availability)."},
+    // SISTEM OPERASI (15)
+    {text:"kernel",category:"Sistem Operasi",hint:"Inti sistem operasi yang mengelola CPU, memori, dan perangkat keras langsung.",example:"Linux Kernel mengatur penjadwalan proses sistem."},
+    {text:"deadlock",category:"Sistem Operasi",hint:"Kondisi dua atau lebih proses saling menunggu sumber daya sehingga macet total.",example:"Proses A menunggu printer sambil mengunci disk yang dibutuhkan B."},
+    {text:"thread",category:"Sistem Operasi",hint:"Unit eksekusi terkecil di dalam proses yang dapat berjalan secara konkuren.",example:"Thread UI terpisah dari thread pengunduhan file."},
+    {text:"proses",category:"Sistem Operasi",hint:"Program yang sedang dieksekusi oleh sistem operasi beserta ruang memorinya.",example:"Browser Chrome berjalan sebagai beberapa proses terpisah."},
+    {text:"memori",category:"Sistem Operasi",hint:"Ruang penyimpanan sementara berkecepatan tinggi untuk data program yang berjalan.",example:"RAM 16 GB menampung aplikasi aktif dan sistem operasi."},
+    {text:"partisi",category:"Sistem Operasi",hint:"Pembagian logis ruang penyimpanan fisik menjadi beberapa bagian terpisah.",example:"Drive C: untuk sistem dan Drive D: untuk data."},
+    {text:"terminal",category:"Sistem Operasi",hint:"Antarmuka berbasis teks untuk menjalankan perintah langsung ke sistem operasi.",example:"PowerShell di Windows atau Bash di Linux."},
+    {text:"kompilator",category:"Sistem Operasi",hint:"Program yang menerjemahkan kode sumber bahasa tingkat tinggi menjadi kode mesin.",example:"GCC mengompilasi kode C menjadi file executable."},
+    {text:"direktori",category:"Sistem Operasi",hint:"Wadah dalam sistem berkas yang mengelompokkan file dan subdirektori lain.",example:"C:\\coba_deh\\GAME_Komas adalah sebuah direktori."},
+    {text:"penjadwal",category:"Sistem Operasi",hint:"Komponen OS yang menentukan urutan dan alokasi CPU untuk proses yang berjalan.",example:"Penjadwal preemptif menghentikan proses untuk memberi giliran proses lain."},
+    {text:"driver",category:"Sistem Operasi",hint:"Perangkat lunak yang memungkinkan OS berkomunikasi dengan perangkat keras tertentu.",example:"Driver printer mengonversi dokumen menjadi perintah printer."},
+    {text:"virtualisasi",category:"Sistem Operasi",hint:"Teknologi menjalankan beberapa sistem operasi di atas satu perangkat keras.",example:"VMware menjalankan Linux di atas Windows secara bersamaan."},
+    {text:"paging",category:"Sistem Operasi",hint:"Teknik manajemen memori yang membagi proses menjadi halaman berukuran tetap.",example:"OS menempatkan halaman memori yang jarang dipakai ke disk (swap)."},
+    {text:"semafor",category:"Sistem Operasi",hint:"Variabel kontrol yang digunakan untuk mengelola akses ke sumber daya bersama.",example:"Semafor biner mencegah dua thread menulis file secara bersamaan."},
+    {text:"antarmuka",category:"Sistem Operasi",hint:"Lapisan komunikasi antara pengguna dan sistem operasi, baik grafis maupun teks.",example:"GUI Windows Explorer dan CLI bash terminal."}
+  );
+
+  WORDS.push(
+    // STRUKTUR DATA (15)
+    {text:"array",category:"Struktur Data",hint:"Struktur data yang menyimpan kumpulan elemen bertipe sama secara berurutan.",example:"const angka = [10, 20, 30, 40];"},
+    {text:"tumpukan",category:"Struktur Data",hint:"Struktur data LIFO di mana elemen terakhir masuk adalah yang pertama keluar.",example:"Riwayat Undo (Ctrl+Z) pada editor teks."},
+    {text:"antrean",category:"Struktur Data",hint:"Struktur data FIFO di mana elemen pertama masuk diproses lebih dahulu.",example:"Antrean pencetakan dokumen pada printer."},
+    {text:"pohon",category:"Struktur Data",hint:"Struktur data hierarkis berbentuk simpul akar dan cabang anak tanpa siklus.",example:"Struktur DOM HTML dan sistem folder."},
+    {text:"graf",category:"Struktur Data",hint:"Kumpulan simpul yang saling terhubung oleh sisi berarah atau tak berarah.",example:"Peta rute jalan raya pada aplikasi navigasi."},
+    {text:"hash",category:"Struktur Data",hint:"Nilai ringkas hasil pemetaan kunci data untuk pencarian super cepat O(1).",example:"HashMap menyimpan pasangan kunci-nilai."},
+    {text:"simpul",category:"Struktur Data",hint:"Elemen dasar penyusun linked list, pohon, atau graf yang menyimpan nilai.",example:"Node pada linked list menyimpan data dan pointer next."},
+    {text:"pointer",category:"Struktur Data",hint:"Variabel yang menyimpan alamat memori dari variabel atau simpul lain.",example:"int *ptr = &angka; dalam bahasa C."},
+    {text:"matriks",category:"Struktur Data",hint:"Array dua dimensi berbentuk baris dan kolom untuk merepresentasikan tabel atau grid.",example:"Papan catur 8x8 atau piksel gambar."},
+    {text:"heap",category:"Struktur Data",hint:"Struktur pohon biner khusus yang menjaga nilai maksimum atau minimum di akar.",example:"Priority queue untuk menjadwalkan tugas penting."},
+    {text:"linkedlist",category:"Struktur Data",hint:"Kumpulan simpul yang saling terhubung dengan pointer menuju simpul berikutnya.",example:"Linked list doubly untuk playlist musik yang dapat dinavigasi dua arah."},
+    {text:"deque",category:"Struktur Data",hint:"Struktur data antrean dua ujung yang mendukung penambahan dan penghapusan di kedua sisi.",example:"Deque digunakan pada algoritma sliding window maximum."},
+    {text:"trie",category:"Struktur Data",hint:"Pohon khusus untuk menyimpan dan mencari string berdasarkan awalan karakter.",example:"Fitur autocomplete pada mesin pencari menggunakan trie."},
+    {text:"segmentasi",category:"Struktur Data",hint:"Teknik membagi array menjadi segmen untuk memungkinkan kueri rentang yang efisien.",example:"Segment tree menjawab pertanyaan minimum pada rentang array O(log n)."},
+    {text:"binarytree",category:"Struktur Data",hint:"Pohon di mana setiap simpul memiliki maksimal dua anak: kiri dan kanan.",example:"BST (Binary Search Tree) untuk pencarian dan pengurutan data."},
+    // TEKNOLOGI INFORMASI (15)
+    {text:"komputasi",category:"Teknologi Informasi",hint:"Pemrosesan data dan perhitungan matematis menggunakan sistem komputer.",example:"Komputasi awan (cloud computing) untuk layanan skala besar."},
+    {text:"repositori",category:"Teknologi Informasi",hint:"Lokasi penyimpanan terpusat untuk kode sumber beserta riwayat perubahannya.",example:"Repository GitHub menyimpan seluruh kode proyek."},
+    {text:"kerangka",category:"Teknologi Informasi",hint:"Struktur dasar kode siap pakai yang mempercepat pembangunan aplikasi.",example:"React, Laravel, atau Express sebagai framework."},
+    {text:"asinkron",category:"Teknologi Informasi",hint:"Pola eksekusi tugas di latar belakang tanpa memblokir proses utama.",example:"Mengambil data API dengan fetch() secara async/await."},
+    {text:"cache",category:"Teknologi Informasi",hint:"Penyimpanan sementara berkecepatan tinggi untuk mempercepat akses data berulang.",example:"Browser menyimpan file CSS di cache lokal."},
+    {text:"biner",category:"Teknologi Informasi",hint:"Sistem bilangan berbasis dua yang hanya menggunakan angka 0 dan 1.",example:"Angka desimal 5 ditulis sebagai 101 dalam biner."},
+    {text:"heksadesimal",category:"Teknologi Informasi",hint:"Sistem bilangan berbasis 16 yang memakai digit 0-9 dan huruf A-F.",example:"Kode warna CSS #1D4ED8."},
+    {text:"autentikasi",category:"Teknologi Informasi",hint:"Proses verifikasi identitas pengguna sebelum memberikan akses ke sistem.",example:"Login menggunakan kata sandi dan kode OTP."},
+    {text:"metadata",category:"Teknologi Informasi",hint:"Data yang mendeskripsikan data lain, memberikan konteks dan informasi tambahan.",example:"Metadata foto JPEG menyimpan tanggal, lokasi GPS, dan model kamera."},
+    {text:"skalabilitas",category:"Teknologi Informasi",hint:"Kemampuan sistem untuk menangani peningkatan beban kerja tanpa degradasi performa.",example:"Layanan cloud yang menambah server otomatis saat trafik meningkat."},
+    {text:"kontainer",category:"Teknologi Informasi",hint:"Unit perangkat lunak ringan yang mengemas aplikasi dan seluruh dependensinya.",example:"Docker container menjalankan aplikasi konsisten di berbagai lingkungan."},
+    {text:"devops",category:"Teknologi Informasi",hint:"Praktik menggabungkan pengembangan dan operasional untuk mempercepat pengiriman perangkat lunak.",example:"Pipeline CI/CD otomatis menguji dan mendeploy kode ke server."},
+    {text:"api",category:"Teknologi Informasi",hint:"Antarmuka pemrograman yang memungkinkan dua aplikasi berkomunikasi dan bertukar data.",example:"REST API mengembalikan data JSON kepada aplikasi klien."},
+    {text:"opensource",category:"Teknologi Informasi",hint:"Perangkat lunak dengan kode sumber terbuka yang dapat dilihat, dimodifikasi, dan disebarkan.",example:"Linux, Python, dan React adalah proyek open source terkemuka."},
+    {text:"microservice",category:"Teknologi Informasi",hint:"Arsitektur perangkat lunak yang memecah aplikasi menjadi layanan kecil yang independen.",example:"Tokopedia memisahkan layanan pembayaran, produk, dan notifikasi."}
+  );
