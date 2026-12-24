@@ -1131,6 +1131,104 @@ button:active:not(:disabled){transform:scale(.97);}
 }
 .pb-val,.an-card-val,.boss-stat-val{text-shadow:0 0 10px rgba(0,212,255,0.25);}
 [data-theme="light"] .pb-val,[data-theme="light"] .an-card-val,[data-theme="light"] .boss-stat-val{text-shadow:none;}
+
+/* =========================================================
+   ANIME CHARACTER SYSTEM & LIVELY MOTION
+   ========================================================= */
+@keyframes anime-bob{0%,100%{transform:translateY(0) rotate(-1.5deg);}50%{transform:translateY(-5px) rotate(1.5deg);}}
+@keyframes anime-breathe{0%,100%{transform:scale(1,1);}50%{transform:scale(1.03,.97);}}
+@keyframes anime-spin{to{transform:rotate(360deg);}}
+@keyframes anime-aura{0%,100%{opacity:.4;transform:scale(.96);}50%{opacity:.8;transform:scale(1.07);}}
+@keyframes anime-blink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.08);}}
+@keyframes anime-twinkle{0%,100%{opacity:.25;transform:scale(.7);}50%{opacity:1;transform:scale(1.3);}}
+@keyframes anime-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+@keyframes anime-hit-jolt{0%{transform:translateX(0) scale(1);}20%{transform:translateX(-7px) scale(1.08,.92);}45%{transform:translateX(7px) scale(.94,1.06);}70%{transform:translateX(-3px);}100%{transform:translateX(0) scale(1);}}
+@keyframes anime-defeat-spin{0%{transform:scale(1) rotate(0);opacity:1;}45%{transform:scale(1.15) rotate(12deg);opacity:1;}100%{transform:scale(.2) rotate(-25deg);opacity:0;}}
+@keyframes anime-cheer{0%,100%{transform:scale(1) rotate(0);}30%{transform:scale(1.18) rotate(-8deg);}60%{transform:scale(1.12) rotate(8deg);}}
+@keyframes boss-quip-in{from{opacity:0;transform:translateY(5px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes word-pop-in{0%{opacity:0;transform:scale(.7) rotate(-4deg);}60%{opacity:1;transform:scale(1.08) rotate(1.5deg);}100%{opacity:1;transform:scale(1) rotate(0);}}
+@keyframes word-panic{0%,100%{transform:translateX(-1.5px);}50%{transform:translateX(1.5px);}}
+@keyframes neon-flow{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@keyframes arena-sheen{0%,70%{transform:translateX(-130%) skewX(-20deg);}100%{transform:translateX(230%) skewX(-20deg);}}
+@keyframes combo-glow{0%,100%{box-shadow:inset 0 0 60px rgba(0,212,255,0.05),0 0 30px rgba(0,212,255,0.05);}50%{box-shadow:inset 0 0 80px rgba(255,184,0,0.12),0 0 42px rgba(168,85,247,0.3);}}
+
+.hero-main{display:flex;align-items:center;gap:12px;min-width:0;}
+.hero-mascot{
+  width:62px;height:62px;flex-shrink:0;padding:0;
+  border:1px solid var(--accent-cobalt);overflow:visible;
+  background:radial-gradient(circle,rgba(0,212,255,0.18),rgba(13,18,36,0.8));
+  box-shadow:var(--glow-blue);display:grid;place-items:center;
+  animation:anime-bob 2.8s ease-in-out infinite;
+}
+.hero-mascot:hover{box-shadow:0 0 24px rgba(0,212,255,0.8),0 0 40px rgba(168,85,247,0.4);}
+.hero-mascot.cheer{animation:anime-cheer .5s ease-out;}
+.hero-mascot .anime-svg{width:58px;height:58px;}
+
+.boss-avatar{
+  width:88px;height:88px;font-size:0;overflow:visible;
+  animation:anime-bob 2.8s ease-in-out infinite;
+  box-shadow:0 0 22px rgba(0,212,255,0.28);
+}
+.boss-avatar.hit{animation:anime-hit-jolt .32s ease-out;}
+.boss-avatar.defeated{animation:none;}
+.anime-svg{width:100%;height:100%;display:block;overflow:visible;}
+.anime-svg .anime-body,.anime-svg .anime-aura-outer,.anime-svg .anime-aura-core,
+.anime-svg .anime-eye,.anime-svg .anime-halo,.anime-svg .anime-sparks>*,
+.anime-svg .anime-defeat-stars{transform-box:fill-box;}
+.anime-svg .anime-body{animation:anime-breathe 2.4s ease-in-out infinite;transform-origin:center bottom;}
+.anime-svg .anime-aura-outer{animation:anime-spin 14s linear infinite;transform-origin:center;}
+.anime-svg .anime-aura-core{animation:anime-aura 2.2s ease-in-out infinite;transform-origin:center;}
+.anime-svg .anime-eye{animation:anime-blink 4.4s ease-in-out infinite;transform-origin:center;}
+.anime-svg .anime-eye-r{animation-delay:.08s;}
+.anime-svg .anime-halo{animation:anime-float 3s ease-in-out infinite;transform-origin:center;}
+.anime-svg .anime-sparks>*{animation:anime-twinkle 2s ease-in-out infinite;transform-origin:center;}
+.anime-svg .anime-sparks>*:nth-child(2){animation-delay:.5s;}
+.anime-svg .anime-sparks>*:nth-child(3){animation-delay:1s;}
+.anime-svg .anime-sparks>*:nth-child(4){animation-delay:1.5s;}
+.anime-svg .anime-expr-hit,.anime-svg .anime-expr-rage,.anime-svg .anime-expr-defeat,
+.anime-svg .anime-defeat-stars,.anime-svg .anime-shock{opacity:0;transition:opacity .1s;}
+.boss-avatar.hit .anime-expr-normal,.boss-card.boss-critical .anime-expr-normal,
+.boss-avatar.defeated .anime-expr-normal{opacity:0;}
+.boss-avatar.hit .anime-expr-hit,.boss-avatar.hit .anime-shock{opacity:1;}
+.boss-card.boss-critical .anime-expr-rage{opacity:1;}
+.boss-card.boss-critical .anime-aura-core{animation-duration:.85s;}
+.boss-avatar.defeated .anime-expr-defeat,.boss-avatar.defeated .anime-defeat-stars{opacity:1;}
+.boss-avatar.hit .anime-body{animation:anime-hit-jolt .32s ease-out;}
+.boss-avatar.defeated .anime-body{animation:anime-defeat-spin .7s ease-in-out forwards;}
+.boss-avatar.defeated .anime-defeat-stars{animation:anime-spin .6s linear infinite;transform-origin:center;}
+
+.boss-quip{
+  display:inline-block;margin-top:2px;padding:3px 9px;
+  background:rgba(0,212,255,0.1);border:1px solid var(--border-hairline);
+  border-left:2px solid var(--accent-purple);
+  font-size:.72rem;color:var(--ink-secondary);font-style:italic;
+  animation:boss-quip-in .2s ease-out;
+}
+.boss-quip:empty{display:none;}
+.boss-card.boss-critical .boss-quip{
+  border-left-color:var(--signal-red);color:var(--signal-amber);
+  background:rgba(255,51,102,0.1);
+}
+
+.word-token{animation:token-spawn .18s ease-out,word-pop-in .28s cubic-bezier(.2,1.4,.4,1);}
+.word-token.in-danger .word-letters{animation:word-panic .3s ease-in-out infinite;}
+.btn-primary{
+  background:linear-gradient(120deg,var(--accent-cobalt),var(--accent-purple),var(--signal-green),var(--accent-cobalt));
+  background-size:250% 250%;animation:neon-flow 7s ease-in-out infinite;
+}
+.dash-tab.active{
+  background:linear-gradient(120deg,var(--accent-cobalt),var(--accent-purple),var(--accent-cobalt));
+  background-size:200% 200%;animation:neon-flow 5s ease-in-out infinite;
+}
+.arena-wrapper::after{
+  content:'';position:absolute;top:0;bottom:0;left:0;width:30%;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(0,212,255,0.05),transparent);
+  transform:translateX(-130%) skewX(-20deg);animation:arena-sheen 9s ease-in-out infinite;
+}
+.arena-wrapper.combo-hot{animation:combo-glow 1.8s ease-in-out infinite;}
+#bg-canvas{opacity:.72;}
+[data-theme="light"] .arena-wrapper::after{opacity:.35;}
+@media(max-width:600px){.hero-mascot{width:50px;height:50px;}.hero-mascot .anime-svg{width:46px;height:46px;}}
 </style>
 </head>
 <body>
@@ -1201,9 +1299,12 @@ button:active:not(:disabled){transform:scale(.97);}
       </div>
       <div class="tab-pane active" id="tab-play">
         <div class="home-hero">
-          <div>
-            <div class="hero-badge">⚡ ARCADE TYPING INSTRUMENT // INFORMATIKA</div>
-            <div class="hero-tagline">Kuasai istilah pemrograman, taklukkan Boss Cyber, dan latih kecepatan ketik Anda secara presisi.</div>
+          <div class="hero-main">
+            <button class="hero-mascot" id="hero-mascot" type="button" aria-label="Maskot Syntax Rush" title="Ketuk maskot!"></button>
+            <div>
+              <div class="hero-badge">⚡ ARCADE TYPING INSTRUMENT // INFORMATIKA</div>
+              <div class="hero-tagline">Kuasai istilah pemrograman, taklukkan Boss Cyber, dan latih kecepatan ketik Anda secara presisi.</div>
+            </div>
           </div>
           <div class="hero-preview" aria-hidden="true">
             <div class="hero-preview-label">TARGET LOCK</div>
@@ -1430,10 +1531,11 @@ button:active:not(:disabled){transform:scale(.97);}
     <div class="modal-kicker" id="boss-kicker">Boss Battle</div>
     <div class="boss-stage-list" id="boss-stage-pips"></div>
     <div class="boss-header">
-      <div class="boss-avatar" id="boss-avatar">👾</div>
+      <div class="boss-avatar" id="boss-avatar"></div>
       <div class="boss-info">
         <div class="boss-name" id="boss-name">Boss</div>
         <div class="boss-stage" id="boss-stage-label">Stage 1 / 5</div>
+        <div class="boss-quip" id="boss-quip"></div>
         <div class="boss-hp-bar-wrap"><div class="boss-hp-bar" id="boss-hp-bar" style="width:100%"></div><span class="boss-hp-label" id="boss-hp-label">1000 / 1000</span></div>
       </div>
     </div>
@@ -1926,6 +2028,7 @@ function updateHUD(){
   dom.hudCombo.classList.toggle("combo-tier-2",state.combo>=10&&state.combo<15);
   dom.hudCombo.classList.toggle("combo-tier-3",state.combo>=15);
   dom.hudAccuracy.textContent=`${acc}%`;
+  if(dom.arena)dom.arena.classList.toggle("combo-hot",state.combo>=5);
   const progEl=document.getElementById("level-progress-fill");
   if(progEl){progEl.style.width=`${((state.wordsCleared%6)/6)*100}%`;}
   if(state.mode==="timer"){
@@ -2295,7 +2398,7 @@ function returnToMenu(){
   // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2394,7 +2497,7 @@ function endGame(reason="lives"){
   // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2595,6 +2698,16 @@ function applyPreferences(){
 function init(){
   applyPreferences();
 
+  const mascot=document.getElementById("hero-mascot");
+  if(mascot){
+    mascot.innerHTML=buildAnimeBossSVG({id:"hero",col:"#00d4ff",col2:"#a855f7",eye:"#00ff88",style:"mage"});
+    mascot.addEventListener("click",()=>{
+      mascot.classList.remove("cheer");void mascot.offsetWidth;mascot.classList.add("cheer");
+      setTimeout(()=>mascot.classList.remove("cheer"),520);
+      SoundFX.comboUp();
+    });
+  }
+
   document.addEventListener("keydown",handleKeyDown);
   dom.mobileInput.addEventListener("input",handleMobileInput);
   dom.btnMobileKbd.addEventListener("click",focusMobileInput);
@@ -2668,7 +2781,7 @@ function init(){
       // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2784,7 +2897,7 @@ function init(){
     // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2804,7 +2917,7 @@ function init(){
     // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2824,7 +2937,7 @@ function init(){
     // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2870,7 +2983,7 @@ function init(){
     // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2890,7 +3003,7 @@ function init(){
     // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2926,7 +3039,7 @@ function init(){
   // Global click ripple effect pada tombol interaktif
   document.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.disabled)return;
+    if(!btn||btn.disabled||btn.classList.contains("hero-mascot"))return;
     const p=readStor(SK.prefs,DEF_PREFS);
     if(p.reduceMotion||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const rect=btn.getBoundingClientRect();
@@ -2946,13 +3059,72 @@ function init(){
 // BOSS BATTLE ENGINE
 // ============================================================
 const BOSSES=[
-  {id:1,name:"Beginner Guardian",avatar:"🛡️",desc:"Penjaga pemula",hpBase:400,speed:38,words:["array","fungsi","variabel","boolean","objek","pohon","hash","server","domain","paket","kueri","skema","kernel","thread","proses","memori"]},
-  {id:2,name:"Code Defender",avatar:"🤖",desc:"Pembela kode",hpBase:700,speed:52,words:["rekursi","iterasi","kondisional","polimorfisme","enkapsulasi","pewarisan","kompilasi","firewall","router","gateway","relasi","indeks","normalisasi","partisi","terminal","kompilator"]},
-  {id:3,name:"Algorithm Master",avatar:"🧠",desc:"Penguasa algoritma",hpBase:1100,speed:66,words:["algoritma","debugging","sintaks","enkripsi","bandwidth","topologi","transaksi","agregasi","deadlock","paging","semafor","caching","linkedlist","sorting","tumpukan","antrean"]},
-  {id:4,name:"System Overlord",avatar:"👁️",desc:"Penguasa sistem",hpBase:1600,speed:80,words:["polimorfisme","normalisasi","replikasi","virtualisasi","penjadwal","driver","matriks","deque","trie","rekursif","komputasi","repositori","asinkron","skalabilitas","kontainer","devops"]},
-  {id:5,name:"FINAL BOSS",avatar:"💀",desc:"Tantangan paling sulit",hpBase:2500,speed:98,words:["heksadesimal","microservice","autentikasi","metadata","opensource","binarytree","segmentasi","deadlock","polimorfisme","enkapsulasi","normalisasi","virtualisasi","replikasi","skalabilitas","kompilator","penjadwal"]}
+  {id:1,name:"Beginner Guardian",avatar:"🛡️",anime:{id:"boss1",col:"#00d4ff",col2:"#a855f7",eye:"#00d4ff",style:"knight"},desc:"Penjaga pemula",hpBase:400,speed:38,words:["array","fungsi","variabel","boolean","objek","pohon","hash","server","domain","paket","kueri","skema","kernel","thread","proses","memori"]},
+  {id:2,name:"Code Defender",avatar:"🤖",anime:{id:"boss2",col:"#a855f7",col2:"#00d4ff",eye:"#ffb800",style:"mecha"},desc:"Pembela kode",hpBase:700,speed:52,words:["rekursi","iterasi","kondisional","polimorfisme","enkapsulasi","pewarisan","kompilasi","firewall","router","gateway","relasi","indeks","normalisasi","partisi","terminal","kompilator"]},
+  {id:3,name:"Algorithm Master",avatar:"🧠",anime:{id:"boss3",col:"#00ff88",col2:"#00d4ff",eye:"#00ff88",style:"mage"},desc:"Penguasa algoritma",hpBase:1100,speed:66,words:["algoritma","debugging","sintaks","enkripsi","bandwidth","topologi","transaksi","agregasi","deadlock","paging","semafor","caching","linkedlist","sorting","tumpukan","antrean"]},
+  {id:4,name:"System Overlord",avatar:"👁️",anime:{id:"boss4",col:"#ffb800",col2:"#ff3366",eye:"#ff3366",style:"overlord"},desc:"Penguasa sistem",hpBase:1600,speed:80,words:["polimorfisme","normalisasi","replikasi","virtualisasi","penjadwal","driver","matriks","deque","trie","rekursif","komputasi","repositori","asinkron","skalabilitas","kontainer","devops"]},
+  {id:5,name:"FINAL BOSS",avatar:"💀",anime:{id:"boss5",col:"#ff3366",col2:"#ffb800",eye:"#ff3366",style:"demon"},desc:"Tantangan paling sulit",hpBase:2500,speed:98,words:["heksadesimal","microservice","autentikasi","metadata","opensource","binarytree","segmentasi","deadlock","polimorfisme","enkapsulasi","normalisasi","virtualisasi","replikasi","skalabilitas","kompilator","penjadwal"]}
 ];
 const BOSS_DIFF={easy:{hpMult:.6,speedMult:.75,lives:5},medium:{hpMult:1,speedMult:1,lives:3},hard:{hpMult:1.5,speedMult:1.3,lives:2}};
+const BOSS_QUIPS={
+  1:{intro:"「Ayo, tunjukkan kecepatanmu!」",hit:["「Wah, cepat juga!」","「Serangan bagus!」","「Hmm, tidak menyangka...」"],rage:"「Jangan remehkan pemula!」",defeat:"「...Aku kalah...」"},
+  2:{intro:"「Kodeku tak bisa ditembus!」",hit:["「Sintaks rusak!」","「Awas, firewall-ku!」","「Mereka menembus...」"],rage:"「ERROR: SYSTEM RAGE!」",defeat:"「Segera... reboot...」"},
+  3:{intro:"「Algoritmaku sudah menghitungmu.」",hit:["「Mustahil...!」","「Logikanya berubah!」","「Itu di luar prediksi!」"],rage:"「OPTIMASI MUTLAK!」",defeat:"「Kompleksitas... nol...」"},
+  4:{intro:"「Semua sistem tunduk padaku.」",hit:["「Integritas terganggu!」","「Siapa itu?!」","「Buffer overflow...」"],rage:"「OVERLOAD TOTAL!!」",defeat:"「Sistem... mati...」"},
+  5:{intro:"「Hadapi takdirmu, pengetik!」",hit:["「Hah! Cuma begini?」","「Kau membuatku terluka...」","「Lanjutkan, aku suka!」"],rage:"「AKU ADALAH AKHIR KODE!!」",defeat:"「...Selamat... kau menang...」"}
+};
+
+function buildAnimeBossSVG(c){
+  const id=c.id,col=c.col,col2=c.col2,eye=c.eye;
+  const animeEye=(cx,cls)=>`<g class="anime-eye ${cls}"><path d="M${cx-8} 58 Q${cx} 49 ${cx+8} 58 Q${cx} 65 ${cx-8} 58 Z" fill="#fff" stroke="#10152a" stroke-width="2"/><ellipse cx="${cx}" cy="57.5" rx="4.2" ry="5" fill="${eye}"/><ellipse cx="${cx}" cy="57.5" rx="2" ry="3.2" fill="#10152a"/><circle cx="${cx-1.6}" cy="55" r="1.5" fill="#fff"/></g>`;
+  const headgear={
+    knight:`<path d="M32 50 Q34 24 60 22 Q86 24 88 50 L84 44 Q60 34 36 44 Z" fill="url(#body-${id})" stroke="#10152a" stroke-width="2"/><path d="M60 13 L66 26 L60 32 L54 26 Z" fill="${col2}" stroke="#10152a" stroke-width="1.5"/><path d="M28 46 L36 40 L34 58 Z" fill="${col}" stroke="#10152a" stroke-width="1.5"/><path d="M92 46 L84 40 L86 58 Z" fill="${col}" stroke="#10152a" stroke-width="1.5"/>`,
+    mecha:`<path d="M31 50 Q33 24 60 22 Q87 24 89 50 Q60 40 31 50 Z" fill="url(#body-${id})" stroke="#10152a" stroke-width="2"/><line x1="60" y1="22" x2="60" y2="10" stroke="${col2}" stroke-width="2.5"/><circle cx="60" cy="9" r="4" fill="${col2}"/><rect x="25" y="48" width="9" height="14" rx="2" fill="${col2}" stroke="#10152a" stroke-width="1.5"/><rect x="86" y="48" width="9" height="14" rx="2" fill="${col2}" stroke="#10152a" stroke-width="1.5"/>`,
+    mage:`<path d="M30 56 Q26 26 60 20 Q94 26 90 56 L84 46 Q76 32 60 36 Q44 32 36 46 Z" fill="url(#body-${id})" stroke="#10152a" stroke-width="2"/><path d="M32 46 Q60 38 88 46" fill="none" stroke="${col2}" stroke-width="3"/><g class="anime-halo"><ellipse cx="60" cy="13" rx="20" ry="5" fill="none" stroke="${col2}" stroke-width="2.5"/><circle cx="60" cy="13" r="3" fill="${col}"/></g>`,
+    overlord:`<path d="M30 52 L24 32 L40 38 L44 18 L58 32 L66 16 L76 32 L94 26 L88 52 Q60 40 30 52 Z" fill="url(#body-${id})" stroke="#10152a" stroke-width="2"/><g class="anime-halo"><circle cx="22" cy="22" r="5" fill="#ff3366"/><circle cx="98" cy="22" r="5" fill="#ff3366"/><circle cx="60" cy="9" r="4" fill="${col2}"/></g>`,
+    demon:`<path d="M34 44 Q22 30 26 14 Q38 24 42 38 Z" fill="${col}" stroke="#10152a" stroke-width="2"/><path d="M86 44 Q98 30 94 14 Q82 24 78 38 Z" fill="${col}" stroke="#10152a" stroke-width="2"/><path d="M32 48 Q34 24 60 22 Q86 24 88 48 Q72 36 60 38 Q48 36 32 48 Z" fill="url(#body-${id})" stroke="#10152a" stroke-width="2"/><path d="M56 26 L60 34 L64 26" fill="none" stroke="${col2}" stroke-width="2"/>`
+  }[c.style]||"";
+  return `<svg class="anime-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<radialGradient id="aura-${id}"><stop offset="0%" stop-color="${col}" stop-opacity=".45"/><stop offset="100%" stop-color="${col2}" stop-opacity="0"/></radialGradient>
+<linearGradient id="body-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${col}"/><stop offset="100%" stop-color="${col2}"/></linearGradient>
+<linearGradient id="skin-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3e8"/><stop offset="100%" stop-color="#e8d5cc"/></linearGradient>
+</defs>
+<g class="anime-aura-outer"><circle cx="60" cy="60" r="48" fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="10 7" opacity=".6"/><circle cx="60" cy="60" r="54" fill="none" stroke="${col2}" stroke-width="1" stroke-dasharray="3 9" opacity=".45"/></g>
+<circle class="anime-aura-core" cx="60" cy="60" r="39" fill="url(#aura-${id})"/>
+<g class="anime-sparks"><path d="M16 34 L18 39 L23 41 L18 43 L16 48 L14 43 L9 41 L14 39 Z" fill="${col}"/><circle cx="104" cy="40" r="2.5" fill="${col2}"/><path d="M98 84 L99.5 88 L103 89.5 L99.5 91 L98 95 L96.5 91 L93 89.5 L96.5 88 Z" fill="${col2}"/><circle cx="20" cy="84" r="2" fill="${col}"/></g>
+<g class="anime-body">
+<path d="M24 112 Q30 86 60 84 Q90 86 96 112 Z" fill="url(#body-${id})" stroke="#10152a" stroke-width="2.5"/>
+<path d="M46 86 L60 98 L74 86" fill="none" stroke="${col2}" stroke-width="2.5"/>
+<circle cx="60" cy="99" r="5" fill="${col2}" opacity=".9"/>
+<ellipse cx="60" cy="56" rx="26" ry="27" fill="url(#skin-${id})" stroke="#10152a" stroke-width="2"/>
+${headgear}
+<g class="anime-expr-normal">
+${animeEye(48,"anime-eye-l")}${animeEye(72,"anime-eye-r")}
+<path d="M43 48 Q48 44 54 48" fill="none" stroke="#10152a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M66 48 Q72 44 77 48" fill="none" stroke="#10152a" stroke-width="2.2" stroke-linecap="round"/>
+<path class="anime-mouth" d="M54 71 Q60 76 66 71" fill="none" stroke="#10152a" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="38" cy="66" rx="4" ry="2.2" fill="${col2}" opacity=".35"/><ellipse cx="82" cy="66" rx="4" ry="2.2" fill="${col2}" opacity=".35"/>
+</g>
+<g class="anime-expr-hit"><path d="M42 55 L52 59 L42 63" fill="none" stroke="#10152a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M78 55 L68 59 L78 63" fill="none" stroke="#10152a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="60" cy="72" rx="4.5" ry="6" fill="#10152a"/><ellipse cx="60" cy="74" rx="2.5" ry="2.5" fill="${col2}" opacity=".8"/></g>
+<g class="anime-expr-rage"><path d="M40 48 L55 54" stroke="#10152a" stroke-width="3" stroke-linecap="round"/><path d="M80 48 L65 54" stroke="#10152a" stroke-width="3" stroke-linecap="round"/><path d="M42 59 Q48 53 54 59 L50 62 Q46 60 42 59 Z" fill="#ff3366"/><path d="M78 59 Q72 53 66 59 L70 62 Q74 60 78 59 Z" fill="#ff3366"/><path d="M52 72 Q60 67 68 72 L66 75 L54 75 Z" fill="#10152a"/><path d="M55 71 L55 75 M60 70 L60 75 M65 71 L65 75" stroke="#fff" stroke-width="1.5"/></g>
+<g class="anime-expr-defeat"><path d="M43 54 L53 64 M53 54 L43 64" stroke="#10152a" stroke-width="3" stroke-linecap="round"/><path d="M67 54 L77 64 M77 54 L67 64" stroke="#10152a" stroke-width="3" stroke-linecap="round"/><path d="M55 73 Q60 68 65 73" fill="none" stroke="#10152a" stroke-width="2" stroke-linecap="round"/></g>
+<g class="anime-shock"><path d="M90 30 L96 22 M96 36 L105 32 M30 28 L24 20" stroke="${col2}" stroke-width="2.5" stroke-linecap="round"/><path d="M84 34 Q88 38 84 42 Q80 46 84 50" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/></g>
+<g class="anime-defeat-stars"><path d="M34 34 L36 39 L41 41 L36 43 L34 48 L32 43 L27 41 L32 39 Z" fill="#ffb800"/><path d="M86 32 L88 36 L92 38 L88 40 L86 44 L84 40 L80 38 L84 36 Z" fill="#00d4ff"/></g>
+</g></svg>`;
+}
+
+function setBossQuip(kind){
+  const el=document.getElementById("boss-quip");
+  const b=BOSSES[bossState.bossIdx];
+  const q=b?BOSS_QUIPS[b.id]:null;
+  if(!el||!q)return;
+  const list=kind==="hit"?q.hit:[q[kind]];
+  el.textContent=list[Math.floor(Math.random()*list.length)];
+  el.style.animation="none";void el.offsetWidth;el.style.animation="";
+}
+const bossAvatarInit=document.getElementById("boss-avatar");
+if(bossAvatarInit)bossAvatarInit.innerHTML=buildAnimeBossSVG(BOSSES[0].anime);
 
 Object.assign(bossState,{
   active:false,bossIdx:0,difficulty:"medium",
@@ -2960,7 +3132,7 @@ Object.assign(bossState,{
   lives:3,wordsCleared:0,correctKeys:0,totalKeys:0,
   elapsedTime:0,lastTs:0,rafId:null,wordTimerRaf:null,
   currentWord:null,typedCount:0,wrongCount:0,
-  missedWords:[],wordTimeLeft:10,wordTimeMax:10
+  missedWords:[],wordTimeLeft:10,wordTimeMax:10,rageShown:false
 });
 
 function bossWordPool(){
@@ -2989,6 +3161,7 @@ function bossUpdateUI(){
   if(bar){bar.style.width=hpPct+"%";bar.classList.toggle("critical",hpPct<25);}
   const bCard=document.getElementById("boss-modal-card");
   if(bCard){bCard.classList.toggle("boss-critical",hpPct<25&&bossState.hp>0);}
+  if(hpPct<25&&bossState.hp>0&&!bossState.rageShown){bossState.rageShown=true;setBossQuip("rage");}
   const lbl=document.getElementById("boss-hp-label");
   if(lbl)lbl.textContent=`${Math.max(0,Math.round(bossState.hp))} / ${bossState.maxHp}`;
   document.getElementById("boss-score").textContent=bossState.score.toLocaleString("id-ID");
@@ -3059,6 +3232,7 @@ function bossWordComplete(w){
   SoundFX.bossHit();
   const ava=document.getElementById("boss-avatar");
   if(ava){ava.classList.remove("hit");void ava.offsetWidth;ava.classList.add("hit");setTimeout(()=>ava.classList.remove("hit"),300);}
+  if(bossState.wordsCleared%2===0)setBossQuip("hit");
   const bCard=document.getElementById("boss-modal-card");
   if(bCard){
     const slash=document.createElement("div");slash.className="boss-slash-fx";
@@ -3083,8 +3257,8 @@ function bossWordMissed(){
 }
 
 function bossDefeated(){
+  setBossQuip("defeat");
   if(bossState.bossIdx>=BOSSES.length-1){bossEndGame(true);return;}
-  // Animasi defeated
   const ava=document.getElementById("boss-avatar");
   if(ava){ava.classList.add("defeated");setTimeout(()=>{ava.classList.remove("defeated");bossState.bossIdx++;bossLoadBoss();},700);}
   else{bossState.bossIdx++;bossLoadBoss();}
@@ -3097,9 +3271,12 @@ function bossLoadBoss(){
   const boss=BOSSES[bossState.bossIdx];
   bossState.maxHp=Math.round(boss.hpBase*diff.hpMult);
   bossState.hp=bossState.maxHp;
+  bossState.rageShown=false;
   const bCard=document.getElementById("boss-modal-card");
   if(bCard){bCard.setAttribute("data-boss-stage",String(boss.id));bCard.classList.remove("boss-critical");}
-  document.getElementById("boss-avatar").textContent=boss.avatar;
+  const ava=document.getElementById("boss-avatar");
+  if(ava){ava.classList.remove("hit","defeated");ava.innerHTML=buildAnimeBossSVG(boss.anime);}
+  setBossQuip("intro");
   document.getElementById("boss-name").textContent=boss.name;
   document.getElementById("boss-stage-label").textContent=`Stage ${bossState.bossIdx+1} / ${BOSSES.length}`;
   document.getElementById("boss-kicker").textContent=`Boss Battle — ${boss.desc}`;
@@ -3716,6 +3893,7 @@ function renderBossTab(){
     const isDark=document.documentElement.getAttribute("data-theme")!=="light";
     const col=isDark?"0,212,255":"29,78,216";
     const col2=isDark?"168,85,247":"124,58,237";
+    const palette=isDark?["0,212,255","168,85,247","0,255,136","255,184,0"]:["29,78,216","124,58,237","21,128,61","180,83,9"];
 
     // Digital data streaks
     for(const st of streaks){
@@ -3742,14 +3920,15 @@ function renderBossTab(){
     }
 
     // Floating particles & connections
-    for(const p of particles){
+    for(let idx=0;idx<particles.length;idx++){
+      const p=particles[idx];
       p.x+=p.vx;p.y+=p.vy;
       p.life+=.004;
-      p.a=Math.sin(p.life*Math.PI)*0.6;
+      p.a=Math.sin(p.life*Math.PI)*0.85;
       if(p.x<0||p.x>W||p.y<0||p.y>H||p.life>1){Object.assign(p,mkParticle(),{x:Math.random()*W,y:Math.random()*H,life:0});}
       ctx.beginPath();
       ctx.arc(p.x+px,p.y+py,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(${col},${p.a.toFixed(2)})`;
+      ctx.fillStyle=`rgba(${palette[idx%palette.length]},${p.a.toFixed(2)})`;
       ctx.fill();
     }
 
